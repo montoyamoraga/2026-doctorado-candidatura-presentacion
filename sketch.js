@@ -1,110 +1,75 @@
+// sketch principal en modo instancia de p5
+// cada diapo vive en su propio archivo dentro de diapos/
 
+import { diapos } from './diapos/index.js';
 
-// arreglo de las diapos
-let diapos = [];
+const sketch = (p) => {
 
-// variable que indica
-// la diapo actual
-let actual = 0;
+  // variable que indica
+  // la diapo actual
+  let actual = 0;
 
-// variable que indica
-// el momento en que empieza
-// la diapo actual
-let momentoDiapoActual = 0;
+  // variable que indica
+  // el momento en que empieza
+  // la diapo actual
+  let momentoDiapoActual = 0;
 
-// colores usados
-let blanco;
-let negro;
-
-// tamanos usados
-let tamanoTextoTitulo = 48;
-
-
-function setup() {
-  // lienzo pantalla completa
-  createCanvas(windowWidth, windowHeight);
-
-  blanco = color(255);
-  negro = color(0);
-
-  diapos = [
-    {
-        draw(t) {
-            background(negro);
-            fill(blanco);
-            textAlign(CENTER, CENTER);
-            textSize(tamanoTextoTitulo);
-            text('popusintesíntesis', width/2, height/2);
-        }
-    },
-    {
-        draw(t) {
-            background(negro);
-            noStroke();
-            fill(blanco);
-            circle(width/2, height/2, 100 + 50 * sin(t));
-        }
-    },
-    {
-        draw(t) {
-            background(0, 20);
-            noStroke();
-            fill(255);
-            circle(width/2, height/2, 100 + 50 * sin(t));
-        }
-    }
-  ];
-
-    // saltar a diapo desde url
-  const h = parseInt(location.hash.slice(1));
-  if (!isNaN(h)) {
-        ir(h);
-    }
-
-
-}
-
-function draw() {
-  const t = (millis() - momentoDiapoActual) / 1000;
-  diapos[actual].draw(t);
-}
-
-// funcion que va
-// a la diapo i
-function ir(i) {
-    
+  // funcion que va
+  // a la diapo i
+  function ir(i) {
     // limitar el valor de i a las diapos existentes
-    actual = constrain(i, 0, diapos.length - 1);
-    
+    actual = p.constrain(i, 0, diapos.length - 1);
+
     // guardar momento
-    // en que se cambio la diapo 
-    momentoDiapoActual = millis();
+    // en que se cambio la diapo
+    momentoDiapoActual = p.millis();
 
     location.hash = actual;
 
     if (diapos[actual].entrar) {
-        diapos[actual].entrar();
+      diapos[actual].entrar(p);
     }
-}
+  }
 
-// funcion llamada cuando
-// se presiona una tecla
-function keyPressed() {
-    // 39 es codigo de flecha derecha
-    if (keyCode === 39 || key === ' ') {
-        ir(actual + 1);
-    }
-    // 37 es codigo de flecha izquierda
-    else if (keyCode === 37) {
-        ir(actual - 1);
-    }
-    else if (key === 'f') {
-        fullscreen(!fullscreen());
-    }
-}
+  p.setup = () => {
+    // lienzo pantalla completa
+    p.createCanvas(p.windowWidth, p.windowHeight);
 
-// funcion llamada cuando
-// se redimensiona la ventana
-function windowResized() {
-    resizeCanvas(windowWidth, windowHeight)
-}
+    // saltar a diapo desde url
+    const h = parseInt(location.hash.slice(1));
+    if (!isNaN(h)) {
+      ir(h);
+    } else {
+      ir(0);
+    }
+  };
+
+  p.draw = () => {
+    const t = (p.millis() - momentoDiapoActual) / 1000;
+    diapos[actual].draw(p, t);
+  };
+
+  // funcion llamada cuando
+  // se presiona una tecla
+  p.keyPressed = () => {
+    // en p5 2.x, RIGHT_ARROW y LEFT_ARROW son textos
+    // ('ArrowRight', 'ArrowLeft') y se comparan con p.key
+    if (p.key === p.RIGHT_ARROW || p.key === ' ') {
+      ir(actual + 1);
+    } else if (p.key === p.LEFT_ARROW) {
+      ir(actual - 1);
+    } else if (p.key === 'f') {
+      p.fullscreen(!p.fullscreen());
+    }
+  };
+
+  // funcion llamada cuando
+  // se redimensiona la ventana
+  p.windowResized = () => {
+    p.resizeCanvas(p.windowWidth, p.windowHeight);
+  };
+};
+
+// crear la instancia de p5
+// (p5 es global porque lib/p5.js se carga como script clasico)
+new p5(sketch);
