@@ -12,19 +12,37 @@ let actual = 0;
 // la diapo actual
 let momentoDiapoActual = 0;
 
+// colores usados
+let blanco;
+let negro;
+
+// tamanos usados
+let tamanoTextoTitulo = 48;
+
 
 function setup() {
   // lienzo pantalla completa
   createCanvas(windowWidth, windowHeight);
 
+  blanco = color(255);
+  negro = color(0);
+
   diapos = [
     {
         draw(t) {
-            background(0);
-            fill(255);
+            background(negro);
+            fill(blanco);
             textAlign(CENTER, CENTER);
-            textSize(48);
+            textSize(tamanoTextoTitulo);
             text('popusintesíntesis', width/2, height/2);
+        }
+    },
+    {
+        draw(t) {
+            background(negro);
+            noStroke();
+            fill(blanco);
+            circle(width/2, height/2, 100 + 50 * sin(t));
         }
     },
     {
@@ -72,10 +90,12 @@ function ir(i) {
 // funcion llamada cuando
 // se presiona una tecla
 function keyPressed() {
-    if (keyCode === RIGHT_ARROW || key === ' ') {
+    // 39 es codigo de flecha derecha
+    if (keyCode === 39 || key === ' ') {
         ir(actual + 1);
     }
-    else if (keyCode === LEFT_ARROW) {
+    // 37 es codigo de flecha izquierda
+    else if (keyCode === 37) {
         ir(actual - 1);
     }
     else if (key === 'f') {
