@@ -22,6 +22,8 @@ export const tamanos = {
   textoCuerpo: 32,
   // migas de pan arriba de las diapos
   textoMigas: 20,
+  // palabra grande resaltada, como popusintesíntesis
+  textoResaltado: 96,
 };
 
 // tipografia monoespaciada
@@ -138,6 +140,9 @@ export function dibujarSegmentos(p, segmentos, x, y) {
 //
 // # subtitulo
 // parametro = "valor"
+//
+// si valor es una lista, se muestra como lista de python:
+// parametro = ["valor 1", "valor 2"]
 export function lineasDeSecciones(secciones) {
   const lineas = [];
   secciones.forEach((seccion, i) => {
@@ -150,19 +155,43 @@ export function lineasDeSecciones(secciones) {
       lineas.push([
         [parametro, colores.rosado],
         [' = ', colores.rosado],
-        ['"' + valor + '"', colores.blanco],
+        [textoDeValor(valor), colores.blanco],
       ]);
     }
   });
   return lineas;
 }
 
+// convierte un valor en texto de python:
+// texto -> "texto"
+// lista -> ["a", "b"]
+function textoDeValor(valor) {
+  if (Array.isArray(valor)) {
+    return '[' + valor.map((v) => '"' + v + '"').join(', ') + ']';
+  }
+  return '"' + valor + '"';
+}
+
+// dibuja una palabra grande hecha de partes,
+// con las partes resaltadas en rosado y las demas en gris
+// partes es una lista de [texto, resaltado]
+// por ejemplo: [['popu', false], ['sintesíntesis', true]]
+// y es la altura de la linea base
+export function dibujarResaltado(p, partes, y) {
+  const texto = partes.map(([t]) => t).join('');
+  p.textSize(calcularTamano(p, [texto], 80 * p.width / 100, tamanos.textoResaltado));
+
+  const segmentos = partes.map(([t, resaltado]) => [t, resaltado ? colores.rosado : colores.gris]);
+  dibujarSegmentos(p, segmentos, 10 * p.width / 100, y);
+}
+
 // dibuja un bloque de lineas (listas de segmentos)
 // bajo las migas de pan, centrado verticalmente,
 // con un tamano que cabe a lo ancho y a lo alto
-export function dibujarBloque(p, lineas) {
-  // el contenido va bajo las migas de pan, hasta el 90% del alto
-  const yArriba = 15 * p.height / 100;
+// yArriba es opcional: desde donde empieza el bloque
+// (por defecto 15% del alto, justo bajo las migas de pan)
+export function dibujarBloque(p, lineas, yArriba = 15 * p.height / 100) {
+  // el contenido va hasta el 90% del alto
   const yAbajo = 90 * p.height / 100;
 
   // margen de 10% a cada lado
