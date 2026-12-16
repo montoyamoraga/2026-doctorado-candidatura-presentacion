@@ -11,11 +11,17 @@ export const colores = {
   verde: [0, 255, 0],
   azul : [0, 0, 255],
   rosado: [255, 105, 180],
+  // gris para comentarios, como en un editor de codigo
+  gris: [128],
 };
 
 // tamanos usados
 export const tamanos = {
   textoTitulo: 48,
+  // texto del contenido, mas chico que el titulo
+  textoCuerpo: 32,
+  // migas de pan arriba de las diapos
+  textoMigas: 20,
 };
 
 // tipografia monoespaciada
@@ -68,6 +74,45 @@ export function dibujarParametro(p, parametro, valor, x, y) {
   p.text('"' + valor + '"', x + anchoEtiqueta, y);
 }
 
+// raiz de las migas de pan,
+// el primer nivel de la ruta en todas las diapos
+export const raizMigas = 'candidatura';
+
+// dibuja las migas de pan arriba de la diapo,
+// por ejemplo:  candidatura > fuentes de poder          02/05
+// ruta es la lista de temas de la diapo, ej: ['fuentes de poder']
+// numero es la diapo actual (desde 1) y total es la cantidad de diapos
+export function dibujarMigas(p, ruta, numero, total) {
+  const y = 7 * p.height / 100;
+  const xIzquierda = 10 * p.width / 100;
+  const xDerecha = 90 * p.width / 100;
+
+  // numero de diapo con dos digitos: 02/05
+  const contador = String(numero).padStart(2, '0') + '/' + String(total).padStart(2, '0');
+
+  // segmentos: niveles anteriores en gris, el tema actual en rosado
+  const niveles = [raizMigas, ...ruta];
+  const segmentos = [];
+  niveles.forEach((nivel, i) => {
+    if (i > 0) {
+      segmentos.push([' > ', colores.gris]);
+    }
+    const esActual = i === niveles.length - 1;
+    segmentos.push([nivel, esActual ? colores.rosado : colores.gris]);
+  });
+
+  // tamano que deja espacio para el contador a la derecha
+  const textoMigas = segmentos.map(([texto]) => texto).join('');
+  const anchoMigas = 80 * p.width / 100;
+  p.textSize(calcularTamano(p, [textoMigas + '   ' + contador], anchoMigas, tamanos.textoMigas));
+
+  dibujarSegmentos(p, segmentos, xIzquierda, y);
+
+  p.textAlign(p.RIGHT, p.BASELINE);
+  p.fill(...colores.gris);
+  p.text(contador, xDerecha, y);
+}
+
 // dibuja una linea hecha de segmentos de distintos colores
 // segmentos es una lista de [texto, color]
 // por ejemplo: [['for ', colores.rosado], ['persona', colores.blanco]]
@@ -85,4 +130,62 @@ export function dibujarSegmentos(p, segmentos, x, y) {
     p.text(texto, x + columna * anchoCaracter, y);
     columna += texto.length;
   }
+}
+
+// convierte secciones en lineas de codigo estilo python
+// cada seccion es { subtitulo, parametros: [[parametro, valor], ...] }
+// y se ve como:
+//
+// # subtitulo
+// parametro = "valor"
+export function lineasDeSecciones(secciones) {
+  const lineas = [];
+  secciones.forEach((seccion, i) => {
+    // linea en blanco entre secciones
+    if (i > 0) {
+      lineas.push([['', colores.blanco]]);
+    }
+    lineas.push([['# ' + seccion.subtitulo, colores.gris]]);
+    for (const [parametro, valor] of seccion.parametros) {
+      lineas.push([
+        [parametro, colores.rosado],
+        [' = ', colores.rosado],
+        ['"' + valor + '"', colores.blanco],
+      ]);
+    }
+  });
+  return lineas;
+}
+
+// dibuja un bloque de lineas (listas de segmentos)
+// bajo las migas de pan, centrado verticalmente,
+// con un tamano que cabe a lo ancho y a lo alto
+export function dibujarBloque(p, lineas) {
+  // el contenido va bajo las migas de pan, hasta el 90% del alto
+  const yArriba = 15 * p.height / 100;
+  const yAbajo = 90 * p.height / 100;
+
+  // margen de 10% a cada lado
+  const x = 10 * p.width / 100;
+  const anchoMaximo = 80 * p.width / 100;
+  const altoMaximo = yAbajo - yArriba;
+
+  // alto de cada linea, relativo al tamano de texto
+  const interlineado = 1.4;
+
+  // tamano que cabe a lo ancho
+  const textos = lineas.map((segmentos) => segmentos.map(([texto]) => texto).join(''));
+  let tamano = calcularTamano(p, textos, anchoMaximo, tamanos.textoCuerpo);
+
+  // y que tambien quepa a lo alto
+  tamano = Math.min(tamano, altoMaximo / (lineas.length * interlineado));
+  p.textSize(tamano);
+
+  // centrar el bloque verticalmente
+  const altoBloque = lineas.length * tamano * interlineado;
+  const yInicial = yArriba + (altoMaximo - altoBloque) / 2 + tamano;
+
+  lineas.forEach((segmentos, i) => {
+    dibujarSegmentos(p, segmentos, x, yInicial + i * tamano * interlineado);
+  });
 }

@@ -2,6 +2,7 @@
 // cada diapo vive en su propio archivo dentro de diapos/
 
 import { diapos } from './diapos/index.js';
+import { dibujarMigas } from './estilo.js';
 
 const sketch = (p) => {
 
@@ -47,6 +48,11 @@ const sketch = (p) => {
   p.draw = () => {
     const t = (p.millis() - momentoDiapoActual) / 1000;
     diapos[actual].draw(p, t);
+
+    // migas de pan arriba, solo si la diapo define su ruta
+    if (diapos[actual].ruta) {
+      dibujarMigas(p, diapos[actual].ruta, actual + 1, diapos.length);
+    }
   };
 
   // funcion llamada cuando
