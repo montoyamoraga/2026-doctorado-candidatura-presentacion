@@ -112,6 +112,9 @@ const lineas = [
 
 // diapo de agradecimientos
 export default {
+  // notas para presentar (se ven en notas.html, en el celular)
+  notas: ``,
+
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {

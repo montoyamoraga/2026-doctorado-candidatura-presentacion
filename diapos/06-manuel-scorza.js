@@ -8,6 +8,9 @@ const secciones = [
   {
     subtitulo: 'manuel scorza',
     parametros: [
+      ['país', 'perú'],
+      ['oficio', 'escritor'],
+      ['años', '1928–1983'],
       ['descripción', '...'],
       ['relación', '...'],
     ],
@@ -21,6 +24,9 @@ export default {
   // ruta para las migas de pan arriba de la diapo
   // (sketch.js las dibuja: candidatura > popusintesíntesis > popu > manuel scorza)
   ruta: ['popusintesíntesis', 'popu', 'manuel scorza'],
+
+  // notas para presentar (se ven en notas.html, en el celular)
+  notas: ``,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

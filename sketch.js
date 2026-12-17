@@ -3,6 +3,7 @@
 
 import { diapos } from './diapos/index.js';
 import { dibujarMigas } from './estilo.js';
+import { avisarDiapo, escucharDiapo } from './sincronizar.js';
 
 const sketch = (p) => {
 
@@ -17,7 +18,9 @@ const sketch = (p) => {
 
   // funcion que va
   // a la diapo i
-  function ir(i) {
+  // avisar es false cuando el cambio viene del celular,
+  // para no devolverle el aviso al servidor
+  function ir(i, avisar = true) {
     // limitar el valor de i a las diapos existentes
     actual = p.constrain(i, 0, diapos.length - 1);
 
@@ -26,6 +29,11 @@ const sketch = (p) => {
     momentoDiapoActual = p.millis();
 
     location.hash = actual;
+
+    // avisar al celular (notas.html) via servidor.py
+    if (avisar) {
+      avisarDiapo(actual);
+    }
 
     if (diapos[actual].entrar) {
       diapos[actual].entrar(p);
@@ -39,10 +47,21 @@ const sketch = (p) => {
     // saltar a diapo desde url
     const h = parseInt(location.hash.slice(1));
     if (!isNaN(h)) {
-      ir(h);
+      ir(h, false);
     } else {
-      ir(0);
+      ir(0, false);
     }
+
+    // avisar la diapo inicial al servidor, y recien despues
+    // seguir los cambios de diapo que vienen del celular
+    // (asi el servidor no nos devuelve una diapo vieja al recargar)
+    avisarDiapo(actual).finally(() => {
+      escucharDiapo((i) => {
+        if (i !== actual) {
+          ir(i, false);
+        }
+      });
+    });
   };
 
   p.draw = () => {

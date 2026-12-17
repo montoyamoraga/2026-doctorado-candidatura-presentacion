@@ -3,6 +3,9 @@ import { colores } from '../estilo.js';
 // circulo que late, dejando estela
 // (fondo semitransparente)
 export default {
+  // notas para presentar (se ven en notas.html, en el celular)
+  notas: ``,
+
   draw(p, t) {
     p.background(...colores.negro);
     p.noStroke();

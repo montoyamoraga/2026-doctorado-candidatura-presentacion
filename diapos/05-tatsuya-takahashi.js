@@ -12,6 +12,19 @@ const secciones = [
       ['relación', '...'],
     ],
   },
+  {
+    // fuente: https://cdm.link/2017/02/visionary-tatsuya-takahashi-leaving-korg-huge-legacy/
+    // la cita es de la carta de despedida de takahashi (firmada "tats"),
+    // publicada en facebook y reproducida en el articulo
+    subtitulo: 'cita',
+    parametros: [
+      ['texto', 'The name volca comes from the German word Volk: “the people” or “crowd”. Like Volkswagen “the people’s car”, the volcas are “the people’s synth”. I have fond memories of meeting Mike Banks and being told how the volcas reached poverty-stricken youths in Detroit. That manufacturers have to take responsibility for the social implications of putting out gear.'],
+      ['fuente', 'visionary tatsuya takahashi leaves a huge legacy as he departs korg'],
+      ['autor', 'peter kirn'],
+      ['sitio', 'cdm (create digital music)'],
+      ['fecha', '2017-02-20'],
+    ],
+  },
 ];
 
 const lineas = lineasDeSecciones(secciones);
@@ -21,6 +34,9 @@ export default {
   // ruta para las migas de pan arriba de la diapo
   // (sketch.js las dibuja: candidatura > popusintesíntesis > popu > tatsuya takahashi)
   ruta: ['popusintesíntesis', 'popu', 'tatsuya takahashi'],
+
+  // notas para presentar (se ven en notas.html, en el celular)
+  notas: ``,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
