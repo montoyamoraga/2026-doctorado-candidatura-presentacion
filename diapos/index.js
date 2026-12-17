@@ -37,8 +37,7 @@ import planDeTrabajo from './31-plan-de-trabajo.js';
 import indiceTentativo from './32-indice-tentativo.js';
 import resultadosEsperados from './33-resultados-esperados.js';
 import equipo from './34-equipo.js';
-import preguntasAbiertas from './35-preguntas-abiertas.js';
-import agradecimientos from './36-agradecimientos.js';
+import agradecimientos from './35-agradecimientos.js';
 
 export const diapos = [
   espera,
@@ -76,6 +75,5 @@ export const diapos = [
   indiceTentativo,
   resultadosEsperados,
   equipo,
-  preguntasAbiertas,
   agradecimientos,
 ];

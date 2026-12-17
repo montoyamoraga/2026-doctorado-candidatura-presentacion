@@ -1,24 +1,26 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, dibujarBloque } from '../estilo.js';
 
-// secciones de la diapo de resultados esperados
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
+// resultados esperados, uno por linea
 // fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades, sección presentación del proyecto
-const secciones = [
-  {
-    subtitulo: 'resultados esperados',
-    parametros: [
-      ['marco', 'marco conceptual de la popusintesíntesis'],
-      ['módulos', 'módulos electrónicos abiertos'],
-      ['bibliotecas', 'bibliotecas computacionales'],
-      ['manuales', 'manuales de uso y reparación'],
-      ['estrategias', 'estrategias de documentación y enseñanza'],
-      ['objetivo', 'disminuir barreras de acceso al conocimiento técnico'],
-    ],
-  },
+// (agregar aqui mas resultados)
+const resultados = [
+  'marco conceptual',
+  'módulos electrónicos',
+  'bibliotecas computacionales',
+  'manuales',
 ];
 
-const lineas = lineasDeSecciones(secciones);
+// lineas de codigo estilo python que se muestran en la diapo:
+//
+// resultados = [
+//     "marco conceptual",
+//     ...
+// ]
+const lineas = [
+  [['resultados', colores.rosado], [' = ', colores.rosado], ['[', colores.blanco]],
+  ...resultados.map((resultado) => [['    "' + resultado + '",', colores.blanco]]),
+  [[']', colores.blanco]],
+];
 
 // diapo de resultados esperados
 export default {
@@ -30,9 +32,9 @@ export default {
   notas: `
     un nuevo marco conceptual para comprender y fomentar
     la síntesis popular de sintetizadores
-    módulos, bibliotecas, manuales y estrategias metodológicas
+    módulos, bibliotecas y manuales
     que faciliten la creación de nuevos sintetizadores
-    disminuir barreras de acceso al conocimiento técnico,
+    para qué: disminuir barreras de acceso al conocimiento técnico,
     fortalecer prácticas locales de fabricación,
     y ampliar la investigación artística en torno al sonido y el ruido
   `,

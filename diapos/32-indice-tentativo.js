@@ -13,38 +13,19 @@ const capitulos = [
   'manuales', 'reparaciones', 'mantenimientos', 'partituras',
 ];
 
-// maximo de caracteres por linea, para poner varios capitulos por linea
-const caracteresPorLinea = 70;
-
-// agrupa los capitulos en lineas de hasta caracteresPorLinea,
-// por ejemplo: '    "síntesis sonora", "sintesíntesis sonora",'
-function agrupar(textos) {
-  const resultado = [];
-  let linea = '   ';
-  for (const texto of textos) {
-    const pedazo = ' "' + texto + '",';
-    if (linea.length + pedazo.length > caracteresPorLinea && linea.trim() !== '') {
-      resultado.push(linea);
-      linea = '   ';
-    }
-    linea += pedazo;
-  }
-  if (linea.trim() !== '') {
-    resultado.push(linea);
-  }
-  return resultado;
-}
-
-// lineas de codigo estilo python que se muestran en la diapo:
+// lineas de codigo estilo python que se muestran en la diapo,
+// un capitulo por linea:
 //
 // # índice tentativo, 30 capítulos
 // capítulos = [
-//     "síntesis sonora", "sintesíntesis sonora", ...
+//     "síntesis sonora",
+//     "sintesíntesis sonora",
+//     ...
 // ]
 const lineas = [
   [['# índice tentativo, ' + capitulos.length + ' capítulos', colores.gris]],
   [['capítulos', colores.rosado], [' = ', colores.rosado], ['[', colores.blanco]],
-  ...agrupar(capitulos).map((linea) => [[linea, colores.blanco]]),
+  ...capitulos.map((capitulo) => [['    "' + capitulo + '",', colores.blanco]]),
   [[']', colores.blanco]],
 ];
 
