@@ -21,7 +21,15 @@ export default {
   ruta: ['título'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    popusintesíntesis: la síntesis popular de sintetizadores
+    investigación artística: conceptualización, práctica y materialización
+    pregunta: cómo sintetizar sintetizadores de forma pública, abierta,
+    reparable, legible, asequible y artesanal
+    para popularizar la producción de ruidos y conocimientos técnicos
+    lugar de enunciación: chile 2026, alto consumo y baja producción
+    electrónica y computacional
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

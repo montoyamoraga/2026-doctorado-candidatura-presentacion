@@ -21,7 +21,7 @@ const secciones = [
       ['tipo', 'tesis de magíster en música'],
       ['página', '41, nota al pie 24'],
       ['universidad', 'wesleyan university'],
-      ['año', '2015'],
+      ['año', '2005'],
     ],
   },
 ];
@@ -35,7 +35,16 @@ export default {
   ruta: ['popusintesíntesis', 'sintesíntesis', 'peter blasser'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    artista, luthier y empresario estadounidense, radicado en berlín
+    familias de sintetizadores: ciat-lonbarde, shbobo, ieaskul f. mobenthey, tocante
+    respuesta crítica a la industria que empaqueta circuitos como cajas negras
+    celebra las soldaduras, los aserrines, las imperfecciones
+    publica circuitos, los vuelve instalaciones,
+    luego productos artesanales, luego productos industriales
+    evita capacitores electrolíticos, que expiran entre 20 y 40 años
+    hoy con darrin wiener en patch point, berlín, con taller de madera en portugal
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

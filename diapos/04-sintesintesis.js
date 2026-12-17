@@ -32,7 +32,13 @@ export default {
   ruta: ['popusintesíntesis', 'sintesíntesis'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    sintesíntesis: la síntesis de sintetizadores
+    neologismo de peter blasser, "synthesynthesis", en su tesis de magíster
+    el valor de la obra está en el diseño y la fabricación del sintetizador
+    la sintesíntesis es a los skateparks como la síntesis es al skate
+    crear la infraestructura para que otras personas hagan sus piruetas
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

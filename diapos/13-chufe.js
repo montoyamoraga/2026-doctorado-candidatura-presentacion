@@ -10,7 +10,7 @@ const secciones = [
     subtitulo: 'chufe',
     parametros: [
       ['descripción', 'fuente de alimentación eurorack'],
-      ['entrada', '12 V DC por jack, con protección contra polaridad inversa'],
+      ['entrada', '9 a 15 V DC por jack, con protección contra polaridad inversa'],
       ['salidas', ['+12 V', '-12 V', '+5 V']],
       ['conversión', 'convertidor DC-DC aislado de 20 W y regulador lineal L7805'],
       ['conectores', '2 headers eurorack de 16 pines'],
@@ -40,7 +40,7 @@ export default {
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
     chufe: la fuente de alimentación del sistema
-    de 12 V de un adaptador común a +12 V, -12 V y +5 V
+    de 9 a 15 V de un adaptador común a +12 V, -12 V y +5 V
     convertidor DC-DC aislado para ±12 V, regulador L7805 para +5 V
     dos revisiones fabricadas y probadas, certificada por OSHWA
   `,

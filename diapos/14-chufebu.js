@@ -12,7 +12,7 @@ const secciones = [
       ['descripción', 'bus de alimentación eurorack'],
       ['entrada', 'chufe, u otra fuente eurorack'],
       ['líneas', ['+12 V', '-12 V', '+5 V', 'CV', 'GATE']],
-      ['conectores', '5 headers eurorack de 16 pines en bus'],
+      ['conectores', '5 headers eurorack de 16 pines en bus: cualquiera como entrada, los otros 4 como salidas'],
       ['placa', '100 × 40 mm, 2 capas'],
     ],
   },
@@ -38,7 +38,8 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    chufebu: reparte la energía de chufe a 5 módulos
+    chufebu: 5 conectores en bus, cualquiera sirve de entrada
+    reparte la energía de chufe a 4 módulos
     además de los rieles, lleva CV y GATE en bus
     sin componentes activos: la placa más simple del sistema
     certificada por OSHWA

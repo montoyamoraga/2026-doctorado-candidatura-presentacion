@@ -36,7 +36,16 @@ export default {
   ruta: ['popusintesíntesis', 'popu', 'tatsuya takahashi'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    diseñador de sintetizadores
+    ingeniero jefe de sintetizadores análogos en korg, 2010 a 2017
+    serie volca: de Volk, "la gente", como volkswagen, el auto del pueblo
+    celebró que los volca fueran el primer sintetizador de infancias aprendiendo música
+    lo popular no termina en la compra:
+    esquemáticos del monotron publicados, serigrafías que invitan a soldar
+    tomo lo asequible y masivo, me distancio de lo corporativo:
+    un instrumento asequible que sigue siendo caja negra no es suficientemente popular
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

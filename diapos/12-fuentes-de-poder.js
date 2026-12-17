@@ -34,7 +34,15 @@ export default {
   ruta: ['fuentes de poder'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    chufe y chufebu: infraestructura base para el resto de la tesis
+    la fuente externa cuesta unos 5000 CLP en mercadolibre, por eso no la diseño
+    una fuente eurorack comercial, befaco lunchbus:
+    unos 80 USD, más importación, más un mes de espera desde inglaterra
+    chufe rev-a soldada: unos 20 USD en chile
+    y pidiendo más cantidad, el precio baja aún más
+    chufebu: mi primer proyecto certificado por oshwa, el décimo de chile
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

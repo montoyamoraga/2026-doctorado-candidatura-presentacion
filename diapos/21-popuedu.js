@@ -23,7 +23,9 @@ export default {
   ruta: ['derivados', 'popuedu'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    popuedu: colección de placas y productos en desarrollo
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

@@ -49,7 +49,12 @@ export default {
   ruta: ['popusintesíntesis', 'popu', 'manuel scorza', 'populibros'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    populibros peruanos, operativa entre 1963 y 1965
+    más de 60 títulos, casi un millón de ejemplares a bajo costo en perú
+    "vamos a quitarle el frac al libro, vamos a ponerlo en mangas de camisa"
+    tomo de aquí la búsqueda de costos bajos mediante producción masiva
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

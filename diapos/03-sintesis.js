@@ -33,7 +33,14 @@ export default {
   ruta: ['popusintesíntesis', 'síntesis'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    síntesis viene del griego σύν (con, en conjunto) y θέσις (posición, poner)
+    poner juntas distintas partes para componer un todo
+    también resuena como resumen, artificial, suma, integración
+    desde el siglo XX, síntesis sonora: crear sonidos desde fuentes no acústicas
+    dos escuelas: musique concrète en francia, elektronische musik en alemania
+    freire: la síntesis cultural es lo opuesto a la invasión cultural
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

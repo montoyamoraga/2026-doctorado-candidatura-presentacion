@@ -32,7 +32,19 @@ export default {
   ruta: ['popusintesíntesis', 'popu'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    popu: lo popular como signo sobrecargado
+    tres acepciones:
+    educación popular de paulo freire
+    lo masivo y asequible: takahashi y scorza
+    lo público y abierto: oshwa, cern
+    abrir es necesario pero insuficiente: también legible, documentado, en español
+    un sintetizador es popular si:
+    materiales baratos y sin escasez, licencias permisivas,
+    documentación en español, reparable, clonable, modificable,
+    e invita al ruido y a la experimentación
+    sueño: sintetizadores como las guitarras arrumbadas en las esquinas de las casas
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

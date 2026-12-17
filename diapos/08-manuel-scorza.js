@@ -26,7 +26,12 @@ export default {
   ruta: ['popusintesíntesis', 'popu', 'manuel scorza'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    escritor peruano
+    fundó la empresa populibros peruanos
+    conexión paralela a takahashi: lo popular como masivo y a bajo costo,
+    pero en los libros
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

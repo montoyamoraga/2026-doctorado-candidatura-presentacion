@@ -25,7 +25,15 @@ export default {
   ruta: ['carcasa'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    carcasas paramétricas: en vez de casos puntuales,
+    herramientas publicadas para calcular y componer carcasas
+    la carcasa hace usables las perillas, los botones y los nodos de interconexión
+    en la docencia de diseño en chile predomina el clic visual,
+    no lo textual ni lo paramétrico
+    contrapunto: matías serrano prefiere circuitos expuestos,
+    con documentación, poemas y gráficas serigrafiadas en la placa
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
