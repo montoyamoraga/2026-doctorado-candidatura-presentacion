@@ -7,7 +7,7 @@ const secciones = [
   {
     subtitulo: 'atenu',
     parametros: [
-      ['descripción', 'atenuador pasivo eurorack'],
+      ['descripción', 'atenuador pasivo doble eurorack'],
     ],
   },
   {
@@ -21,7 +21,7 @@ const secciones = [
 // lineas de codigo estilo python que se muestran en la diapo:
 //
 // # atenu
-// descripción = "atenuador pasivo eurorack"
+// descripción = "atenuador pasivo doble eurorack"
 //
 // # suma
 // descripción = "mezclador de 3 canales a 1 eurorack"

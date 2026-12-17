@@ -9,6 +9,7 @@ const secciones = [
     subtitulo: 'bote',
     parametros: [
       ['descripción', 'carcasa eurorack de 40 HP'],
+      ['oshwa', 'CL000013'],
       ['detalles', '...'],
     ],
   },

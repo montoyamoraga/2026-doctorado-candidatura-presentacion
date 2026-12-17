@@ -22,7 +22,7 @@ const secciones = [
     parametros: [
       ['diseño', 'kicad 10'],
       ['licencias', ['CERN-OHL-P-2.0', 'CC-BY-SA-4.0']],
-      ['certificación', 'oshwa CL000011'],
+      ['oshwa', ['rev-a CL000011', 'rev-b CL000014']],
       ['revisiones', ['v0.1 rev-a, octubre 2026', 'v0.1 rev-b, noviembre 2026']],
       ['documentación', 'piruetas.xyz/chufe'],
     ],
@@ -51,7 +51,7 @@ export default {
     rev-b: dos headers de 16 pines, pistas más anchas, sin electrolíticos
 
     hardware abierto: CERN-OHL-P-2.0, documentación CC-BY-SA-4.0
-    certificado por OSHWA (CL000011)
+    certificado por OSHWA: rev-a CL000011, rev-b CL000014
     diseño en kicad, con biblioteca propia para el convertidor
 
     créditos: matías serrano revisó esquemático y PCB

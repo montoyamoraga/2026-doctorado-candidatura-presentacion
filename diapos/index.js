@@ -15,11 +15,14 @@ import fuentesDePoder from './10-fuentes-de-poder.js';
 import chufe from './11-chufe.js';
 import chufeRenders from './12-chufe-renders.js';
 import chufebu from './13-chufebu.js';
-import modulos from './14-modulos.js';
-import atenu from './15-atenu.js';
-import suma from './16-suma.js';
-import circuloEstela from './17-circulo-estela.js';
-import agradecimientos from './18-agradecimientos.js';
+import chufebuRenders from './14-chufebu-renders.js';
+import modulos from './15-modulos.js';
+import atenu from './16-atenu.js';
+import atenuRenders from './17-atenu-renders.js';
+import suma from './18-suma.js';
+import sumaRenders from './19-suma-renders.js';
+import circuloEstela from './20-circulo-estela.js';
+import agradecimientos from './21-agradecimientos.js';
 
 export const diapos = [
   titulo,
@@ -35,9 +38,12 @@ export const diapos = [
   chufe,
   chufeRenders,
   chufebu,
+  chufebuRenders,
   modulos,
   atenu,
+  atenuRenders,
   suma,
+  sumaRenders,
   circuloEstela,
   agradecimientos,
 ];

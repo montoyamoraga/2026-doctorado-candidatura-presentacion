@@ -22,7 +22,7 @@ export default {
     renders 3d de chufe v0.1 rev-b, generados desde kicad
     en la vista desde arriba se ven el jack de entrada, el convertidor DC-DC (el bloque negro grande),
     el regulador L7805, los 4 LEDs y los dos headers eurorack de 16 pines
-    en la serigrafía: popusintes, chufe v0 rev b, y la certificación OSHWA CL000011
+    en la serigrafía: popusintes, chufe v0 rev b, y el sello OSHWA
   `,
 
   // cargar las imagenes al empezar la presentacion, no al llegar a la diapo
