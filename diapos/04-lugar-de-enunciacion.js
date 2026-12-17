@@ -10,10 +10,16 @@ const secciones = [
     parametros: [
       ['lugar', 'chile'],
       ['año', '2026'],
-      ['consumo', 'alto, electrónico y computacional'],
-      ['producción', 'baja, electrónica y computacional'],
       ['taller', 'el computador'],
       ['fabricante', 'internet'],
+    ],
+  },
+  {
+    // el subindice _ec dice electronico y computacional
+    subtitulo: 'ec: electrónico y computacional',
+    parametros: [
+      ['consumo_ec', 'alto'],
+      ['producción_ec', 'bajo'],
     ],
   },
 ];

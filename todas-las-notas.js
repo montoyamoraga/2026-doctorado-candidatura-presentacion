@@ -15,7 +15,7 @@ function dosDigitos(n) {
 
 // un bloque por diapo:
 //
-// # 35/36 equipo
+// # 36/37 equipo
 // texto de las notas
 const bloques = diapos.map((diapo, i) => {
   // la ruta si la tiene, si no su nombre corto, si no su numero

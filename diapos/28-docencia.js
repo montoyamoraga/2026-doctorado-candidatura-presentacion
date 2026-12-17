@@ -9,9 +9,21 @@ const secciones = [
     subtitulo: 'docencia',
     parametros: [
       ['lugar', 'escuela de diseño, universidad diego portales'],
-      ['con', 'matías serrano'],
-      ['cursos', ['DIS8644 taller de diseño de máquinas electrónicas', 'DIS8645 taller de diseño de máquinas computacionales', 'DIS09214 pensamiento computacional']],
+    ],
+  },
+  {
+    subtitulo: 'talleres inventados con matías serrano',
+    parametros: [
+      ['primer semestre', 'DIS8644 taller de diseño de máquinas electrónicas'],
+      ['segundo semestre', 'DIS8645 taller de diseño de máquinas computacionales'],
+      ['ayudante 2026', 'emilia guerra'],
       ['libro', 'máquinas sonoras'],
+    ],
+  },
+  {
+    subtitulo: 'curso obligatorio de 2do año',
+    parametros: [
+      ['curso', 'DIS09214 pensamiento computacional'],
     ],
   },
 ];
@@ -26,7 +38,9 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    cursos creados en 2024 con matías serrano, dictados en 2025 y 2026
+    con matías serrano inventamos dos talleres nuevos, creados en 2024
+    dictados en 2025 y 2026
+    este 2026 emilia guerra fue nuestra ayudante en ambos talleres
     máquinas electrónicas en el primer semestre, máquinas computacionales en el segundo
     los talleres de 3er y 4to año con más lista de espera e inscritos de la escuela
     desde 2026 escribimos juntos el libro "máquinas sonoras",

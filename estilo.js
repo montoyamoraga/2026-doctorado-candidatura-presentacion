@@ -317,6 +317,10 @@ function sangriaDe(resultado, sangria) {
   return resultado.length === 0 ? 0 : sangria;
 }
 
+// fraccion de cada celda de la galeria que queda libre como margen,
+// para separar las imagenes entre si (0.1 = 10%)
+const margenGaleria = 0.1;
+
 // crea una galeria de imagenes para una diapo
 // imagenes es una lista de [ruta del archivo, etiqueta]
 // las imagenes se cargan con cargarGaleria y se dibujan con dibujarGaleria
@@ -343,7 +347,8 @@ export function cargarGaleria(p, galeria) {
 
 // dibuja las imagenes de la galeria en una grilla,
 // cada una con su etiqueta abajo como comentario de python
-// elige el numero de columnas que deja las imagenes mas grandes
+// todas las imagenes quedan del mismo alto, el mas grande que cabe,
+// y se elige el numero de columnas que deja las imagenes mas grandes
 export function dibujarGaleria(p, galeria, yArriba = 15 * p.height / 100) {
   cargarGaleria(p, galeria);
 
@@ -356,22 +361,36 @@ export function dibujarGaleria(p, galeria, yArriba = 15 * p.height / 100) {
   const tamanoEtiqueta = tamanos.textoMigas;
   const altoEtiqueta = tamanoEtiqueta * 2;
 
-  // probar cada numero de columnas y quedarse con el que da celdas mas grandes
+  // proporcion ancho / alto de cada imagen
+  // (1 mientras no termina de cargar, y se reacomoda al cargar)
+  const proporciones = galeria.imagenes.map((elemento) =>
+    elemento.imagen ? elemento.imagen.width / elemento.imagen.height : 1);
+
+  // probar cada numero de columnas: en cada celda, cada imagen puede
+  // crecer hasta tocar el ancho o el alto de la celda (menos el margen);
+  // el alto comun es el de la imagen que menos crece,
+  // y nos quedamos con las columnas que dan el alto comun mas grande
   let columnas = 1;
-  let lado = 0;
+  let altoImagen = 0;
   for (let c = 1; c <= total; c++) {
-    const filas = Math.ceil(total / c);
-    const ladoPosible = Math.min(anchoMaximo / c, altoMaximo / filas - altoEtiqueta);
-    if (ladoPosible > lado) {
-      lado = ladoPosible;
+    const filasPosibles = Math.ceil(total / c);
+    const anchoCelda = (anchoMaximo / c) * (1 - margenGaleria);
+    const altoCelda = (altoMaximo / filasPosibles - altoEtiqueta) * (1 - margenGaleria);
+    const altoPosible = Math.min(...proporciones.map((proporcion) => Math.min(altoCelda, anchoCelda / proporcion)));
+    if (altoPosible > altoImagen) {
+      altoImagen = altoPosible;
       columnas = c;
     }
   }
   const filas = Math.ceil(total / columnas);
+  const anchoCelda = anchoMaximo / columnas;
+
+  // cada fila: margen arriba, imagen, etiqueta
+  const espacio = altoImagen * margenGaleria;
+  const altoFila = espacio + altoImagen + altoEtiqueta;
 
   // centrar la grilla verticalmente
-  const altoGrilla = filas * (lado + altoEtiqueta);
-  const yInicial = yArriba + (altoMaximo - altoGrilla) / 2;
+  const yInicial = yArriba + (altoMaximo - filas * altoFila) / 2;
 
   p.textFont(fuentes.terminal);
   p.textSize(tamanoEtiqueta);
@@ -383,20 +402,19 @@ export function dibujarGaleria(p, galeria, yArriba = 15 * p.height / 100) {
     const columna = i % columnas;
     // centrar la ultima fila si tiene menos imagenes
     const enEstaFila = Math.min(columnas, total - fila * columnas);
-    const xFila = x + (anchoMaximo - enEstaFila * lado) / 2;
-    const xCelda = xFila + columna * lado;
-    const yCelda = yInicial + fila * (lado + altoEtiqueta);
+    const xFila = x + (anchoMaximo - enEstaFila * anchoCelda) / 2;
+    const xCentro = xFila + (columna + 0.5) * anchoCelda;
+    const yImagen = yInicial + fila * altoFila + espacio / 2;
 
     if (elemento.imagen) {
-      // mantener la proporcion de la imagen dentro de la celda cuadrada
-      const escala = Math.min(lado / elemento.imagen.width, lado / elemento.imagen.height);
-      const ancho = elemento.imagen.width * escala;
-      const alto = elemento.imagen.height * escala;
-      p.image(elemento.imagen, xCelda + (lado - ancho) / 2, yCelda + (lado - alto) / 2, ancho, alto);
+      // todas del mismo alto, manteniendo la proporcion de cada una
+      const ancho = altoImagen * proporciones[i];
+      p.image(elemento.imagen, xCentro - ancho / 2, yImagen, ancho, altoImagen);
     }
 
+    // etiqueta justo debajo de la imagen
     p.noStroke();
     p.fill(...colores.gris);
-    p.text('# ' + elemento.etiqueta, xCelda + lado / 2, yCelda + lado);
+    p.text('# ' + elemento.etiqueta, xCentro, yImagen + altoImagen + tamanoEtiqueta / 2);
   });
 }
