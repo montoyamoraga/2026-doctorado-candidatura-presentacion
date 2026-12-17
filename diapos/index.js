@@ -32,12 +32,13 @@ import popusintesCodigo from './26-popusintes-codigo.js';
 import docencia from './27-docencia.js';
 import derivados from './28-derivados.js';
 import popucompus from './29-popucompus.js';
-import popuedu from './30-popuedu.js';
-import planDeTrabajo from './31-plan-de-trabajo.js';
-import indiceTentativo from './32-indice-tentativo.js';
-import resultadosEsperados from './33-resultados-esperados.js';
-import equipo from './34-equipo.js';
-import agradecimientos from './35-agradecimientos.js';
+import popucompusPlacas from './30-popucompus-placas.js';
+import popuedu from './31-popuedu.js';
+import planDeTrabajo from './32-plan-de-trabajo.js';
+import indiceTentativo from './33-indice-tentativo.js';
+import resultadosEsperados from './34-resultados-esperados.js';
+import equipo from './35-equipo.js';
+import agradecimientos from './36-agradecimientos.js';
 
 export const diapos = [
   espera,
@@ -70,6 +71,7 @@ export const diapos = [
   docencia,
   derivados,
   popucompus,
+  popucompusPlacas,
   popuedu,
   planDeTrabajo,
   indiceTentativo,

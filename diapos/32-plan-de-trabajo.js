@@ -58,23 +58,39 @@ export default {
     // la grilla de meses ocupa el resto del ancho
     const xGrilla = x + anchoNombres;
     const anchoMes = (ancho - anchoNombres) / totalMeses;
-    const altoFila = alto / (tareas.length + 1);
+    // 2 filas de encabezado (años y trimestres) y una fila por tarea
+    const filasEncabezado = 2;
+    const altoFila = alto / (tareas.length + filasEncabezado);
+    const yTareas = yArriba + filasEncabezado * altoFila;
 
-    // años arriba, como comentarios de python, y lineas que separan los años
-    p.textAlign(p.LEFT, p.BASELINE);
-    anos.forEach((ano, i) => {
-      const xAno = xGrilla + i * 12 * anchoMes;
-      p.noStroke();
-      p.fill(...colores.gris);
-      p.text('# ' + ano, xAno, yArriba + altoFila * 0.6);
-      p.stroke(...colores.grisOscuro);
-      p.line(xAno, yArriba + altoFila * 0.8, xAno, yArriba + alto);
-    });
+    // lineas verticales: tenues entre trimestres, mas marcadas entre años
+    p.strokeWeight(1);
+    for (let mes = 0; mes <= totalMeses; mes += 3) {
+      const xLinea = xGrilla + mes * anchoMes;
+      const esAno = mes % 12 === 0;
+      p.stroke(...(esAno ? colores.gris : colores.grisOscuro));
+      p.line(xLinea, esAno ? yArriba : yArriba + altoFila, xLinea, yArriba + alto);
+    }
     p.noStroke();
+
+    // años arriba, como comentarios de python
+    p.textAlign(p.LEFT, p.BASELINE);
+    p.fill(...colores.gris);
+    anos.forEach((ano, i) => {
+      p.text('# ' + ano, xGrilla + i * 12 * anchoMes + anchoCaracter / 2, yArriba + altoFila * 0.6);
+    });
+
+    // trimestres debajo, centrados en sus 3 meses: T1, T2, T3, T4
+    p.textAlign(p.CENTER, p.BASELINE);
+    for (let trimestre = 0; trimestre < totalMeses / 3; trimestre++) {
+      const xCentro = xGrilla + (trimestre * 3 + 1.5) * anchoMes;
+      p.text('T' + (trimestre % 4 + 1), xCentro, yArriba + altoFila * 1.6);
+    }
+    p.textAlign(p.LEFT, p.BASELINE);
 
     // una fila por tarea: nombre en rosado, barra en blanco
     tareas.forEach(([nombre, inicio, fin], i) => {
-      const yFila = yArriba + (i + 1) * altoFila;
+      const yFila = yTareas + i * altoFila;
       p.fill(...colores.rosado);
       p.text(nombre, x, yFila + altoFila * 0.6);
       p.fill(...colores.blanco);
