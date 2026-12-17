@@ -39,27 +39,10 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    chufe es la fuente de alimentación del sistema
-    convierte 12 V de un adaptador común en los rieles de eurorack: +12 V, -12 V y +5 V
-    entrada protegida contra polaridad inversa
-    ±12 V salen de un convertidor DC-DC aislado de 20 W
-    +5 V sale de un regulador lineal L7805, alimentado desde +12 V
-    4 LEDs (entrada y cada riel), para ver de un vistazo que todo funciona
-
-    dos revisiones fabricadas y probadas este año:
-    rev-a en octubre, rev-b en noviembre
-    rev-b: dos headers de 16 pines, pistas más anchas, sin electrolíticos
-
-    hardware abierto: CERN-OHL-P-2.0, documentación CC-BY-SA-4.0
-    certificado por OSHWA: rev-a CL000011, rev-b CL000014
-    diseño en kicad, con biblioteca propia para el convertidor
-
-    créditos: matías serrano revisó esquemático y PCB
-
-    pendiente para rev-1: condensadores en la entrada y salidas del convertidor
-    (todos cerámicos, para que la placa dure más)
-
-    siguiente: chufebu, el bus que chufe alimenta
+    chufe: la fuente de alimentación del sistema
+    de 12 V de un adaptador común a +12 V, -12 V y +5 V
+    convertidor DC-DC aislado para ±12 V, regulador L7805 para +5 V
+    dos revisiones fabricadas y probadas, certificada por OSHWA
   `,
 
   // p es la instancia de p5

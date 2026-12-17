@@ -40,24 +40,10 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    atenu es el módulo más simple: dos atenuadores pasivos
-    cada canal: entrada, potenciómetro y salida
-    el potenciómetro es un divisor de voltaje: entrada en un extremo, GND en el otro, salida en el cursor
-    solo atenúa, ganancia entre 0 y 1: no amplifica ni invierte
-    no necesita alimentación
-    sin cable en la entrada, la salida queda en 0 V (switch a GND en el jack)
-
-    rev-a (octubre): funcionó, pero los potenciómetros quedaron al revés
-    el esquemático estaba bien, el error era la huella: pads 1 y 3 intercambiados
-    es el mismo error que tuvo suma rev-a
-    rev-b (noviembre): huella propia corregida, y simulación spice en kicad
-
-    simulación: con los potenciómetros en 0.75 y 0.25,
-    salen 3.16 V y 1.05 V de pico para 5 V de entrada
-
-    panel de 5 HP hecho en openscad, con módulos compartidos de popusintes
-    hardware abierto: CERN-OHL-P-2.0, panel y documentación CC-BY-SA-4.0
-    certificado por OSHWA (CL000015)
+    atenu: dos atenuadores pasivos, sin alimentación
+    cada potenciómetro es un divisor de voltaje: ganancia entre 0 y 1
+    rev-a tenía los potenciómetros al revés, por un error de huella
+    lo corregí en rev-b y lo verifiqué con simulación spice
   `,
 
   // p es la instancia de p5

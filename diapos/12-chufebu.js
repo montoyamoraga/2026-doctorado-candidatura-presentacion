@@ -38,20 +38,10 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    chufebu reparte la energía de chufe a los módulos
-    5 headers eurorack de 16 pines, todos conectados en bus
-    además de +12 V, -12 V y +5 V, también lleva CV y GATE en bus
-    sin componentes activos: solo headers y pistas, la placa más simple del sistema
-
-    dos revisiones, las dos fabricadas y probadas:
-    rev-a en octubre, con 5 conectores molex KK-396
-    rev-b en noviembre, sin los molex, placa de 100 × 40 mm con 4 agujeros M3
-
-    hardware abierto: CERN-OHL-P-2.0, documentación CC-BY-SA-4.0
-    certificado por OSHWA: rev-a CL000010, rev-b CL000012
-    solo usa bibliotecas estándar de kicad: se abre sin instalar nada
-
-    créditos: matías serrano revisó esquemático y PCB
+    chufebu: reparte la energía de chufe a 5 módulos
+    además de los rieles, lleva CV y GATE en bus
+    sin componentes activos: la placa más simple del sistema
+    certificada por OSHWA
   `,
 
   // p es la instancia de p5

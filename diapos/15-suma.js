@@ -39,26 +39,10 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    suma mezcla 3 entradas en 1 salida, cada entrada con su potenciómetro
-    usa un amplificador operacional dual TL072
-    alimentación ±12 V por header de 10 pines,
-    con diodos schottky contra polaridad inversa
-
-    rev-a (octubre) no funcionó tal como vino armada:
-    los diodos quedaron montados al revés por la serigrafía de la huella,
-    y los rieles cayeron a ±1.5 V en vez de ±11.7 V
-    salida muy baja (~1 Vpp en vez de 5 Vpp) y deformada
-    además, los potenciómetros quedaron al revés (mismo error que atenu)
-    el esquemático estaba bien: los errores eran de las huellas
-
-    rev-b (noviembre): huellas propias corregidas, sin la salida invertida,
-    placa ruteada de nuevo, y panel
-    simulada en ngspice antes de fabricar:
-    4.95 Vpp con el potenciómetro al máximo, y la simulación reproduce la falla de rev-a
-
-    modelos spice propios del TL072 y del 1N5817W, escritos desde las hojas de datos
-    hardware abierto: CERN-OHL-P-2.0, panel y documentación CC-BY-SA-4.0
-    certificado por OSHWA (CL000016)
+    suma: mezcla 3 entradas en 1 salida, con un TL072
+    rev-a no funcionó: errores en las huellas, no en el esquemático
+    la simulación spice reproduce la falla, y rev-b la corrige
+    método: simular antes de fabricar, y documentar los errores en público
   `,
 
   // p es la instancia de p5
