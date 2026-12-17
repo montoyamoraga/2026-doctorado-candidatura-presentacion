@@ -202,9 +202,28 @@ export function dibujarBloque(p, lineas, yArriba = 15 * p.height / 100) {
   // alto de cada linea, relativo al tamano de texto
   const interlineado = 1.4;
 
-  // tamano que cabe a lo ancho
+  // partir las lineas largas en varias, partiendo desde el tamano normal
+  // si no caben a lo alto, achicar un poco y volver a partir
+  p.textFont(fuentes.terminal);
+  let tamano = tamanos.textoCuerpo;
+  let partidas;
+  while (true) {
+    p.textSize(tamano);
+    const anchoCaracter = p.textWidth('mm') - p.textWidth('m');
+    const maximoCaracteres = Math.floor(anchoMaximo / anchoCaracter);
+    partidas = lineas.flatMap((segmentos) => partirLinea(segmentos, maximoCaracteres));
+    const caben = partidas.length * tamano * interlineado <= altoMaximo;
+    // tamano minimo, para no quedar en un ciclo infinito
+    if (caben || tamano < 8) {
+      break;
+    }
+    tamano *= 0.9;
+  }
+  lineas = partidas;
+
+  // por si queda alguna palabra mas larga que el ancho
   const textos = lineas.map((segmentos) => segmentos.map(([texto]) => texto).join(''));
-  let tamano = calcularTamano(p, textos, anchoMaximo, tamanos.textoCuerpo);
+  tamano = calcularTamano(p, textos, anchoMaximo, tamano);
 
   // y que tambien quepa a lo alto
   tamano = Math.min(tamano, altoMaximo / (lineas.length * interlineado));
@@ -217,4 +236,63 @@ export function dibujarBloque(p, lineas, yArriba = 15 * p.height / 100) {
   lineas.forEach((segmentos, i) => {
     dibujarSegmentos(p, segmentos, x, yInicial + i * tamano * interlineado);
   });
+}
+
+// parte una linea de segmentos [texto, color] en varias lineas
+// de a lo mas maximoCaracteres, cortando en los espacios
+// las lineas que siguen quedan con sangria, alineadas despues de la primera comilla
+// (para que el valor de parametro = "valor" se lea como un bloque)
+function partirLinea(segmentos, maximoCaracteres) {
+  const texto = segmentos.map(([t]) => t).join('');
+  if (texto.length <= maximoCaracteres) {
+    return [segmentos];
+  }
+
+  // sangria: hasta despues de la primera comilla, si no esta muy a la derecha
+  const comilla = texto.indexOf('"');
+  const sangria = comilla >= 0 && comilla < maximoCaracteres / 2 ? comilla + 1 : 0;
+  const colorSangria = segmentos[segmentos.length - 1][1];
+
+  // separar en palabras con su color, manteniendo los espacios pegados a cada palabra
+  const palabras = [];
+  for (const [t, color] of segmentos) {
+    for (const palabra of t.match(/\S+\s*|\s+/g) || []) {
+      palabras.push([palabra, color]);
+    }
+  }
+
+  const resultado = [];
+  let actual = [];
+  let largo = 0;
+  for (const [palabra, color] of palabras) {
+    const largoSinEspacio = palabra.trimEnd().length;
+    if (largo > sangriaDe(resultado, sangria) && largo + largoSinEspacio > maximoCaracteres) {
+      resultado.push(actual);
+      actual = [[' '.repeat(sangria), colorSangria]];
+      largo = sangria;
+    }
+    actual.push([palabra, color]);
+    largo += palabra.length;
+  }
+  resultado.push(actual);
+
+  // juntar palabras seguidas del mismo color en un solo segmento
+  return resultado.map((linea) => {
+    const juntos = [];
+    for (const [t, color] of linea) {
+      const ultimo = juntos[juntos.length - 1];
+      if (ultimo && ultimo[1] === color) {
+        ultimo[0] += t;
+      } else {
+        juntos.push([t, color]);
+      }
+    }
+    return juntos;
+  });
+}
+
+// cuantos caracteres de sangria tiene la linea que se esta armando
+// (la primera linea no tiene sangria, las demas si)
+function sangriaDe(resultado, sangria) {
+  return resultado.length === 0 ? 0 : sangria;
 }
