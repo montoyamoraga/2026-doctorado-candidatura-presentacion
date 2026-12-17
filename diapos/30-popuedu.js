@@ -8,7 +8,7 @@ const secciones = [
   {
     subtitulo: 'popuedu',
     parametros: [
-      ['descripción', '...'],
+      ['descripción', 'colección de placas y productos en desarrollo'],
       ['detalles', '...'],
     ],
   },
