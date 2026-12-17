@@ -13,6 +13,8 @@ export const colores = {
   rosado: [255, 105, 180],
   // gris para comentarios, como en un editor de codigo
   gris: [128],
+  // gris oscuro para lo que queda apagado junto a un resaltado
+  grisOscuro: [50],
 };
 
 // tamanos usados
@@ -173,16 +175,34 @@ function textoDeValor(valor) {
 }
 
 // dibuja una palabra grande hecha de partes,
-// con las partes resaltadas en rosado y las demas en gris
+// con las partes resaltadas en rosado y subrayadas,
+// y las demas apagadas en gris oscuro, para que el contraste se note
 // partes es una lista de [texto, resaltado]
 // por ejemplo: [['popu', false], ['sintesíntesis', true]]
 // y es la altura de la linea base
 export function dibujarResaltado(p, partes, y) {
+  const x = 10 * p.width / 100;
   const texto = partes.map(([t]) => t).join('');
-  p.textSize(calcularTamano(p, [texto], 80 * p.width / 100, tamanos.textoResaltado));
+  const tamano = calcularTamano(p, [texto], 80 * p.width / 100, tamanos.textoResaltado);
+  p.textSize(tamano);
 
-  const segmentos = partes.map(([t, resaltado]) => [t, resaltado ? colores.rosado : colores.gris]);
-  dibujarSegmentos(p, segmentos, 10 * p.width / 100, y);
+  const segmentos = partes.map(([t, resaltado]) => [t, resaltado ? colores.rosado : colores.grisOscuro]);
+  dibujarSegmentos(p, segmentos, x, y);
+
+  // subrayado rosado bajo cada parte resaltada
+  // (mismo truco que en dibujarParametro para el ancho real de un caracter)
+  const anchoCaracter = p.textWidth('mm') - p.textWidth('m');
+  const grosor = Math.max(2, tamano / 12);
+  const ySubrayado = y + tamano / 4;
+  p.noStroke();
+  p.fill(...colores.rosado);
+  let columna = 0;
+  for (const [t, resaltado] of partes) {
+    if (resaltado) {
+      p.rect(x + columna * anchoCaracter, ySubrayado, t.length * anchoCaracter, grosor);
+    }
+    columna += t.length;
+  }
 }
 
 // dibuja un bloque de lineas (listas de segmentos)
