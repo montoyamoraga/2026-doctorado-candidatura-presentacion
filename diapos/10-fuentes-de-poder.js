@@ -7,7 +7,7 @@ const secciones = [
   {
     subtitulo: 'chufe',
     parametros: [
-      ['descripción', 'transformador de poder eurorack'],
+      ['descripción', 'fuente de alimentación eurorack'],
     ],
   },
   {
@@ -21,7 +21,7 @@ const secciones = [
 // lineas de codigo estilo python que se muestran en la diapo:
 //
 // # chufe
-// descripción = "transformador de poder eurorack"
+// descripción = "fuente de alimentación eurorack"
 //
 // # chufebu
 // descripción = "bus de alimentación eurorack"

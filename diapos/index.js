@@ -13,12 +13,13 @@ import carcasa from './08-carcasa.js';
 import bote from './09-bote.js';
 import fuentesDePoder from './10-fuentes-de-poder.js';
 import chufe from './11-chufe.js';
-import chufebu from './12-chufebu.js';
-import modulos from './13-modulos.js';
-import atenu from './14-atenu.js';
-import suma from './15-suma.js';
-import circuloEstela from './16-circulo-estela.js';
-import agradecimientos from './17-agradecimientos.js';
+import chufeRenders from './12-chufe-renders.js';
+import chufebu from './13-chufebu.js';
+import modulos from './14-modulos.js';
+import atenu from './15-atenu.js';
+import suma from './16-suma.js';
+import circuloEstela from './17-circulo-estela.js';
+import agradecimientos from './18-agradecimientos.js';
 
 export const diapos = [
   titulo,
@@ -32,6 +33,7 @@ export const diapos = [
   bote,
   fuentesDePoder,
   chufe,
+  chufeRenders,
   chufebu,
   modulos,
   atenu,

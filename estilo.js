@@ -296,3 +296,87 @@ function partirLinea(segmentos, maximoCaracteres) {
 function sangriaDe(resultado, sangria) {
   return resultado.length === 0 ? 0 : sangria;
 }
+
+// crea una galeria de imagenes para una diapo
+// imagenes es una lista de [ruta del archivo, etiqueta]
+// las imagenes se cargan con cargarGaleria y se dibujan con dibujarGaleria
+export function crearGaleria(imagenes) {
+  return {
+    imagenes: imagenes.map(([ruta, etiqueta]) => ({ ruta, etiqueta, imagen: null })),
+    cargando: false,
+  };
+}
+
+// empieza a cargar las imagenes de la galeria (una sola vez)
+export function cargarGaleria(p, galeria) {
+  if (galeria.cargando) {
+    return;
+  }
+  galeria.cargando = true;
+  for (const elemento of galeria.imagenes) {
+    // en p5 2.x loadImage devuelve una promesa
+    p.loadImage(elemento.ruta).then((imagen) => {
+      elemento.imagen = imagen;
+    });
+  }
+}
+
+// dibuja las imagenes de la galeria en una grilla,
+// cada una con su etiqueta abajo como comentario de python
+// elige el numero de columnas que deja las imagenes mas grandes
+export function dibujarGaleria(p, galeria, yArriba = 15 * p.height / 100) {
+  cargarGaleria(p, galeria);
+
+  const yAbajo = 95 * p.height / 100;
+  const x = 10 * p.width / 100;
+  const anchoMaximo = 80 * p.width / 100;
+  const altoMaximo = yAbajo - yArriba;
+
+  const total = galeria.imagenes.length;
+  const tamanoEtiqueta = tamanos.textoMigas;
+  const altoEtiqueta = tamanoEtiqueta * 2;
+
+  // probar cada numero de columnas y quedarse con el que da celdas mas grandes
+  let columnas = 1;
+  let lado = 0;
+  for (let c = 1; c <= total; c++) {
+    const filas = Math.ceil(total / c);
+    const ladoPosible = Math.min(anchoMaximo / c, altoMaximo / filas - altoEtiqueta);
+    if (ladoPosible > lado) {
+      lado = ladoPosible;
+      columnas = c;
+    }
+  }
+  const filas = Math.ceil(total / columnas);
+
+  // centrar la grilla verticalmente
+  const altoGrilla = filas * (lado + altoEtiqueta);
+  const yInicial = yArriba + (altoMaximo - altoGrilla) / 2;
+
+  p.textFont(fuentes.terminal);
+  p.textSize(tamanoEtiqueta);
+  p.textAlign(p.CENTER, p.TOP);
+  p.imageMode(p.CORNER);
+
+  galeria.imagenes.forEach((elemento, i) => {
+    const fila = Math.floor(i / columnas);
+    const columna = i % columnas;
+    // centrar la ultima fila si tiene menos imagenes
+    const enEstaFila = Math.min(columnas, total - fila * columnas);
+    const xFila = x + (anchoMaximo - enEstaFila * lado) / 2;
+    const xCelda = xFila + columna * lado;
+    const yCelda = yInicial + fila * (lado + altoEtiqueta);
+
+    if (elemento.imagen) {
+      // mantener la proporcion de la imagen dentro de la celda cuadrada
+      const escala = Math.min(lado / elemento.imagen.width, lado / elemento.imagen.height);
+      const ancho = elemento.imagen.width * escala;
+      const alto = elemento.imagen.height * escala;
+      p.image(elemento.imagen, xCelda + (lado - ancho) / 2, yCelda + (lado - alto) / 2, ancho, alto);
+    }
+
+    p.noStroke();
+    p.fill(...colores.gris);
+    p.text('# ' + elemento.etiqueta, xCelda + lado / 2, yCelda + lado);
+  });
+}

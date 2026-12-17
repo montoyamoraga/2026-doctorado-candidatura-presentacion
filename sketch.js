@@ -44,6 +44,13 @@ const sketch = (p) => {
     // lienzo pantalla completa
     p.createCanvas(p.windowWidth, p.windowHeight);
 
+    // empezar a cargar las imagenes de las diapos que tengan
+    for (const diapo of diapos) {
+      if (diapo.cargar) {
+        diapo.cargar(p);
+      }
+    }
+
     // saltar a diapo desde url
     const h = parseInt(location.hash.slice(1));
     if (!isNaN(h)) {
