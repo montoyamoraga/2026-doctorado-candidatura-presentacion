@@ -112,6 +112,10 @@ const lineas = [
 
 // diapo de agradecimientos
 export default {
+  // nombre corto de la diapo, para las paginas de notas
+  // (esta diapo no tiene ruta, porque no lleva migas de pan)
+  nombre: 'agradecimientos',
+
   // notas para presentar (se ven en notas.html, en el celular)
   notas: ``,
 

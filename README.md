@@ -10,6 +10,8 @@ las flechas del celular y del computador cambian de diapo en ambos.
 
 las notas de cada diapo se escriben en el campo `notas` de su archivo en `diapos/`.
 
+para ver todas las notas juntas, de corrido y con un botón para copiarlas, abrir `todas-las-notas.html`.
+
 ## respaldo: github pages
 
 la presentación también está publicada en github pages, sin servidor:

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <!-- todas las notas de todas las diapos en una pagina, para copiar y pegar -->
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>todas las notas</title>
+    <style>
+      /* misma estetica de terminal que las diapos */
+      body {
+        margin: 0;
+        padding: 16px;
+        background: #000;
+        color: #fff;
+        font-family: monospace;
+      }
+
+      #copiar {
+        font: inherit;
+        font-size: 18px;
+        padding: 8px 16px;
+        color: #000;
+        background: rgb(255, 105, 180);
+        border: none;
+        cursor: pointer;
+      }
+
+      #texto {
+        font-size: 18px;
+        line-height: 1.4;
+        white-space: pre-wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <button id="copiar">copiar todo</button>
+    <pre id="texto"></pre>
+
+    <script type="module" src="./todas-las-notas.js"></script>
+  </body>
+</html>

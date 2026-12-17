@@ -1,15 +1,22 @@
 import { colores, tamanos, dibujarParametro, calcularTamano } from '../estilo.js';
 
 // parametros de la diapo de titulo
+// ordenados de lo general a lo particular
 const parametros = [
-  ['título', 'popusintesíntesis'],
-  ['autor', 'aarón montoya moraga'],
-  ['examen', 'candidatura'],
+  ['fecha', '21 de diciembre de 2026'],
+  ['institución', 'idea usach'],
   ['programa', 'doctorado en artes y humanidades'],
+  ['examen', 'candidatura'],
+  ['título', 'popusintesíntesis'],
+  ['persona', 'aarón montoya moraga'],
 ];
 
 // diapo de titulo
 export default {
+  // nombre corto de la diapo, para las paginas de notas
+  // (esta diapo no tiene ruta, porque no lleva migas de pan)
+  nombre: 'título',
+
   // notas para presentar (se ven en notas.html, en el celular)
   notas: ``,
 
@@ -27,7 +34,8 @@ export default {
     p.textSize(calcularTamano(p, lineas, anchoMaximo, tamanos.textoTitulo));
 
     parametros.forEach(([parametro, valor], i) => {
-      dibujarParametro(p, parametro, valor, x, (50 + 10 * i) * p.height / 100);
+      // desde 40% del alto, cada 9%, para que la ultima linea quede en 85%
+      dibujarParametro(p, parametro, valor, x, (40 + 9 * i) * p.height / 100);
     });
   },
 };

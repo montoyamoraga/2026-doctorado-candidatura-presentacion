@@ -4,6 +4,7 @@
 
 import { diapos } from './diapos/index.js';
 import { avisarDiapo, escucharDiapo } from './sincronizar.js';
+import { quitarSangria } from './sangria.js';
 
 const elementos = {
   numero: document.getElementById('numero'),
@@ -18,24 +19,14 @@ const elementos = {
 
 let actual = 0;
 
-// nombre corto de una diapo: el ultimo elemento de su ruta
+// nombre corto de una diapo: el ultimo elemento de su ruta,
+// o su campo nombre si no tiene ruta (como titulo y agradecimientos)
 function nombreDiapo(i) {
   const ruta = diapos[i].ruta;
   if (ruta && ruta.length > 0) {
     return ruta[ruta.length - 1];
   }
-  return 'diapo ' + (i + 1);
-}
-
-// quita la sangria comun de un texto multilinea
-// (para escribir las notas con sangria dentro del archivo de cada diapo)
-function quitarSangria(texto) {
-  const lineas = texto.replace(/^\n+|\s+$/g, '').split('\n');
-  const sangrias = lineas
-    .filter((l) => l.trim() !== '')
-    .map((l) => l.match(/^ */)[0].length);
-  const minima = sangrias.length > 0 ? Math.min(...sangrias) : 0;
-  return lineas.map((l) => l.slice(minima)).join('\n');
+  return diapos[i].nombre || 'diapo ' + (i + 1);
 }
 
 function mostrar() {
