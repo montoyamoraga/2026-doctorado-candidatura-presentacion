@@ -1,16 +1,7 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, dibujarBloque } from '../estilo.js';
 
-// secciones de la diapo de comision
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [rol, persona]
-const secciones = [
-  {
-    subtitulo: 'comisión',
-    parametros: [
-      ['guiatura', 'cynthia shuffer'],
-    ],
-  },
-];
+// guiatura
+const guiatura = 'cynthia shuffer';
 
 // evaluadores, uno por linea
 // (agregar aqui mas personas)
@@ -20,17 +11,24 @@ const evaluadores = [
   'carolina espinoza',
 ];
 
-// lineas de codigo estilo python que se muestran en la diapo:
+// lineas de codigo estilo python que se muestran en la diapo,
+// con una linea en blanco entre comision, guiatura y evaluadores:
 //
 // # comisión
+//
 // guiatura = "cynthia shuffer"
+//
 // evaluadores = [
 //     "felipe cussen",
 //     "josé santos herceg",
 //     "carolina espinoza",
 // ]
+const enBlanco = [['', colores.blanco]];
 const lineas = [
-  ...lineasDeSecciones(secciones),
+  [['# comisión', colores.gris]],
+  enBlanco,
+  [['guiatura', colores.rosado], [' = ', colores.rosado], ['"' + guiatura + '"', colores.blanco]],
+  enBlanco,
   [['evaluadores', colores.rosado], [' = ', colores.rosado], ['[', colores.blanco]],
   ...evaluadores.map((persona) => [['    "' + persona + '",', colores.blanco]]),
   [[']', colores.blanco]],

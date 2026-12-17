@@ -83,7 +83,7 @@ export const raizMigas = 'candidatura';
 // dibuja las migas de pan arriba de la diapo,
 // por ejemplo:  candidatura > fuentes de poder          02/05
 // ruta es la lista de temas de la diapo, ej: ['fuentes de poder']
-// numero es la diapo actual (desde 1) y total es la cantidad de diapos
+// numero es la diapo actual (desde 0) y total es el numero de la ultima diapo
 export function dibujarMigas(p, ruta, numero, total) {
   const y = 7 * p.height / 100;
   const xIzquierda = 10 * p.width / 100;

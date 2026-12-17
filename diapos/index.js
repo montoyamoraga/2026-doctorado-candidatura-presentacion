@@ -2,6 +2,7 @@
 // para agregar o reordenar diapos,
 // solo hay que cambiar este archivo
 
+import espera from './00-espera.js';
 import titulo from './01-titulo.js';
 import comision from './02-comision.js';
 import sintesintesis from './03-sintesintesis.js';
@@ -26,6 +27,7 @@ import equipo from './21-equipo.js';
 import agradecimientos from './22-agradecimientos.js';
 
 export const diapos = [
+  espera,
   titulo,
   comision,
   sintesintesis,

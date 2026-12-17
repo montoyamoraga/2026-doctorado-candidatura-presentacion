@@ -11,11 +11,14 @@ const parametros = [
   ['persona', 'aarón montoya moraga'],
 ];
 
+// comentario arriba de los parametros
+const comentario = '# coordenadas';
+
 // diapo de titulo
 export default {
-  // nombre corto de la diapo, para las paginas de notas
-  // (esta diapo no tiene ruta, porque no lleva migas de pan)
-  nombre: 'título',
+  // ruta para las migas de pan arriba de la diapo
+  // (sketch.js las dibuja: candidatura > título)
+  ruta: ['título'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: ``,
@@ -31,7 +34,12 @@ export default {
 
     // cada linea se ve como: parametro = "valor"
     const lineas = parametros.map(([parametro, valor]) => parametro + ' = "' + valor + '"');
-    p.textSize(calcularTamano(p, lineas, anchoMaximo, tamanos.textoTitulo));
+    p.textSize(calcularTamano(p, [comentario, ...lineas], anchoMaximo, tamanos.textoTitulo));
+
+    // comentario de python en gris, una linea arriba de los parametros (31%)
+    p.textAlign(p.LEFT, p.BASELINE);
+    p.fill(...colores.gris);
+    p.text(comentario, x, 31 * p.height / 100);
 
     parametros.forEach(([parametro, valor], i) => {
       // desde 40% del alto, cada 9%, para que la ultima linea quede en 85%

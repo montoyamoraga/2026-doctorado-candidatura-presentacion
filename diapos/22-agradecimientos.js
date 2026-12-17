@@ -112,9 +112,9 @@ const lineas = [
 
 // diapo de agradecimientos
 export default {
-  // nombre corto de la diapo, para las paginas de notas
-  // (esta diapo no tiene ruta, porque no lleva migas de pan)
-  nombre: 'agradecimientos',
+  // ruta para las migas de pan arriba de la diapo
+  // (sketch.js las dibuja: candidatura > agradecimientos)
+  ruta: ['agradecimientos'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: ``,
@@ -127,7 +127,9 @@ export default {
     // margen de 10% a cada lado
     const x = 10 * p.width / 100;
     const anchoMaximo = 80 * p.width / 100;
-    const altoMaximo = 80 * p.height / 100;
+    // el bloque va entre 15% y 90% del alto, bajo las migas de pan
+    const yArriba = 15 * p.height / 100;
+    const altoMaximo = 75 * p.height / 100;
 
     // alto de cada linea, relativo al tamano de texto
     const interlineado = 1.4;
@@ -140,9 +142,9 @@ export default {
     tamano = Math.min(tamano, altoMaximo / (lineas.length * interlineado));
     p.textSize(tamano);
 
-    // centrar el bloque de codigo verticalmente
+    // centrar el bloque de codigo verticalmente en su espacio
     const altoBloque = lineas.length * tamano * interlineado;
-    const yInicial = (p.height - altoBloque) / 2 + tamano;
+    const yInicial = yArriba + (altoMaximo - altoBloque) / 2 + tamano;
 
     lineas.forEach((segmentos, i) => {
       dibujarSegmentos(p, segmentos, x, yInicial + i * tamano * interlineado);

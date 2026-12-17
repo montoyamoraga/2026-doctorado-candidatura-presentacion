@@ -20,18 +20,19 @@ const elementos = {
 let actual = 0;
 
 // nombre corto de una diapo: el ultimo elemento de su ruta,
-// o su campo nombre si no tiene ruta (como titulo y agradecimientos)
+// o su campo nombre si no tiene ruta
 function nombreDiapo(i) {
   const ruta = diapos[i].ruta;
   if (ruta && ruta.length > 0) {
     return ruta[ruta.length - 1];
   }
-  return diapos[i].nombre || 'diapo ' + (i + 1);
+  return diapos[i].nombre || 'diapo ' + i;
 }
 
 function mostrar() {
   const diapo = diapos[actual];
-  elementos.numero.textContent = (actual + 1) + ' / ' + diapos.length;
+  // numeradas desde 00, como en las diapos
+  elementos.numero.textContent = actual + ' / ' + (diapos.length - 1);
   elementos.ruta.textContent = diapo.ruta ? diapo.ruta.join(' > ') : nombreDiapo(actual);
 
   const notas = quitarSangria(diapo.notas || '');
