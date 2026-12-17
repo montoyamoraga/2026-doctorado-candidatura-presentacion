@@ -21,7 +21,8 @@ import placas from './16-placas.js';
 import derivados from './17-derivados.js';
 import popucompus from './18-popucompus.js';
 import popuedu from './19-popuedu.js';
-import agradecimientos from './20-agradecimientos.js';
+import equipo from './20-equipo.js';
+import agradecimientos from './21-agradecimientos.js';
 
 export const diapos = [
   titulo,
@@ -43,5 +44,6 @@ export const diapos = [
   derivados,
   popucompus,
   popuedu,
+  equipo,
   agradecimientos,
 ];

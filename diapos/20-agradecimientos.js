@@ -113,7 +113,16 @@ const lineas = [
 // diapo de agradecimientos
 export default {
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    equipo: este trabajo no lo hice solo
+    agradecer a quienes han sido colaboradores cercanos
+    en diseño, fabricación, pruebas, documentación y talleres
+    matías serrano, genio electrónico
+    janis sepúlveda, project manager, asistente
+    mateo arce, gráficas y software
+    bernardita jesús, hardware
+    camila ramírez, soldadura
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
