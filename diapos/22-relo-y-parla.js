@@ -5,14 +5,14 @@ import { colores, crearGaleria, cargarGaleria, dibujarGaleria } from '../estilo.
 // (copiadas a imagenes/ para que la presentacion funcione sin internet)
 const galeria = crearGaleria([
   ['./imagenes/relo/foto.jpg', 'relo: reloj'],
-  ['./imagenes/parla/foto.jpg', 'parla: amplificador'],
+  ['./imagenes/parla/foto.jpg', 'parla: popuparlas'],
 ]);
 
 // diapo de relo y parla
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > módulos > relo y parla)
-  ruta: ['módulos', 'relo y parla'],
+  // (sketch.js las dibuja: candidatura > relo y parla)
+  ruta: ['relo y parla'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
@@ -20,7 +20,9 @@ export default {
     para secuenciadores sonoros y visuales
     primera versión en junio de 2026, ya se usa en aula en diseño udp
 
-    parla: amplificador
+    parla: amplificador, de su propia línea, popuparlas
+    la hago por el alto costo de los parlantes portátiles,
+    y porque hoy la tendencia son parlantes con bluetooth, pero sin entrada de línea
     primera iteración en enero de 2026, mono, con LM386
     segunda iteración en junio de 2026, estéreo, con PAM8403D
     gráficas de mateo arce, placas y estándares eléctricos con matías serrano

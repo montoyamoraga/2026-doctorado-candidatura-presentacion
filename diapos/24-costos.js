@@ -56,7 +56,7 @@ export default {
     carcasa, fuente y bus completos, por menos de lo que cuesta la lunchbus sola
     el diseño abierto mantiene honesto el precio: nadie está obligado a pagarlo
     y es un prototipo: pidiendo más cantidad, el costo baja aún más
-    la fuente externa de 9 a 15 V cuesta unos 5000 CLP en mercadolibre
+    la fuente externa de 12 V DC cuesta unos 5000 CLP en mercadolibre
   `,
 
   // p es la instancia de p5

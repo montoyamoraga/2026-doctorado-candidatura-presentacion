@@ -22,8 +22,8 @@ const parametros = [
 // diapo de chufebu
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > fuentes de poder > chufebu)
-  ruta: ['fuentes de poder', 'chufebu'],
+  // (sketch.js las dibuja: candidatura > alimentación y caja > chufebu)
+  ruta: ['alimentación y caja', 'chufebu'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

@@ -1,12 +1,12 @@
 import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
 
-// secciones de la diapo de popusintes en código
+// secciones de la diapo de popubiblios (y popusintes-rack, la version virtual de popusintes)
 // cada seccion tiene un subtitulo (se muestra como comentario de python)
 // y una lista de parametros [parametro, valor]
 // fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades, sección prototipado computacional
 const secciones = [
   {
-    subtitulo: 'popusintes',
+    subtitulo: 'popusintes-rack',
     parametros: [
       ['formato', 'eurorack virtual para vcv rack'],
       ['licencia', 'MIT'],
@@ -23,11 +23,11 @@ const secciones = [
 
 const lineas = lineasDeSecciones(secciones);
 
-// diapo de popusintes en código
+// diapo de popubiblios
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > popusintes en código)
-  ruta: ['popusintes en código'],
+  // (sketch.js las dibuja: candidatura > popubiblios)
+  ruta: ['popubiblios'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

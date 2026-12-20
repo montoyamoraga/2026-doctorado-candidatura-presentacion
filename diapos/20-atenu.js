@@ -12,7 +12,7 @@ const foto = crearGaleria([['./imagenes/atenu/atenu.jpg', 'fabricada']]);
 // parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
 // (ver dibujarApilado en estilo.js)
 const parametros = [
-  ['descripción', 'atenuador pasivo de 2 canales'],
+  ['descripción', 'atenuador pasivo doble'],
   ['precio de venta', '20.000 CLP'],
   ['docs', 'piruetas.xyz/atenu'],
   ['oshwa uid', 'CL000015'],

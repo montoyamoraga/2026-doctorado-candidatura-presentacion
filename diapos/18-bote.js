@@ -24,8 +24,8 @@ const parametros = [
 // diapo de bote
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > carcasa > bote)
-  ruta: ['carcasa', 'bote'],
+  // (sketch.js las dibuja: candidatura > alimentación y caja > bote)
+  ruta: ['alimentación y caja', 'bote'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

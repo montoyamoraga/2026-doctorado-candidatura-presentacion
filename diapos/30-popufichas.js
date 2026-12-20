@@ -21,8 +21,8 @@ const lineas = lineasDeSecciones(secciones);
 // diapo de popufichas
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > derivados > popufichas)
-  ruta: ['derivados', 'popufichas'],
+  // (sketch.js las dibuja: candidatura > popufichas)
+  ruta: ['popufichas'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

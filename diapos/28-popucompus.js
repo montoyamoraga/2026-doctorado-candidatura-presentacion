@@ -1,37 +1,33 @@
 import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
 
-// secciones de la diapo de derivados
-// proyectos que salen de popusintes
+// secciones de la diapo de popucompus
 // cada seccion tiene un subtitulo (se muestra como comentario de python)
 // y una lista de parametros [parametro, valor]
+// fuente: https://github.com/piruetasxyz/popucompus
 const secciones = [
   {
     subtitulo: 'popucompus',
     parametros: [
-      ['descripción', 'placas de computación y microcontroladores'],
-    ],
-  },
-  {
-    subtitulo: 'popufichas',
-    parametros: [
-      ['descripción', 'placas para aprender electrónica en el aula'],
+      ['frambu', 'RP2040 y USB-C, compatible con la pico'],
+      ['plexo', '6 potenciómetros para la pico'],
+      ['docs', 'piruetas.xyz/popucompus'],
     ],
   },
 ];
 
 const lineas = lineasDeSecciones(secciones);
 
-// diapo de derivados
+// diapo de popucompus
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > derivados)
-  ruta: ['derivados'],
+  // (sketch.js las dibuja: candidatura > popucompus)
+  ruta: ['popucompus'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    dos proyectos que salen de popusintes:
-    popucompus, placas de computación
-    popufichas, placas para aprender electrónica en el aula
+    popucompus: placas de computación y microcontroladores, con el mismo método
+    frambu: placa con RP2040, compatible con la pico
+    plexo: 6 potenciómetros para la pico, con un 74HC4051
   `,
 
   // p es la instancia de p5

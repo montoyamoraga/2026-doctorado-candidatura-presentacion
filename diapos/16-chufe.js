@@ -22,8 +22,8 @@ const parametros = [
 // diapo de chufe
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > fuentes de poder > chufe)
-  ruta: ['fuentes de poder', 'chufe'],
+  // (sketch.js las dibuja: candidatura > alimentación y caja > chufe)
+  ruta: ['alimentación y caja', 'chufe'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
@@ -41,10 +41,10 @@ export default {
 
     ---
     chufe: la fuente de alimentación del sistema
-    de 9 a 15 V de un adaptador común a +12 V, -12 V y +5 V
+    de un adaptador común de 12 V DC a +12 V, -12 V y +5 V
     convertidor DC-DC aislado para ±12 V, regulador L7805 para +5 V
     dos revisiones fabricadas y probadas, certificada por OSHWA
-    entrada de 9 a 15 V DC por jack, con protección contra polaridad inversa
+    entrada de 12 V DC por jack, con protección contra polaridad inversa
     placa 50 × 65 mm, 2 capas, 2 headers eurorack de 16 pines
     kicad 10, licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0
     oshwa rev-a CL000011, rev-b CL000014
