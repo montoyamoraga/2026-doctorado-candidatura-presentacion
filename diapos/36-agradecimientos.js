@@ -64,7 +64,7 @@ const gente = [
   'tarix',
   'valentina',
   'vic',
-  'víctor',
+  'víctor'
 ];
 
 // colores de la sintaxis:
@@ -81,14 +81,16 @@ const caracteresPorLinea = 60;
 function agruparNombres(nombres) {
   const resultado = [];
   let linea = '   ';
-  for (const nombre of nombres) {
-    const pedazo = ' "' + nombre + '",';
+  nombres.forEach((nombre, i) => {
+    // el ultimo nombre va sin coma
+    const coma = i < nombres.length - 1 ? ',' : '';
+    const pedazo = ' "' + nombre + '"' + coma;
     if (linea.length + pedazo.length > caracteresPorLinea && linea.trim() !== '') {
       resultado.push(linea);
       linea = '   ';
     }
     linea += pedazo;
-  }
+  });
   if (linea.trim() !== '') {
     resultado.push(linea);
   }
