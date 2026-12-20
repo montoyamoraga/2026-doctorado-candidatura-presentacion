@@ -10,7 +10,7 @@ const secciones = [
     subtitulo: 'chufebu',
     parametros: [
       ['descripción', 'bus de alimentación eurorack'],
-      ['líneas', ['+12 V', '-12 V', '+5 V', 'CV', 'GATE']],
+      ['líneas', ['+12 V', '-12 V', '+5 V', 'CV', 'GATE'], 'vertical'],
       ['precio', '10.000 CLP'],
       ['docs', 'piruetas.xyz/chufebu'],
     ],

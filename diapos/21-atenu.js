@@ -1,4 +1,10 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, lineasDeSecciones, dibujarBloque, crearGaleria, cargarGaleria, dibujarFoto } from '../estilo.js';
+
+// foto de producto, la primera de la tienda:
+// https://piruetasxyz.myshopify.com/products/atenu-modulo
+// (guardada en imagenes/ para que la presentacion funcione sin internet)
+// si el archivo no existe, la diapo muestra solo el texto
+const foto = crearGaleria([['./imagenes/atenu/atenu.jpg', 'atenu']]);
 
 // secciones de la diapo de atenu
 // cada seccion tiene un subtitulo (se muestra como comentario de python)
@@ -9,7 +15,7 @@ const secciones = [
   {
     subtitulo: 'atenu',
     parametros: [
-      ['descripción', 'atenuador pasivo doble eurorack'],
+      ['descripción', 'atenuador pasivo doble'],
       ['alimentación', 'ninguna'],
       ['precio', '20.000 CLP'],
       ['docs', 'piruetas.xyz/atenu'],
@@ -37,10 +43,18 @@ export default {
     precio: más trabajo, lleva panel y más soldadura
   `,
 
+  // empezar a cargar la foto
+  cargar(p) {
+    cargarGaleria(p, foto);
+  },
+
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    // texto a la izquierda, un poco mas chico para que cada linea quepa entera
+    dibujarBloque(p, lineas, undefined, 50 * p.width / 100, 0.75);
+    // foto a la derecha
+    dibujarFoto(p, foto, 63 * p.width / 100, 15 * p.height / 100, 27 * p.width / 100, 75 * p.height / 100);
   },
 };

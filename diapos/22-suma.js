@@ -1,4 +1,10 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, lineasDeSecciones, dibujarBloque, crearGaleria, cargarGaleria, dibujarFoto } from '../estilo.js';
+
+// foto de producto, la primera de la tienda:
+// https://piruetasxyz.myshopify.com/products/suma
+// (guardada en imagenes/ para que la presentacion funcione sin internet)
+// si el archivo no existe, la diapo muestra solo el texto
+const foto = crearGaleria([['./imagenes/suma/suma.jpg', 'suma']]);
 
 // secciones de la diapo de suma
 // cada seccion tiene un subtitulo (se muestra como comentario de python)
@@ -9,7 +15,7 @@ const secciones = [
   {
     subtitulo: 'suma',
     parametros: [
-      ['descripción', 'mezclador de 3 canales a 1 eurorack'],
+      ['descripción', 'mezclador 3 a 1'],
       ['amplificador', 'TL072'],
       ['precio', '30.000 CLP'],
       ['docs', 'piruetas.xyz/suma'],
@@ -36,10 +42,18 @@ export default {
     kicad 10 con simulación spice, oshwa CL000016
   `,
 
+  // empezar a cargar la foto
+  cargar(p) {
+    cargarGaleria(p, foto);
+  },
+
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    // texto a la izquierda, un poco mas chico para que cada linea quepa entera
+    dibujarBloque(p, lineas, undefined, 50 * p.width / 100, 0.75);
+    // foto a la derecha
+    dibujarFoto(p, foto, 63 * p.width / 100, 15 * p.height / 100, 27 * p.width / 100, 75 * p.height / 100);
   },
 };

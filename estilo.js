@@ -145,6 +145,13 @@ export function dibujarSegmentos(p, segmentos, x, y) {
 //
 // si valor es una lista, se muestra como lista de python:
 // parametro = ["valor 1", "valor 2"]
+//
+// con un tercer elemento 'vertical', [parametro, lista, 'vertical'],
+// la lista se muestra con un elemento por linea:
+// parametro = [
+//     "valor 1",
+//     "valor 2",
+// ]
 export function lineasDeSecciones(secciones) {
   const lineas = [];
   secciones.forEach((seccion, i) => {
@@ -153,7 +160,15 @@ export function lineasDeSecciones(secciones) {
       lineas.push([['', colores.blanco]]);
     }
     lineas.push([['# ' + seccion.subtitulo, colores.gris]]);
-    for (const [parametro, valor] of seccion.parametros) {
+    for (const [parametro, valor, forma] of seccion.parametros) {
+      if (forma === 'vertical' && Array.isArray(valor)) {
+        lineas.push([[parametro, colores.rosado], [' = ', colores.rosado], ['[', colores.blanco]]);
+        for (const v of valor) {
+          lineas.push([['    "' + v + '",', colores.blanco]]);
+        }
+        lineas.push([[']', colores.blanco]]);
+        continue;
+      }
       lineas.push([
         [parametro, colores.rosado],
         [' = ', colores.rosado],
@@ -210,13 +225,15 @@ export function dibujarResaltado(p, partes, y) {
 // con un tamano que cabe a lo ancho y a lo alto
 // yArriba es opcional: desde donde empieza el bloque
 // (por defecto 15% del alto, justo bajo las migas de pan)
-export function dibujarBloque(p, lineas, yArriba = 15 * p.height / 100) {
+// anchoMaximo es opcional: por defecto 80% del ancho,
+// menos para dejar espacio a una foto a la derecha (ver dibujarFoto)
+// escala es opcional: achica el tamano de partida del texto (1 = normal)
+export function dibujarBloque(p, lineas, yArriba = 15 * p.height / 100, anchoMaximo = 80 * p.width / 100, escala = 1) {
   // el contenido va hasta el 90% del alto
   const yAbajo = 90 * p.height / 100;
 
-  // margen de 10% a cada lado
+  // margen de 10% a la izquierda
   const x = 10 * p.width / 100;
-  const anchoMaximo = 80 * p.width / 100;
   const altoMaximo = yAbajo - yArriba;
 
   // alto de cada linea, relativo al tamano de texto
@@ -225,7 +242,7 @@ export function dibujarBloque(p, lineas, yArriba = 15 * p.height / 100) {
   // partir las lineas largas en varias, partiendo desde el tamano normal
   // si no caben a lo alto, achicar un poco y volver a partir
   p.textFont(fuentes.terminal);
-  let tamano = tamanos.textoCuerpo;
+  let tamano = tamanos.textoCuerpo * escala;
   let partidas;
   while (true) {
     p.textSize(tamano);
@@ -341,8 +358,26 @@ export function cargarGaleria(p, galeria) {
     // en p5 2.x loadImage devuelve una promesa
     p.loadImage(elemento.ruta).then((imagen) => {
       elemento.imagen = imagen;
+    }).catch(() => {
+      // si el archivo no existe, la diapo se dibuja sin la imagen
     });
   }
+}
+
+// dibuja la primera imagen de la galeria dentro de una caja,
+// lo mas grande que cabe sin deformarla, centrada en la caja
+// (para una foto al lado de un bloque de texto)
+// mientras no carga, o si no existe, no dibuja nada
+export function dibujarFoto(p, galeria, x, y, ancho, alto) {
+  cargarGaleria(p, galeria);
+  const imagen = galeria.imagenes[0].imagen;
+  if (!imagen) {
+    return;
+  }
+  const escala = Math.min(ancho / imagen.width, alto / imagen.height);
+  const anchoFoto = imagen.width * escala;
+  const altoFoto = imagen.height * escala;
+  p.image(imagen, x + (ancho - anchoFoto) / 2, y + (alto - altoFoto) / 2, anchoFoto, altoFoto);
 }
 
 // dibuja las imagenes de la galeria en una grilla,

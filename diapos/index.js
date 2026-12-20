@@ -17,9 +17,7 @@ import manuelScorza from './11-manuel-scorza.js';
 import populibros from './12-populibros.js';
 import criterios from './13-criterios.js';
 import metodologia from './14-metodologia.js';
-import carcasa from './15-carcasa.js';
 import bote from './16-bote.js';
-import fuentesDePoder from './17-fuentes-de-poder.js';
 import chufe from './18-chufe.js';
 import chufebu from './19-chufebu.js';
 import modulos from './20-modulos.js';
@@ -57,9 +55,7 @@ export const diapos = [
   populibros,
   criterios,
   metodologia,
-  carcasa,
   bote,
-  fuentesDePoder,
   chufe,
   chufebu,
   modulos,

@@ -10,7 +10,7 @@ const secciones = [
     subtitulo: 'chufe',
     parametros: [
       ['descripción', 'fuente de alimentación eurorack'],
-      ['salidas', ['+12 V', '-12 V', '+5 V']],
+      ['salidas', ['+12 V', '-12 V', '+5 V'], 'vertical'],
       ['precio', '35.000 CLP'],
       ['docs', 'piruetas.xyz/chufe'],
     ],
