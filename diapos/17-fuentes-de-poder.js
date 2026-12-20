@@ -39,7 +39,7 @@ export default {
     la fuente externa cuesta unos 5000 CLP en mercadolibre, por eso no la diseño
     una fuente eurorack comercial, befaco lunchbus:
     unos 80 USD, más importación, más un mes de espera desde inglaterra
-    chufe rev-a soldada: unos 20 USD en chile
+    chufe rev-a: cuesta unos 16 USD fabricarla, y la vendo a 35.000 CLP
     y pidiendo más cantidad, el precio baja aún más
     chufebu: mi primer proyecto certificado por oshwa, el décimo de chile
   `,

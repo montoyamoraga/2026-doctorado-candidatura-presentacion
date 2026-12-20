@@ -7,7 +7,7 @@ const secciones = [
   {
     subtitulo: '[chufe, chufebu, atenu, suma]',
     parametros: [
-      ['costo', ['~20 USD', '...', '...', '...']],
+      ['precio', ['35.000 CLP', '10.000 CLP', '20.000 CLP', '30.000 CLP']],
       ['apertura', ['oshwa', 'oshwa', 'oshwa', 'oshwa']],
       ['idioma', ['español', 'español', 'español', 'español']],
       ['reparabilidad', ['smd y tht', 'solo tht, sin componentes activos', 'solo tht, pasivo', 'smd y tht']],
@@ -30,6 +30,12 @@ export default {
     cada fila es un criterio, cada columna una placa
     las 4 están certificadas por oshwa, con licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0
     documentación en piruetas.xyz
+    precios de venta: chufe 35.000 CLP, chufebu 10.000 CLP, atenu 20.000 CLP, suma 30.000 CLP
+    el precio cubre impuestos y trabajo humano de armado;
+    módulos equivalentes de otros fabricantes cuestan 3 a 4 veces más
+    el precio de chufebu incluye el trabajo de soldarla a mano
+    atenu cuesta más por el trabajo: lleva panel y más soldadura
+    con los archivos abiertos, cualquiera la arma al costo de las piezas
     no es aprobar o reprobar: es la bitácora de qué barreras bajaron
   `,
 

@@ -12,6 +12,7 @@ const secciones = [
       ['oshwa', 'CL000013'],
       ['fabricación', 'impresión 3D sin soportes, diseñada en openscad'],
       ['medidas', '207.6 × 132.8 × 64.4 mm, 60 mm de profundidad útil'],
+      ['precio', '7.000 CLP a la venta'],
       ['aloja', ['chufe', 'chufebu', 'módulos 3U']],
       ['licencias', ['CERN-OHL-P-2.0', 'CC-BY-SA-4.0']],
       ['revisiones', ['v0.1 rev-a a rev-e, octubre y noviembre 2026', 'v1.0 rev-a, noviembre 2026']],
@@ -34,6 +35,8 @@ export default {
     postes en el piso para atornillar chufe y chufebu,
     agujeros en las paredes para pasar los cables de poder
     6 revisiones en dos meses: cada impresión es un prototipo
+    se vende a 7.000 CLP: más barata que chufebu (10.000 CLP),
+    porque la impresora automatiza el trabajo, y chufebu se suelda a mano
     tornillos M3 que se atornillan con los dedos, sin herramientas
   `,
 
