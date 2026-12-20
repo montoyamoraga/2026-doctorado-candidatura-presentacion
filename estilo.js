@@ -364,6 +364,45 @@ export function cargarGaleria(p, galeria) {
   }
 }
 
+// dibuja parametros apilados, con mucho espacio negativo:
+// el nombre en una linea, el valor en la siguiente,
+// y una linea en blanco entre cada par
+//
+// descripción =
+// "atenuador pasivo de 2 canales"
+//
+// precio de venta =
+// "20.000 CLP"
+//
+// parametros es una lista de [parametro, valor]
+// el tamano del texto no depende del contenido: es el que hace caber
+// caracteresPorLinea caracteres en el ancho de la caja,
+// asi todas las diapos apiladas tienen la misma letra
+// (solo se achica si no cabe a lo alto)
+// el bloque queda centrado verticalmente en la caja (x, y, ancho, alto)
+const caracteresPorLinea = 32;
+export function dibujarApilado(p, parametros, x, y, ancho, alto) {
+  const lineas = [];
+  parametros.forEach(([parametro, valor], i) => {
+    if (i > 0) {
+      lineas.push([['', colores.blanco]]);
+    }
+    lineas.push([[parametro, colores.rosado], [' =', colores.rosado]]);
+    lineas.push([['"' + valor + '"', colores.blanco]]);
+  });
+
+  const interlineado = 1.4;
+  let tamano = calcularTamano(p, ['m'.repeat(caracteresPorLinea)], ancho, tamanos.textoTitulo);
+  tamano = Math.min(tamano, alto / (lineas.length * interlineado));
+  p.textSize(tamano);
+
+  const altoBloque = lineas.length * tamano * interlineado;
+  const yInicial = y + (alto - altoBloque) / 2 + tamano;
+  lineas.forEach((segmentos, i) => {
+    dibujarSegmentos(p, segmentos, x, yInicial + i * tamano * interlineado);
+  });
+}
+
 // dibuja la primera imagen de la galeria dentro de una caja,
 // lo mas grande que cabe sin deformarla, centrada en la caja
 // (para una foto al lado de un bloque de texto)

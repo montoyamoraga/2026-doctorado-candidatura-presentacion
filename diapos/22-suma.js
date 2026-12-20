@@ -1,4 +1,4 @@
-import { colores, lineasDeSecciones, dibujarBloque, crearGaleria, cargarGaleria, dibujarFoto } from '../estilo.js';
+import { colores, dibujarApilado, crearGaleria, cargarGaleria, dibujarFoto } from '../estilo.js';
 
 // foto de producto, la primera de la tienda:
 // https://piruetasxyz.myshopify.com/products/suma
@@ -6,24 +6,14 @@ import { colores, lineasDeSecciones, dibujarBloque, crearGaleria, cargarGaleria,
 // si el archivo no existe, la diapo muestra solo el texto
 const foto = crearGaleria([['./imagenes/suma/suma.jpg', 'suma']]);
 
-// secciones de la diapo de suma
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
-// (agregar aqui mas secciones y parametros)
-// fuente: https://github.com/piruetasxyz/suma
-const secciones = [
-  {
-    subtitulo: 'suma',
-    parametros: [
-      ['descripción', 'mezclador 3 a 1'],
-      ['amplificador', 'TL072'],
-      ['precio', '30.000 CLP'],
-      ['docs', 'piruetas.xyz/suma'],
-    ],
-  },
+// parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
+// (ver dibujarApilado en estilo.js)
+const parametros = [
+  ['descripción', 'mezclador de 3 canales a 1'],
+  ['precio de venta', '30.000 CLP'],
+  ['docs', 'piruetas.xyz/suma'],
+  ['oshwa uid', 'CL000016'],
 ];
-
-const lineas = lineasDeSecciones(secciones);
 
 // diapo de suma
 export default {
@@ -51,9 +41,9 @@ export default {
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    // texto a la izquierda, un poco mas chico para que cada linea quepa entera
-    dibujarBloque(p, lineas, undefined, 50 * p.width / 100, 0.75);
-    // foto a la derecha
-    dibujarFoto(p, foto, 63 * p.width / 100, 15 * p.height / 100, 27 * p.width / 100, 75 * p.height / 100);
+    // texto a la izquierda, apilado y lo mas grande que cabe
+    dibujarApilado(p, parametros, 10 * p.width / 100, 15 * p.height / 100, 35 * p.width / 100, 75 * p.height / 100);
+    // foto grande a la derecha, casi todo el alto
+    dibujarFoto(p, foto, 48 * p.width / 100, 12 * p.height / 100, 44 * p.width / 100, 82 * p.height / 100);
   },
 };
