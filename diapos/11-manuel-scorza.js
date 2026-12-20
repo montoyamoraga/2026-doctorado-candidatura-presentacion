@@ -9,10 +9,8 @@ const secciones = [
     subtitulo: 'manuel scorza',
     parametros: [
       ['país', 'perú'],
-      ['oficio', 'escritor'],
       ['años', '1928–1983'],
-      ['descripción', 'escritor y editor, fundador de populibros peruanos'],
-      ['relación', 'lo popular como masivo y a bajo costo, en los libros, en paralelo a takahashi'],
+      ['populibros', '1963–1965, casi un millón de ejemplares'],
     ],
   },
 ];
@@ -31,6 +29,7 @@ export default {
     fundó la empresa populibros peruanos
     conexión paralela a takahashi: lo popular como masivo y a bajo costo,
     pero en los libros
+    escritor y editor
   `,
 
   // p es la instancia de p5

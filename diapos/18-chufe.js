@@ -10,21 +10,9 @@ const secciones = [
     subtitulo: 'chufe',
     parametros: [
       ['descripción', 'fuente de alimentación eurorack'],
-      ['entrada', '9 a 15 V DC por jack, con protección contra polaridad inversa'],
       ['salidas', ['+12 V', '-12 V', '+5 V']],
-      ['conversión', 'convertidor DC-DC aislado de 20 W y regulador lineal L7805'],
-      ['conectores', '2 headers eurorack de 16 pines'],
-      ['placa', '50 × 65 mm, 2 capas'],
-    ],
-  },
-  {
-    subtitulo: 'publicación',
-    parametros: [
-      ['diseño', 'kicad 10'],
-      ['licencias', ['CERN-OHL-P-2.0', 'CC-BY-SA-4.0']],
-      ['oshwa', ['rev-a CL000011', 'rev-b CL000014']],
-      ['revisiones', ['v0.1 rev-a, octubre 2026', 'v0.1 rev-b, noviembre 2026']],
-      ['documentación', 'piruetas.xyz/chufe'],
+      ['precio', '35.000 CLP'],
+      ['docs', 'piruetas.xyz/chufe'],
     ],
   },
 ];
@@ -43,6 +31,10 @@ export default {
     de 9 a 15 V de un adaptador común a +12 V, -12 V y +5 V
     convertidor DC-DC aislado para ±12 V, regulador L7805 para +5 V
     dos revisiones fabricadas y probadas, certificada por OSHWA
+    entrada de 9 a 15 V DC por jack, con protección contra polaridad inversa
+    placa 50 × 65 mm, 2 capas, 2 headers eurorack de 16 pines
+    kicad 10, licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0
+    oshwa rev-a CL000011, rev-b CL000014
   `,
 
   // p es la instancia de p5

@@ -8,23 +8,9 @@ const secciones = [
   {
     subtitulo: 'popucompus',
     parametros: [
-      ['descripción', 'placas de computación y microcontroladores'],
-      ['placas', ['frambu', 'plexo']],
-      ['documentación', 'piruetas.xyz/popucompus'],
-    ],
-  },
-  {
-    subtitulo: 'frambu',
-    parametros: [
-      ['descripción', 'placa de desarrollo con RP2040 y USB-C'],
-      ['pines', 'compatibles con la raspberry pi pico'],
-    ],
-  },
-  {
-    subtitulo: 'plexo',
-    parametros: [
-      ['descripción', 'multiplexor de 6 potenciómetros para raspberry pi pico'],
-      ['chip', '74HC4051'],
+      ['frambu', 'RP2040 y USB-C, compatible con la pico'],
+      ['plexo', '6 potenciómetros para la pico'],
+      ['docs', 'piruetas.xyz/popucompus'],
     ],
   },
 ];

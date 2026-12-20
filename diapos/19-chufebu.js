@@ -10,20 +10,9 @@ const secciones = [
     subtitulo: 'chufebu',
     parametros: [
       ['descripción', 'bus de alimentación eurorack'],
-      ['entrada', 'chufe, u otra fuente eurorack'],
       ['líneas', ['+12 V', '-12 V', '+5 V', 'CV', 'GATE']],
-      ['conectores', '5 headers eurorack de 16 pines en bus: cualquiera como entrada, los otros 4 como salidas'],
-      ['placa', '100 × 40 mm, 2 capas'],
-    ],
-  },
-  {
-    subtitulo: 'publicación',
-    parametros: [
-      ['diseño', 'kicad 10, solo bibliotecas estándar'],
-      ['licencias', ['CERN-OHL-P-2.0', 'CC-BY-SA-4.0']],
-      ['oshwa', ['rev-a CL000010', 'rev-b CL000012']],
-      ['revisiones', ['v0.1 rev-a, octubre 2026', 'v0.1 rev-b, noviembre 2026']],
-      ['documentación', 'piruetas.xyz/chufebu'],
+      ['precio', '10.000 CLP'],
+      ['docs', 'piruetas.xyz/chufebu'],
     ],
   },
 ];
@@ -43,6 +32,10 @@ export default {
     además de los rieles, lleva CV y GATE en bus
     sin componentes activos: la placa más simple del sistema
     certificada por OSHWA
+    placa 100 × 40 mm, 5 headers eurorack de 16 pines
+    kicad 10, solo bibliotecas estándar
+    oshwa rev-a CL000010, rev-b CL000012
+    mi primer proyecto certificado por oshwa, el décimo de chile
   `,
 
   // p es la instancia de p5

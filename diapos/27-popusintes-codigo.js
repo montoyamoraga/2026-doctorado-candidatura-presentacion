@@ -9,18 +9,14 @@ const secciones = [
     subtitulo: 'popusintes',
     parametros: [
       ['formato', 'eurorack virtual para vcv rack'],
-      ['lenguaje', 'c++'],
       ['licencia', 'MIT'],
-      ['módulos', ['relojes', 'secuenciadores', 'osciladores', 'envolventes', 'comparadores', 'mezcladores']],
     ],
   },
   {
-    subtitulo: 'bibliotecas',
+    subtitulo: 'popubiblios',
     parametros: [
-      ['plataformas', ['arduino', 'raspberry pi pico']],
-      ['boton', 'botones con antirrebote'],
-      ['perilla', 'potenciómetros y encoders, con filtro antirruido'],
-      ['microfono', 'micrófonos electret, el silencio es una decisión'],
+      ['bibliotecas', ['boton', 'perilla', 'microfono']],
+      ['docs', 'piruetas.xyz/popusintesintesis/#popubiblios'],
     ],
   },
 ];
@@ -43,6 +39,10 @@ export default {
     microfono: calibrar el umbral de silencio, porque el silencio es una decisión
     microfono está en el registro de bibliotecas de arduino ide
     todo publicado en la organización piruetasxyz en github
+    popusintes en c++, módulos: relojes, secuenciadores, osciladores,
+    envolventes, comparadores, mezcladores
+    bibliotecas para arduino y raspberry pi pico
+    boton con antirrebote, perilla con filtro antirruido para potenciómetros y encoders
   `,
 
   // p es la instancia de p5

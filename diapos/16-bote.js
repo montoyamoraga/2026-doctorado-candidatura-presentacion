@@ -8,14 +8,9 @@ const secciones = [
   {
     subtitulo: 'bote',
     parametros: [
-      ['descripción', 'carcasa eurorack de 40 HP'],
-      ['oshwa', 'CL000013'],
-      ['fabricación', 'impresión 3D sin soportes, diseñada en openscad'],
-      ['medidas', '207.6 × 132.8 × 64.4 mm, 60 mm de profundidad útil'],
-      ['precio', '7.000 CLP a la venta'],
-      ['aloja', ['chufe', 'chufebu', 'módulos 3U']],
-      ['licencias', ['CERN-OHL-P-2.0', 'CC-BY-SA-4.0']],
-      ['revisiones', ['v0.1 rev-a a rev-e, octubre y noviembre 2026', 'v1.0 rev-a, noviembre 2026']],
+      ['descripción', 'carcasa eurorack de 40 HP, impresa en 3D'],
+      ['precio', '7.000 CLP'],
+      ['docs', 'piruetas.xyz/bote'],
     ],
   },
 ];
@@ -38,6 +33,10 @@ export default {
     se vende a 7.000 CLP: más barata que chufebu (10.000 CLP),
     porque la impresora automatiza el trabajo, y chufebu se suelda a mano
     tornillos M3 que se atornillan con los dedos, sin herramientas
+    oshwa CL000013, licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0
+    medidas 207.6 × 132.8 × 64.4 mm, 60 mm de profundidad útil
+    aloja chufe, chufebu y módulos 3U
+    revisiones: v0.1 rev-a a rev-e y v1.0 rev-a, octubre y noviembre 2026
   `,
 
   // p es la instancia de p5

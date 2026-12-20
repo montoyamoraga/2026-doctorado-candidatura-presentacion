@@ -10,22 +10,9 @@ const secciones = [
     subtitulo: 'atenu',
     parametros: [
       ['descripción', 'atenuador pasivo doble eurorack'],
-      ['canales', '2 independientes: entrada, potenciómetro y salida'],
-      ['potenciómetros', 'lineales B100k de 9 mm, como divisor de voltaje'],
-      ['jacks', 'mono de 3.5 mm, tipo thonkiconn'],
-      ['alimentación', 'ninguna, es pasivo'],
-      ['placa', '25 × 90 mm, 2 capas, solo THT'],
-      ['panel', '5 HP, en openscad'],
-    ],
-  },
-  {
-    subtitulo: 'publicación',
-    parametros: [
-      ['diseño', 'kicad 10, con simulación spice'],
-      ['licencias', ['CERN-OHL-P-2.0', 'CC-BY-SA-4.0']],
-      ['oshwa', 'CL000015'],
-      ['revisiones', ['v0.1 rev-a, octubre 2026', 'v0.1 rev-b, noviembre 2026']],
-      ['documentación', 'piruetas.xyz/atenu'],
+      ['alimentación', 'ninguna'],
+      ['precio', '20.000 CLP'],
+      ['docs', 'piruetas.xyz/atenu'],
     ],
   },
 ];
@@ -44,6 +31,10 @@ export default {
     cada potenciómetro es un divisor de voltaje: ganancia entre 0 y 1
     rev-a tenía los potenciómetros al revés, por un error de huella
     lo corregí en rev-b y lo verifiqué con simulación spice
+    potenciómetros B100k de 9 mm, jacks mono de 3.5 mm tipo thonkiconn
+    placa 25 × 90 mm, solo THT, panel de 5 HP en openscad
+    kicad 10 con simulación spice, oshwa CL000015
+    precio: más trabajo, lleva panel y más soldadura
   `,
 
   // p es la instancia de p5

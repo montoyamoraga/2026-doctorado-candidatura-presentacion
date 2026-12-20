@@ -8,28 +8,10 @@ const secciones = [
   {
     subtitulo: 'popufichas',
     parametros: [
-      ['descripción', 'colección de placas y productos en desarrollo'],
-      ['placas', ['cuatrera', 'resistera']],
-    ],
-  },
-  {
-    subtitulo: 'cuatrera',
-    parametros: [
-      ['descripción', 'las 10 formas de conectar 4 componentes iguales en serie y en paralelo'],
-      ['uso', 'armar y medir con el multímetro, con la fórmula en la serigrafía'],
-    ],
-  },
-  {
-    subtitulo: 'resistera',
-    parametros: [
-      ['descripción', 'ordenar, guardar y aprender a leer resistencias THT'],
-      ['uso', 'cada resistencia en su lugar, con pads de prueba y leyenda del código de colores'],
-    ],
-  },
-  {
-    subtitulo: 'estado',
-    parametros: [
-      ['revisión', 'v0.1 rev-a, gerbers generados'],
+      ['cuatrera', 'las 10 formas de conectar 4 componentes iguales'],
+      ['resistera', 'ordenar y aprender a leer resistencias'],
+      ['estado', 'v0.1 rev-a, sin fabricar'],
+      ['docs', 'piruetas.xyz/popufichas'],
     ],
   },
 ];
@@ -50,6 +32,9 @@ export default {
     y la placa los tiene todos; resistencias y condensadores se comportan al revés
     resistera: guardar resistencias es también aprender a leerlas
     ambas en v0.1 rev-a, con gerbers generados, aún sin fabricar
+    cuatrera: armar y medir con el multímetro, con la fórmula en la serigrafía
+    resistera: cada resistencia en su lugar, con pads de prueba y leyenda del código de colores
+    gerbers generados
   `,
 
   // p es la instancia de p5

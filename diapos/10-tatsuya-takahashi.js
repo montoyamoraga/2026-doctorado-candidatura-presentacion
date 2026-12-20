@@ -8,21 +8,16 @@ const secciones = [
   {
     subtitulo: 'tatsuya takahashi',
     parametros: [
-      ['descripción', 'ingeniero jefe de sintetizadores análogos en korg, 2010–2017, creador de la serie volca'],
-      ['relación', 'tomo lo asequible y masivo, me distancio de lo corporativo y de la caja negra'],
+      ['descripción', 'creador de la serie volca en korg'],
+      ['relación', 'tomo lo asequible y masivo, no lo corporativo ni la caja negra'],
     ],
   },
   {
-    // fuente: https://cdm.link/2017/02/visionary-tatsuya-takahashi-leaving-korg-huge-legacy/
-    // la cita es de la carta de despedida de takahashi (firmada "tats"),
-    // publicada en facebook y reproducida en el articulo
     subtitulo: 'cita',
     parametros: [
-      ['texto', 'The name volca comes from the German word Volk: “the people” or “crowd”. Like Volkswagen “the people’s car”, the volcas are “the people’s synth”. I have fond memories of meeting Mike Banks and being told how the volcas reached poverty-stricken youths in Detroit. That manufacturers have to take responsibility for the social implications of putting out gear.'],
-      ['fuente', 'visionary tatsuya takahashi leaves a huge legacy as he departs korg'],
-      ['autor', 'peter kirn'],
-      ['sitio', 'cdm (create digital music)'],
-      ['fecha', '2017-02-20'],
+      ['texto', 'the volcas are “the people’s synth”.'],
+      ['fuente', 'kirn 2017'],
+      ['bibliografía', 'piruetas.xyz/popusintesintesis/#bibliografia'],
     ],
   },
 ];
@@ -45,6 +40,12 @@ export default {
     esquemáticos del monotron publicados, serigrafías que invitan a soldar
     tomo lo asequible y masivo, me distancio de lo corporativo:
     un instrumento asequible que sigue siendo caja negra no es suficientemente popular
+    cita completa: "The name volca comes from the German word Volk: the people or crowd.
+    Like Volkswagen the people’s car, the volcas are the people’s synth.
+    I have fond memories of meeting Mike Banks and being told how the volcas
+    reached poverty-stricken youths in Detroit. That manufacturers have to take
+    responsibility for the social implications of putting out gear."
+    fuente: peter kirn, cdm (create digital music), 2017-02-20
   `,
 
   // p es la instancia de p5

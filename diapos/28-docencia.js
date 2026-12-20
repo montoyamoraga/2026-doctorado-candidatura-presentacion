@@ -8,22 +8,14 @@ const secciones = [
   {
     subtitulo: 'docencia',
     parametros: [
-      ['lugar', 'escuela de diseño, universidad diego portales'],
+      ['lugar', 'diseño udp'],
     ],
   },
   {
-    subtitulo: 'talleres inventados con matías serrano',
+    subtitulo: 'con matías serrano',
     parametros: [
-      ['primer semestre', 'DIS8644 taller de diseño de máquinas electrónicas'],
-      ['segundo semestre', 'DIS8645 taller de diseño de máquinas computacionales'],
-      ['ayudante 2026', 'emilia guerra'],
+      ['talleres', ['máquinas electrónicas', 'máquinas computacionales']],
       ['libro', 'máquinas sonoras'],
-    ],
-  },
-  {
-    subtitulo: 'curso obligatorio de 2do año',
-    parametros: [
-      ['curso', 'DIS09214 pensamiento computacional'],
     ],
   },
 ];
@@ -48,6 +40,8 @@ export default {
     desde 2026 también pensamiento computacional, obligatorio de 2do año, con p5.js
     el aula es donde se pone a prueba la reparabilidad
     relo ya se usa en aula como parte de un sistema modular del curso
+    códigos: DIS8644 máquinas electrónicas, DIS8645 máquinas computacionales
+    DIS09214 pensamiento computacional, obligatorio de 2do año
   `,
 
   // p es la instancia de p5

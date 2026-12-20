@@ -10,8 +10,8 @@ const secciones = [
       ['precio', ['35.000 CLP', '10.000 CLP', '20.000 CLP', '30.000 CLP']],
       ['apertura', ['oshwa', 'oshwa', 'oshwa', 'oshwa']],
       ['idioma', ['español', 'español', 'español', 'español']],
-      ['reparabilidad', ['smd y tht', 'solo tht, sin componentes activos', 'solo tht, pasivo', 'smd y tht']],
-      ['experimentación', ['infraestructura', 'infraestructura, con CV y GATE en bus', 'atenúa audio y control', 'mezcla audio y control']],
+      ['reparabilidad', ['smd y tht', 'tht', 'tht', 'smd y tht']],
+      ['experimentación', ['infraestructura', 'CV y GATE en bus', 'atenúa', 'mezcla']],
     ],
   },
 ];
@@ -36,6 +36,8 @@ export default {
     el precio de chufebu incluye el trabajo de soldarla a mano
     atenu cuesta más por el trabajo: lleva panel y más soldadura
     con los archivos abiertos, cualquiera la arma al costo de las piezas
+    reparabilidad: chufebu sin componentes activos, atenu pasivo, todo THT
+    experimentación: atenu y suma procesan audio y control
     no es aprobar o reprobar: es la bitácora de qué barreras bajaron
   `,
 

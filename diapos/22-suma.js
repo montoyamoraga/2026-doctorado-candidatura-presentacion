@@ -10,21 +10,9 @@ const secciones = [
     subtitulo: 'suma',
     parametros: [
       ['descripción', 'mezclador de 3 canales a 1 eurorack'],
-      ['entradas', '3 jacks de 3.5 mm, cada una con su potenciómetro'],
-      ['salida', '1, la suma de las entradas'],
-      ['amplificador', 'operacional dual TL072'],
-      ['alimentación', 'header eurorack de 10 pines, ±12 V, con protección'],
-      ['placa', '25 × 100 mm, 2 capas'],
-    ],
-  },
-  {
-    subtitulo: 'publicación',
-    parametros: [
-      ['diseño', 'kicad 10, con simulación spice'],
-      ['licencias', ['CERN-OHL-P-2.0', 'CC-BY-SA-4.0']],
-      ['oshwa', 'CL000016'],
-      ['revisiones', ['v0.1 rev-a, octubre 2026', 'v0.1 rev-b, noviembre 2026']],
-      ['documentación', 'piruetas.xyz/suma'],
+      ['amplificador', 'TL072'],
+      ['precio', '30.000 CLP'],
+      ['docs', 'piruetas.xyz/suma'],
     ],
   },
 ];
@@ -43,6 +31,9 @@ export default {
     rev-a no funcionó: errores en las huellas, no en el esquemático
     la simulación spice reproduce la falla, y rev-b la corrige
     método: simular antes de fabricar, y documentar los errores en público
+    alimentación por header eurorack de 10 pines, ±12 V, con protección
+    placa 25 × 100 mm, 2 capas
+    kicad 10 con simulación spice, oshwa CL000016
   `,
 
   // p es la instancia de p5

@@ -8,20 +8,15 @@ const secciones = [
   {
     subtitulo: 'peter blasser',
     parametros: [
-      ['descripción', 'artista, luthier y empresario estadounidense, radicado en berlín'],
-      ['relación', 'tomo su neologismo y su crítica a la caja negra: el valor de la obra está en diseñar y fabricar el sintetizador'],
+      ['relación', 'tomo su neologismo: el valor de la obra está en diseñar y fabricar el sintetizador'],
     ],
   },
   {
-    // fuente: https://pblasser.github.io/pdf/pb_mast.pdf
     subtitulo: 'cita',
     parametros: [
       ['texto', 'I thus submit my activities in synthesis of synthesizers, “synthesynthesis,” as the primary thesis herein.'],
-      ['fuente', 'stores at the mall'],
-      ['tipo', 'tesis de magíster en música'],
-      ['página', '41, nota al pie 24'],
-      ['universidad', 'wesleyan university'],
-      ['año', '2005'],
+      ['fuente', 'blasser 2005, p. 41'],
+      ['bibliografía', 'piruetas.xyz/popusintesintesis/#bibliografia'],
     ],
   },
 ];
@@ -44,6 +39,8 @@ export default {
     luego productos artesanales, luego productos industriales
     evita capacitores electrolíticos, que expiran entre 20 y 40 años
     hoy con darrin wiener en patch point, berlín, con taller de madera en portugal
+    fuente completa: stores at the mall, tesis de magíster en música,
+    wesleyan university, 2005, p. 41, nota al pie 24
   `,
 
   // p es la instancia de p5
