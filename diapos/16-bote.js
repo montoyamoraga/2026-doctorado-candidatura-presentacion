@@ -1,9 +1,16 @@
-import { colores, dibujarApilado, crearGaleria, cargarGaleria, dibujarFoto } from '../estilo.js';
+import { colores, dibujarApilado, crearVideo, cargarVideo, crearGaleria, cargarGaleria, dibujarVideoYFoto } from '../estilo.js';
 
-// foto de producto
+// video de bote cambiando de revision, de rev-a a rev-e (25 s, 5 s cada una)
+// animacion 3d de bernardita, del final de su portafolio:
+// https://bernardita-jesus.github.io/portafolio/proyectos/cajas-y-paneles-popusintesis.html
+// exportada a video cuadro a cuadro desde su modelo bote-linea-temporal.glb,
+// con la misma camara y el fondo rosado de los videos de kicad-visor
+// (guardado en videos/ para que la presentacion funcione sin internet)
+const video = crearVideo('./videos/bote.mp4');
+
+// foto de la caja fabricada
 // (guardada en imagenes/ para que la presentacion funcione sin internet)
-// si el archivo no existe, la diapo muestra solo el texto
-const foto = crearGaleria([['./imagenes/bote/bote.jpg', 'bote']]);
+const foto = crearGaleria([['./imagenes/bote/bote.jpg', 'fabricada']]);
 
 // parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
 // (ver dibujarApilado en estilo.js)
@@ -34,10 +41,12 @@ export default {
     medidas 207.6 × 132.8 × 64.4 mm, 60 mm de profundidad útil
     aloja chufe, chufebu y módulos 3U
     revisiones: v0.1 rev-a a rev-e y v1.0 rev-a, octubre y noviembre 2026
+    la animación de las revisiones es de bernardita, en su práctica en piruetas
   `,
 
-  // empezar a cargar la foto
+  // empezar a cargar el video y la foto
   cargar(p) {
+    cargarVideo(p, video);
     cargarGaleria(p, foto);
   },
 
@@ -47,7 +56,7 @@ export default {
     p.background(...colores.negro);
     // texto a la izquierda, apilado, mismo tamano que atenu y suma
     dibujarApilado(p, parametros, 10 * p.width / 100, 12 * p.height / 100, 35 * p.width / 100, 82 * p.height / 100);
-    // foto grande a la derecha, casi todo el alto
-    dibujarFoto(p, foto, 48 * p.width / 100, 12 * p.height / 100, 44 * p.width / 100, 82 * p.height / 100);
+    // a la derecha: video del modelo 3d y foto de la caja fabricada, lado a lado
+    dibujarVideoYFoto(p, video, foto, 47 * p.width / 100, 12 * p.height / 100, 49 * p.width / 100, 82 * p.height / 100);
   },
 };
