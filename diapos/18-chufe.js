@@ -5,8 +5,7 @@ import { colores, dibujarApilado, crearVideo, cargarVideo, crearGaleria, cargarG
 // (guardado en videos/ para que la presentacion funcione sin internet)
 const video = crearVideo('./videos/chufe.mp4');
 
-// foto de la placa fabricada: todavia no existe, poner el archivo en esa ruta
-// mientras no exista, la diapo muestra solo el video, grande
+// foto de la placa fabricada
 const foto = crearGaleria([['./imagenes/chufe/chufe.jpg', 'fabricada']]);
 
 // parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
