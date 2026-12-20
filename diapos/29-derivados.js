@@ -12,9 +12,9 @@ const secciones = [
     ],
   },
   {
-    subtitulo: 'popuedu',
+    subtitulo: 'popufichas',
     parametros: [
-      ['descripción', '...'],
+      ['descripción', 'placas para aprender electrónica en el aula'],
     ],
   },
 ];
@@ -31,7 +31,7 @@ export default {
   notas: `
     dos proyectos que salen de popusintes:
     popucompus, placas de computación
-    popuedu, ...
+    popufichas, placas para aprender electrónica en el aula
   `,
 
   // p es la instancia de p5

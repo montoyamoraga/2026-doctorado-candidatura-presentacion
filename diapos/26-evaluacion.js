@@ -10,8 +10,8 @@ const secciones = [
       ['costo', ['~20 USD', '...', '...', '...']],
       ['apertura', ['oshwa', 'oshwa', 'oshwa', 'oshwa']],
       ['idioma', ['español', 'español', 'español', 'español']],
-      ['reparabilidad', ['...', '...', '...', '...']],
-      ['experimentación', ['...', '...', '...', '...']],
+      ['reparabilidad', ['smd y tht', 'solo tht, sin componentes activos', 'solo tht, pasivo', 'smd y tht']],
+      ['experimentación', ['infraestructura', 'infraestructura, con CV y GATE en bus', 'atenúa audio y control', 'mezcla audio y control']],
     ],
   },
 ];

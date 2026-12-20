@@ -8,8 +8,8 @@ const secciones = [
   {
     subtitulo: 'tatsuya takahashi',
     parametros: [
-      ['descripción', '...'],
-      ['relación', '...'],
+      ['descripción', 'ingeniero jefe de sintetizadores análogos en korg, 2010–2017, creador de la serie volca'],
+      ['relación', 'tomo lo asequible y masivo, me distancio de lo corporativo y de la caja negra'],
     ],
   },
   {

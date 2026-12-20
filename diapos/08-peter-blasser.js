@@ -8,8 +8,8 @@ const secciones = [
   {
     subtitulo: 'peter blasser',
     parametros: [
-      ['descripción', '...'],
-      ['relación', '...'],
+      ['descripción', 'artista, luthier y empresario estadounidense, radicado en berlín'],
+      ['relación', 'tomo su neologismo y su crítica a la caja negra: el valor de la obra está en diseñar y fabricar el sintetizador'],
     ],
   },
   {

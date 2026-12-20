@@ -10,8 +10,8 @@ const secciones = [
     parametros: [
       ['años', '1963–1965'],
       ['precedente', 'festivales del libro, 1956–1960'],
-      ['descripción', '...'],
-      ['relación', '...'],
+      ['descripción', 'más de 60 títulos, casi un millón de ejemplares a bajo costo en perú'],
+      ['relación', 'tomo la búsqueda de costos bajos mediante producción masiva'],
     ],
   },
   {

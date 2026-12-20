@@ -34,7 +34,7 @@ import docencia from './28-docencia.js';
 import derivados from './29-derivados.js';
 import popucompus from './30-popucompus.js';
 import popucompusPlacas from './31-popucompus-placas.js';
-import popuedu from './32-popuedu.js';
+import popufichas from './32-popufichas.js';
 import planDeTrabajo from './33-plan-de-trabajo.js';
 import indiceTentativo from './34-indice-tentativo.js';
 import resultadosEsperados from './35-resultados-esperados.js';
@@ -74,7 +74,7 @@ export const diapos = [
   derivados,
   popucompus,
   popucompusPlacas,
-  popuedu,
+  popufichas,
   planDeTrabajo,
   indiceTentativo,
   resultadosEsperados,

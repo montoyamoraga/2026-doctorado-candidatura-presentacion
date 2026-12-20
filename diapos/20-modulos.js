@@ -34,7 +34,11 @@ export default {
   ruta: ['módulos'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    dos módulos para procesar señales, alimentados por chufe y chufebu
+    atenu: dos atenuadores pasivos, sin alimentación
+    suma: mezclador de 3 entradas a 1 salida, con un TL072
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

@@ -11,8 +11,8 @@ const secciones = [
       ['país', 'perú'],
       ['oficio', 'escritor'],
       ['años', '1928–1983'],
-      ['descripción', '...'],
-      ['relación', '...'],
+      ['descripción', 'escritor y editor, fundador de populibros peruanos'],
+      ['relación', 'lo popular como masivo y a bajo costo, en los libros, en paralelo a takahashi'],
     ],
   },
 ];
