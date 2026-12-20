@@ -1,10 +1,13 @@
-import { colores, dibujarApilado, crearGaleria, cargarGaleria, dibujarFoto } from '../estilo.js';
+import { colores, dibujarApilado, crearVideo, cargarVideo, crearGaleria, cargarGaleria, dibujarVideoYFoto } from '../estilo.js';
 
-// foto de producto, la primera de la tienda:
+// video de suma girando, hecho con kicad-visor:
+// https://piruetas.xyz/kicad-visor-demo/suma-v-0-rev-b/video/y-right-cuadrado-rosado.mp4
+// (guardado en videos/ para que la presentacion funcione sin internet)
+const video = crearVideo('./videos/suma.mp4');
+
+// foto de la placa fabricada, la primera de la tienda:
 // https://piruetasxyz.myshopify.com/products/suma
-// (guardada en imagenes/ para que la presentacion funcione sin internet)
-// si el archivo no existe, la diapo muestra solo el texto
-const foto = crearGaleria([['./imagenes/suma/suma.jpg', 'suma']]);
+const foto = crearGaleria([['./imagenes/suma/suma.jpg', 'fabricada']]);
 
 // parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
 // (ver dibujarApilado en estilo.js)
@@ -32,8 +35,9 @@ export default {
     kicad 10 con simulación spice, oshwa CL000016
   `,
 
-  // empezar a cargar la foto
+  // empezar a cargar el video y la foto
   cargar(p) {
+    cargarVideo(p, video);
     cargarGaleria(p, foto);
   },
 
@@ -43,7 +47,7 @@ export default {
     p.background(...colores.negro);
     // texto a la izquierda, apilado y lo mas grande que cabe
     dibujarApilado(p, parametros, 10 * p.width / 100, 12 * p.height / 100, 35 * p.width / 100, 82 * p.height / 100);
-    // foto grande a la derecha, casi todo el alto
-    dibujarFoto(p, foto, 48 * p.width / 100, 12 * p.height / 100, 44 * p.width / 100, 82 * p.height / 100);
+    // a la derecha: video del modelo 3d y foto de la placa fabricada, lado a lado
+    dibujarVideoYFoto(p, video, foto, 47 * p.width / 100, 12 * p.height / 100, 49 * p.width / 100, 82 * p.height / 100);
   },
 };

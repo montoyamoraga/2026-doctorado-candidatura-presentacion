@@ -1,15 +1,14 @@
-import { colores, crearGaleria, cargarGaleria, dibujarGaleria } from '../estilo.js';
+import { colores, crearVideo, cargarVideo, dibujarGrillaDeVideos } from '../estilo.js';
 
-// renders 3d en perspectiva de las 4 placas de popusintes, v0.1 rev-b,
-// generados desde kicad
-// fuente: https://piruetas.xyz/popusintes/placas/
-// (copiados a imagenes/ para que la presentacion funcione sin internet)
-const galeria = crearGaleria([
-  ['./imagenes/chufe/perspectiva.png', 'chufe'],
-  ['./imagenes/chufebu/perspectiva.png', 'chufebu'],
-  ['./imagenes/atenu/perspectiva.png', 'atenu'],
-  ['./imagenes/suma/perspectiva.png', 'suma'],
-]);
+// las 4 placas de popusintes juntas, como un sistema:
+// los mismos videos girando de sus diapos, hechos con kicad-visor, rev-b
+// (crearVideo comparte el elemento de video con esas diapos)
+const placas = [
+  [crearVideo('./videos/chufe.mp4'), 'alimentar'],
+  [crearVideo('./videos/chufebu.mp4'), 'repartir'],
+  [crearVideo('./videos/atenu.mp4'), 'atenuar'],
+  [crearVideo('./videos/suma.mp4'), 'mezclar'],
+];
 
 // diapo de las placas
 export default {
@@ -24,15 +23,17 @@ export default {
     todas en rev-b, fabricadas y probadas en noviembre
   `,
 
-  // cargar las imagenes al empezar la presentacion, no al llegar a la diapo
+  // cargar los videos al empezar la presentacion, no al llegar a la diapo
   cargar(p) {
-    cargarGaleria(p, galeria);
+    for (const [video] of placas) {
+      cargarVideo(p, video);
+    }
   },
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarGaleria(p, galeria);
+    dibujarGrillaDeVideos(p, placas);
   },
 };

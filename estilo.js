@@ -430,6 +430,136 @@ export function dibujarFoto(p, galeria, x, y, ancho, alto) {
   p.image(imagen, x + (ancho - anchoFoto) / 2, y + (alto - altoFoto) / 2, anchoFoto, altoFoto);
 }
 
+// video cuadrado de una placa girando, hecho con kicad-visor
+// (guardado en videos/ para que la presentacion funcione sin internet)
+// se crea en silencio y en loop, porque los navegadores
+// solo reproducen solos los videos sin sonido
+// el mismo archivo se comparte entre diapos (un solo elemento de video),
+// para no decodificar dos veces el mismo video
+const videosCreados = {};
+export function crearVideo(ruta) {
+  if (!videosCreados[ruta]) {
+    videosCreados[ruta] = { ruta, elemento: null };
+  }
+  return videosCreados[ruta];
+}
+
+// crea el elemento de video una sola vez y lo deja reproduciendose
+export function cargarVideo(p, video) {
+  if (video.elemento) {
+    return;
+  }
+  const v = p.createVideo(video.ruta);
+  v.hide();
+  v.elt.muted = true;
+  v.elt.playsInline = true;
+  v.loop();
+  video.elemento = v.elt;
+}
+
+// dibuja el video cuadrado dentro de una caja, lo mas grande que cabe,
+// centrado en la caja (mismo lugar que dibujarFoto)
+// mientras no tiene un cuadro listo, no dibuja nada
+export function dibujarVideo(p, video, x, y, ancho, alto) {
+  cargarVideo(p, video);
+  const elemento = video.elemento;
+  if (elemento.readyState < 2) {
+    return;
+  }
+  // si el navegador lo pauso, volver a reproducirlo
+  if (elemento.paused) {
+    elemento.play().catch(() => {});
+  }
+  const lado = Math.min(ancho, alto);
+  // dibujar el elemento de video directo en el lienzo
+  // (en p5 2.x, p.image con un video no siempre muestra el cuadro actual)
+  p.drawingContext.drawImage(elemento, x + (ancho - lado) / 2, y + (alto - lado) / 2, lado, lado);
+}
+
+// dibuja lado a lado, dentro de una caja:
+// a la izquierda el video del modelo 3d, a la derecha la foto de la placa fabricada,
+// cada uno en un cuadrado del mismo tamano, con su etiqueta abajo
+// si la foto no existe o no ha cargado, dibuja solo el video, grande
+export function dibujarVideoYFoto(p, video, galeria, x, y, ancho, alto) {
+  cargarGaleria(p, galeria);
+  const imagen = galeria.imagenes[0].imagen;
+  if (!imagen) {
+    dibujarVideo(p, video, x, y, ancho, alto);
+    return;
+  }
+
+  const tamanoEtiqueta = tamanos.textoMigas;
+  const altoEtiqueta = tamanoEtiqueta * 2;
+  const separacion = 4 * ancho / 100;
+  // lado de cada cuadrado: lo mas grande que cabe en el ancho y en el alto
+  const lado = Math.min((ancho - separacion) / 2, alto - altoEtiqueta);
+  const xVideo = x + (ancho - 2 * lado - separacion) / 2;
+  const xFoto = xVideo + lado + separacion;
+  const yCuadros = y + (alto - lado - altoEtiqueta) / 2;
+
+  dibujarVideo(p, video, xVideo, yCuadros, lado, lado);
+
+  // foto lo mas grande que cabe en su cuadrado, sin deformarla
+  const escala = Math.min(lado / imagen.width, lado / imagen.height);
+  const anchoFoto = imagen.width * escala;
+  const altoFoto = imagen.height * escala;
+  p.imageMode(p.CORNER);
+  p.image(imagen, xFoto + (lado - anchoFoto) / 2, yCuadros + (lado - altoFoto) / 2, anchoFoto, altoFoto);
+
+  // etiquetas como comentario de python, igual que en las galerias
+  p.textFont(fuentes.terminal);
+  p.textSize(tamanoEtiqueta);
+  p.textAlign(p.CENTER, p.TOP);
+  p.noStroke();
+  p.fill(...colores.gris);
+  const yEtiqueta = yCuadros + lado + tamanoEtiqueta / 2;
+  p.text('# modelo 3d', xVideo + lado / 2, yEtiqueta);
+  p.text('# ' + galeria.imagenes[0].etiqueta, xFoto + lado / 2, yEtiqueta);
+}
+
+// dibuja videos cuadrados en una matriz de 2 columnas, al centro de la diapo
+// cada video lleva un texto en rosado, a su misma altura:
+// los de la columna izquierda en el borde izquierdo,
+// los de la columna derecha en el borde derecho
+// videos es una lista de [video, texto]
+export function dibujarGrillaDeVideos(p, videos, yArriba = 12 * p.height / 100) {
+  const yAbajo = 95 * p.height / 100;
+  const xIzquierda = 10 * p.width / 100;
+  const xDerecha = 90 * p.width / 100;
+  const filas = Math.ceil(videos.length / 2);
+
+  const tamanoTexto = tamanos.textoCuerpo;
+  const separacion = 3 * p.height / 100;
+  p.textFont(fuentes.terminal);
+  p.textSize(tamanoTexto);
+  // espacio para los textos a cada lado, con un margen antes de los videos
+  const anchoTexto = Math.max(...videos.map(([, texto]) => p.textWidth(texto))) + 2 * tamanoTexto;
+  // lado de cada cuadrado: lo mas grande que cabe en el ancho y en el alto
+  const anchoVideos = xDerecha - xIzquierda - 2 * anchoTexto;
+  const lado = Math.min((anchoVideos - separacion) / 2, (yAbajo - yArriba - separacion * (filas - 1)) / filas);
+  // la matriz de videos, centrada en la diapo
+  const xVideos = p.width / 2 - lado - separacion / 2;
+  const yInicial = yArriba + (yAbajo - yArriba - filas * lado - (filas - 1) * separacion) / 2;
+
+  p.noStroke();
+  videos.forEach(([video, texto], i) => {
+    const fila = Math.floor(i / 2);
+    const columna = i % 2;
+    const xCuadro = xVideos + columna * (lado + separacion);
+    const yCuadro = yInicial + fila * (lado + separacion);
+    dibujarVideo(p, video, xCuadro, yCuadro, lado, lado);
+    p.textSize(tamanoTexto);
+    p.fill(...colores.rosado);
+    if (columna === 0) {
+      p.textAlign(p.LEFT, p.CENTER);
+      p.text(texto, xIzquierda, yCuadro + lado / 2);
+    } else {
+      p.textAlign(p.RIGHT, p.CENTER);
+      p.text(texto, xDerecha, yCuadro + lado / 2);
+    }
+  });
+}
+
 // dibuja las imagenes de la galeria en una grilla,
 // cada una con su etiqueta abajo como comentario de python
 // todas las imagenes quedan del mismo alto, el mas grande que cabe,
