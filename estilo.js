@@ -392,7 +392,10 @@ export function dibujarApilado(p, parametros, x, y, ancho, alto) {
   });
 
   const interlineado = 1.4;
-  let tamano = calcularTamano(p, ['m'.repeat(caracteresPorLinea)], ancho, tamanos.textoTitulo);
+  // si alguna linea es mas larga, se achica para que no se salga de la caja
+  const textos = lineas.map((segmentos) => segmentos.map(([texto]) => texto).join(''));
+  const largo = Math.max(caracteresPorLinea, ...textos.map((texto) => texto.length));
+  let tamano = calcularTamano(p, ['m'.repeat(largo)], ancho, tamanos.textoTitulo);
   tamano = Math.min(tamano, alto / (lineas.length * interlineado));
   p.textSize(tamano);
 

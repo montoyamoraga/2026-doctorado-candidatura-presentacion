@@ -1,21 +1,18 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, dibujarApilado, crearGaleria, cargarGaleria, dibujarFoto } from '../estilo.js';
 
-// secciones de la diapo de bote
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
-// (agregar aqui mas secciones y parametros)
-const secciones = [
-  {
-    subtitulo: 'bote',
-    parametros: [
-      ['descripción', 'carcasa eurorack de 40 HP, impresa en 3D'],
-      ['precio', '7.000 CLP'],
-      ['docs', 'piruetas.xyz/bote'],
-    ],
-  },
+// foto de producto
+// (guardada en imagenes/ para que la presentacion funcione sin internet)
+// si el archivo no existe, la diapo muestra solo el texto
+const foto = crearGaleria([['./imagenes/bote/bote.jpg', 'bote']]);
+
+// parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
+// (ver dibujarApilado en estilo.js)
+const parametros = [
+  ['descripción', 'carcasa impresa en 3D, 40 HP'],
+  ['precio de venta', '7.000 CLP'],
+  ['docs', 'piruetas.xyz/bote'],
+  ['oshwa uid', 'CL000013'],
 ];
-
-const lineas = lineasDeSecciones(secciones);
 
 // diapo de bote
 export default {
@@ -39,10 +36,18 @@ export default {
     revisiones: v0.1 rev-a a rev-e y v1.0 rev-a, octubre y noviembre 2026
   `,
 
+  // empezar a cargar la foto
+  cargar(p) {
+    cargarGaleria(p, foto);
+  },
+
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    // texto a la izquierda, apilado, mismo tamano que atenu y suma
+    dibujarApilado(p, parametros, 10 * p.width / 100, 15 * p.height / 100, 35 * p.width / 100, 75 * p.height / 100);
+    // foto grande a la derecha, casi todo el alto
+    dibujarFoto(p, foto, 48 * p.width / 100, 12 * p.height / 100, 44 * p.width / 100, 82 * p.height / 100);
   },
 };
