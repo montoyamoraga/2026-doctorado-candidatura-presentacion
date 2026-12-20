@@ -375,6 +375,12 @@ export function cargarGaleria(p, galeria) {
 // "20.000 CLP"
 //
 // parametros es una lista de [parametro, valor]
+// si valor es una lista, cada elemento va en su propia linea:
+//
+// salidas =
+// "+12 V"
+// "-12 V"
+//
 // el tamano del texto no depende del contenido: es el que hace caber
 // caracteresPorLinea caracteres en el ancho de la caja,
 // asi todas las diapos apiladas tienen la misma letra
@@ -388,7 +394,9 @@ export function dibujarApilado(p, parametros, x, y, ancho, alto) {
       lineas.push([['', colores.blanco]]);
     }
     lineas.push([[parametro, colores.rosado], [' =', colores.rosado]]);
-    lineas.push([['"' + valor + '"', colores.blanco]]);
+    for (const v of Array.isArray(valor) ? valor : [valor]) {
+      lineas.push([['"' + v + '"', colores.blanco]]);
+    }
   });
 
   const interlineado = 1.4;

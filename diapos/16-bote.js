@@ -46,7 +46,7 @@ export default {
   draw(p, t) {
     p.background(...colores.negro);
     // texto a la izquierda, apilado, mismo tamano que atenu y suma
-    dibujarApilado(p, parametros, 10 * p.width / 100, 15 * p.height / 100, 35 * p.width / 100, 75 * p.height / 100);
+    dibujarApilado(p, parametros, 10 * p.width / 100, 12 * p.height / 100, 35 * p.width / 100, 82 * p.height / 100);
     // foto grande a la derecha, casi todo el alto
     dibujarFoto(p, foto, 48 * p.width / 100, 12 * p.height / 100, 44 * p.width / 100, 82 * p.height / 100);
   },

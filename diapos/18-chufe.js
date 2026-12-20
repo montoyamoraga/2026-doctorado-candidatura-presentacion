@@ -1,23 +1,20 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, dibujarApilado, crearGaleria, cargarGaleria, dibujarFoto } from '../estilo.js';
 
-// secciones de la diapo de chufe
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
-// (agregar aqui mas secciones y parametros)
-// fuente: https://github.com/piruetasxyz/chufe
-const secciones = [
-  {
-    subtitulo: 'chufe',
-    parametros: [
-      ['descripción', 'fuente de alimentación eurorack'],
-      ['salidas', ['+12 V', '-12 V', '+5 V'], 'vertical'],
-      ['precio', '35.000 CLP'],
-      ['docs', 'piruetas.xyz/chufe'],
-    ],
-  },
+// imagen de la placa: por ahora el render 3D,
+// para cambiarla por una foto, reemplazar la ruta
+// (guardada en imagenes/ para que la presentacion funcione sin internet)
+const foto = crearGaleria([['./imagenes/chufe/perspectiva.png', 'chufe']]);
+
+// parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
+// (ver dibujarApilado en estilo.js)
+// oshwa uid: el de la revision actual, rev-b
+const parametros = [
+  ['descripción', 'fuente de alimentación eurorack'],
+  ['salidas', ['+12 V', '-12 V', '+5 V']],
+  ['precio de venta', '35.000 CLP'],
+  ['docs', 'piruetas.xyz/chufe'],
+  ['oshwa uid', 'CL000014'],
 ];
-
-const lineas = lineasDeSecciones(secciones);
 
 // diapo de chufe
 export default {
@@ -37,10 +34,18 @@ export default {
     oshwa rev-a CL000011, rev-b CL000014
   `,
 
+  // empezar a cargar la foto
+  cargar(p) {
+    cargarGaleria(p, foto);
+  },
+
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    // texto a la izquierda, apilado, mismo tamano que bote, atenu y suma
+    dibujarApilado(p, parametros, 10 * p.width / 100, 12 * p.height / 100, 35 * p.width / 100, 82 * p.height / 100);
+    // foto grande a la derecha, casi todo el alto
+    dibujarFoto(p, foto, 48 * p.width / 100, 12 * p.height / 100, 44 * p.width / 100, 82 * p.height / 100);
   },
 };
