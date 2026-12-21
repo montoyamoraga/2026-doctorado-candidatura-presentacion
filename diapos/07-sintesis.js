@@ -1,4 +1,4 @@
-import { colores, lineasDeSecciones, dibujarBloque, dibujarResaltado } from '../estilo.js';
+import { colores, dibujarLineasApiladas, dibujarResaltado } from '../estilo.js';
 
 // partes de la palabra popusintesíntesis,
 // resaltando síntesis
@@ -7,39 +7,34 @@ const partes = [
   ['síntesis', true],
 ];
 
-// secciones de la diapo de síntesis
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
-// (agregar aqui mas parametros)
-// fuente: tesis, capítulo 1, síntesis sonora
-const secciones = [
-  {
-    subtitulo: 'síntesis',
-    parametros: [
-      ['etimología', ['σύν: con, en conjunto', 'θέσις: posición, poner']],
-      ['descripción', 'poner juntas distintas partes para componer un todo'],
-      ['ecos', ['resumen', 'artificial', 'suma', 'integración', 'proceso químico']],
-    ],
-  },
-  {
-    // sintetizadores que admiro, como referentes de la sintesis
-    subtitulo: 'panteón',
-    parametros: [
-      ['referentes', ['minimoog', 'arp 2600', 'buchla easel', 'korg ms-20']],
-    ],
-  },
+// parametros de la diapo, escritos como codigo:
+// nombre en rosado, valores entre comillas en blanco,
+// descripción y derivas como listas [], etimología como suma de dos raices
+// en dos columnas, debajo de la palabra grande
+const rosado = colores.rosado;
+const blanco = colores.blanco;
+const izquierda = [
+  [['descripción = [', rosado]],
+  [['  "poner juntas distintas partes",', blanco]],
+  [['  "para componer un todo"', blanco]],
+  [[']', rosado]],
+  [['', blanco]],
+  [['etimología =', rosado]],
+  [['"σύν: con, en conjunto"', blanco]],
+  [['+', rosado]],
+  [['"θέσις: posición, poner"', blanco]],
 ];
-
-// lineas de codigo estilo python que se muestran en la diapo:
-//
-// # síntesis
-// etimología = ["σύν: con, en conjunto", "θέσις: posición, poner"]
-// descripción = "poner juntas distintas partes para componer un todo"
-// ecos = ["resumen", "artificial", "suma", "integración", "proceso químico"]
-//
-// # panteón
-// referentes = ["minimoog", "arp 2600", "buchla easel", "korg ms-20"]
-const lineas = lineasDeSecciones(secciones);
+const derecha = [
+  [['derivas = [', rosado]],
+  [['  "resumen",', blanco]],
+  [['  "artificial",', blanco]],
+  [['  "suma",', blanco]],
+  [['  "integración",', blanco]],
+  [['  "proceso químico"', blanco]],
+  [[']', rosado]],
+];
+// largo de la linea mas larga de las dos columnas, para que tengan el mismo tamano de texto
+const largo = Math.max(...[...izquierda, ...derecha].map((segmentos) => segmentos.map(([texto]) => texto).join('').length));
 
 // diapo de síntesis
 export default {
@@ -64,9 +59,10 @@ export default {
     p.background(...colores.negro);
 
     // palabra grande arriba
-    dibujarResaltado(p, partes, 40 * p.height / 100);
+    dibujarResaltado(p, partes, 30 * p.height / 100);
 
-    // parametros debajo
-    dibujarBloque(p, lineas, 50 * p.height / 100);
+    // parametros debajo, en dos columnas del mismo tamano de texto, alineadas arriba
+    dibujarLineasApiladas(p, izquierda, 10 * p.width / 100, 40 * p.height / 100, 42 * p.width / 100, 56 * p.height / 100, true, largo);
+    dibujarLineasApiladas(p, derecha, 58 * p.width / 100, 40 * p.height / 100, 42 * p.width / 100, 56 * p.height / 100, true, largo);
   },
 };

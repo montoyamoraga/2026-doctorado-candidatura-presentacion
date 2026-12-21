@@ -480,7 +480,7 @@ export function cargarGaleria(p, galeria) {
 // (solo se achica si no cabe a lo alto)
 // el bloque queda centrado verticalmente en la caja (x, y, ancho, alto)
 const caracteresPorLinea = 32;
-export function dibujarApilado(p, parametros, x, y, ancho, alto) {
+export function dibujarApilado(p, parametros, x, y, ancho, alto, alinearArriba = false) {
   const lineas = [];
   parametros.forEach(([parametro, valor], i) => {
     if (i > 0) {
@@ -492,16 +492,24 @@ export function dibujarApilado(p, parametros, x, y, ancho, alto) {
     }
   });
 
+  dibujarLineasApiladas(p, lineas, x, y, ancho, alto, alinearArriba);
+}
+
+// dibuja lineas ya armadas (listas de segmentos [texto, color]) en una caja,
+// con el mismo tamano y espaciado que dibujarApilado
+// largoMinimo sirve para que dos columnas lado a lado tengan el mismo tamano de texto
+export function dibujarLineasApiladas(p, lineas, x, y, ancho, alto, alinearArriba = false, largoMinimo = caracteresPorLinea) {
   const interlineado = 1.4;
   // si alguna linea es mas larga, se achica para que no se salga de la caja
   const textos = lineas.map((segmentos) => segmentos.map(([texto]) => texto).join(''));
-  const largo = Math.max(caracteresPorLinea, ...textos.map((texto) => texto.length));
+  const largo = Math.max(largoMinimo, ...textos.map((texto) => texto.length));
   let tamano = calcularTamano(p, ['m'.repeat(largo)], ancho, tamanos.textoTitulo);
   tamano = Math.min(tamano, alto / (lineas.length * interlineado));
   p.textSize(tamano);
 
+  // centrado verticalmente en la caja, o arriba (para columnas lado a lado)
   const altoBloque = lineas.length * tamano * interlineado;
-  const yInicial = y + (alto - altoBloque) / 2 + tamano;
+  const yInicial = y + (alinearArriba ? 0 : (alto - altoBloque) / 2) + tamano;
   lineas.forEach((segmentos, i) => {
     dibujarSegmentos(p, segmentos, x, yInicial + i * tamano * interlineado);
   });

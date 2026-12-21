@@ -10,38 +10,40 @@ import pregunta from './04-pregunta.js';
 import hipotesis from './05-hipotesis.js';
 import lugarDeEnunciacion from './06-lugar-de-enunciacion.js';
 import sintesis from './07-sintesis.js';
-import panteon from './08-panteon.js';
-import sintesintesis from './09-sintesintesis.js';
-import peterBlasser from './10-peter-blasser.js';
-import popu from './11-popu.js';
-import tatsuyaTakahashi from './12-tatsuya-takahashi.js';
-import manuelScorza from './13-manuel-scorza.js';
-import populibros from './14-populibros.js';
-import criterios from './15-criterios.js';
-import metodologia from './16-metodologia.js';
-import lineas from './17-lineas.js';
-import chufe from './18-chufe.js';
-import chufebu from './19-chufebu.js';
-import bote from './20-bote.js';
-import modulos from './21-modulos.js';
-import atenu from './22-atenu.js';
-import suma from './23-suma.js';
-import reloYParla from './24-relo-y-parla.js';
-import placas from './25-placas.js';
-import costos from './26-costos.js';
-import evaluacion from './27-evaluacion.js';
-import popusintesCodigo from './28-popubiblios.js';
-import docencia from './29-docencia.js';
-import popucompus from './30-popucompus.js';
-import popucompusPlacas from './31-popucompus-placas.js';
-import popufichas from './32-popufichas.js';
-import popufichasPlacas from './33-popufichas-placas.js';
-import planDeTrabajo from './34-plan-de-trabajo.js';
-import indiceTentativo from './35-indice-tentativo.js';
-import resultadosEsperados from './36-resultados-esperados.js';
-import ataconso from './37-ataconso.js';
-import equipo from './38-equipo.js';
-import agradecimientos from './39-agradecimientos.js';
+import freire from './08-freire.js';
+import atom from './09-atom.js';
+import panteon from './10-panteon.js';
+import sintesintesis from './11-sintesintesis.js';
+import peterBlasser from './12-peter-blasser.js';
+import popu from './13-popu.js';
+import tatsuyaTakahashi from './14-tatsuya-takahashi.js';
+import manuelScorza from './15-manuel-scorza.js';
+import populibros from './16-populibros.js';
+import criterios from './17-criterios.js';
+import metodologia from './18-metodologia.js';
+import lineas from './19-lineas.js';
+import chufe from './20-chufe.js';
+import chufebu from './21-chufebu.js';
+import bote from './22-bote.js';
+import modulos from './23-modulos.js';
+import atenu from './24-atenu.js';
+import suma from './25-suma.js';
+import reloYParla from './26-relo-y-parla.js';
+import placas from './27-placas.js';
+import costos from './28-costos.js';
+import evaluacion from './29-evaluacion.js';
+import popusintesCodigo from './30-popubiblios.js';
+import docencia from './31-docencia.js';
+import popucompus from './32-popucompus.js';
+import popucompusPlacas from './33-popucompus-placas.js';
+import popufichas from './34-popufichas.js';
+import popufichasPlacas from './35-popufichas-placas.js';
+import planDeTrabajo from './36-plan-de-trabajo.js';
+import indiceTentativo from './37-indice-tentativo.js';
+import resultadosEsperados from './38-resultados-esperados.js';
+import ataconso from './39-ataconso.js';
+import equipo from './40-equipo.js';
+import agradecimientos from './41-agradecimientos.js';
 
 export const diapos = [
   espera,
@@ -52,6 +54,8 @@ export const diapos = [
   hipotesis,
   lugarDeEnunciacion,
   sintesis,
+  freire,
+  atom,
   panteon,
   sintesintesis,
   peterBlasser,
