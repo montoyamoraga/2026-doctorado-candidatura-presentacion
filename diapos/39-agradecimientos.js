@@ -39,6 +39,7 @@ const gente = [
   'juniper',
   'macarena',
   'manuel',
+  'margarita',
   'maría josé',
   'maritza',
   'martin',

@@ -1,19 +1,40 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, dibujarTextoEnBloques } from '../estilo.js';
 
-// secciones de la diapo de hipotesis
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
+// hipotesis, recortada y partida en lineas y bloques
+// para que los espacios en blanco y los saltos de linea hagan los destacados
+// se omite lo que ya dicen las diapos de definicion y de pregunta,
+// y quedan solo las dos ideas propias de la hipotesis: la insistencia en la luthería,
+// y que hacerla de forma popular permite diseñar y fabricar dispositivos, aparatos, máquinas,
+// infraestructuras y metáforas
+// (la hipotesis completa va en las notas)
 // fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades, sección hipótesis
-const secciones = [
-  {
-    subtitulo: 'hipótesis',
-    parametros: [
-      ['hipótesis', 'hacerlo de forma popular permite popularizar la producción de ruidos y conocimientos técnicos, y favorece la autonomía tecnológica en polos de baja productividad electrónica y computacional'],
-    ],
-  },
+// colores, como en las diapos de definicion y de pregunta:
+// verde para lo popular, rosado para sintetizar sintetizadores
+// (cada bloque es una lista de lineas; entre bloques va un espacio en blanco)
+const verde = colores.verde;
+const rosado = colores.rosado;
+const blanco = colores.blanco;
+const bloques = [
+  [[['la ', blanco], ['popu', verde], ['sintesíntesis', rosado]]],
+  [
+    'es una insistencia en',
+    ['la luthería', rosado],
+    // instrumentos_ec: instrumentos electrónicos y computacionales (se explica al presentar,
+    // como productividad_ec en la diapo de pregunta)
+    [['de instrumentos', blanco], ['ec', blanco, 'subindice']],
+    'para emitir ruidos',
+  ],
+  // la respuesta a la pregunta de la diapo anterior:
+  // hacerla de forma popular permite diseñar y fabricar
+  // la lista de lo que se diseña solo esta en la hipotesis, no en la pregunta
+  // (diseñar y fabricar en rosado, como en la pregunta; la hipotesis completa va en las notas)
+  [
+    [['hacerla ', blanco], ['de forma popular', verde]],
+    [['permite ', blanco], ['diseñar y fabricar', rosado]],
+    'dispositivos, aparatos, máquinas,',
+    'infraestructuras y metáforas',
+  ],
 ];
-
-const lineas = lineasDeSecciones(secciones);
 
 // diapo de hipotesis
 export default {
@@ -33,12 +54,14 @@ export default {
     que habilitan la popularización de la producción de ruidos y conocimientos técnicos,
     y favorecen la autonomía tecnológica en polos tradicionalmente considerados
     de baja productividad electrónica y computacional.
+
+    instrumentos_ec: instrumentos electrónicos y computacionales
   `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    dibujarTextoEnBloques(p, bloques);
   },
 };

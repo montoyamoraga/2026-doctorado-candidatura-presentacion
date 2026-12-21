@@ -13,7 +13,12 @@ import { colores, dibujarTextoEnBloques } from '../estilo.js';
 const verde = colores.verde;
 const rosado = colores.rosado;
 const bloques = [
-  [[['¿cómo la ', colores.blanco], ['popu', verde], ['sintesíntesis', rosado]]],
+  // los signos de pregunta van solos, en su propio bloque,
+  // abriendo y cerrando la pregunta como corchetes
+  ['¿'],
+  [
+    [['cómo la ', colores.blanco], ['popu', verde], ['sintesíntesis', rosado]],
+  ],
   [
     'genera nuevas estrategias',
     ['de diseño y de fabricación', rosado],
@@ -27,10 +32,11 @@ const bloques = [
   [
     'y a favorecer',
     ['la autonomía tecnológica', verde],
-    'en polos tradicionalmente considerados',
-    'de baja productividad',
-    'electrónica y computacional?',
+    // en las notas va completo: en polos tradicionalmente considerados de baja productividad_ec
+    // productividad_ec: productividad electrónica y computacional (se explica al presentar)
+    [['en polos de baja productividad', colores.blanco], ['ec', colores.blanco, 'subindice']],
   ],
+  ['?'],
 ];
 
 // diapo de pregunta
@@ -41,7 +47,9 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    ¿cómo la popusintesíntesis
+    ¿
+
+    cómo la popusintesíntesis
 
     genera nuevas estrategias
     de diseño y de fabricación
@@ -54,8 +62,11 @@ export default {
     y a favorecer
     la autonomía tecnológica
     en polos tradicionalmente considerados
-    de baja productividad
-    electrónica y computacional?
+    de baja productividad_ec
+
+    ?
+
+    productividad_ec: productividad electrónica y computacional
   `,
 
   // p es la instancia de p5

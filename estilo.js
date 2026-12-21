@@ -211,11 +211,21 @@ export function dibujarSegmentos(p, segmentos, x, y) {
   // para el ancho real de un caracter
   const anchoCaracter = p.textWidth('mm') - p.textWidth('m');
 
-  let columna = 0;
-  for (const [texto, color] of segmentos) {
+  // un segmento puede ser [texto, color, 'subindice']:
+  // mas chico y mas abajo, como el ec de productividad_ec
+  const tamano = p.textSize();
+  let xActual = x;
+  for (const [texto, color, forma] of segmentos) {
     p.fill(...color);
-    p.text(texto, x + columna * anchoCaracter, y);
-    columna += texto.length;
+    if (forma === 'subindice') {
+      p.textSize(tamano * 0.6);
+      p.text(texto, xActual, y + tamano * 0.25);
+      xActual += p.textWidth(texto + 'm') - p.textWidth('m');
+      p.textSize(tamano);
+      continue;
+    }
+    p.text(texto, xActual, y);
+    xActual += texto.length * anchoCaracter;
   }
 }
 
