@@ -648,6 +648,8 @@ export function dibujarVideoYFoto(p, video, galeria, x, y, ancho, alto) {
 export function dibujarGrillaDeVideos(p, videos, opciones = {}) {
   // opciones: yArriba (arriba de la grilla), tamanoTexto (de los textos),
   // xMinimo (borde izquierdo minimo de la grilla, para dejar espacio a un titulo a la izquierda)
+  // textosAbajo (los textos van debajo de cada video, y los videos usan todo el ancho)
+  const textosAbajo = opciones.textosAbajo ?? false;
   const yArriba = opciones.yArriba ?? 12 * p.height / 100;
   const tamanoTexto = opciones.tamanoTexto ?? tamanos.textoCuerpo;
   const xMinimo = opciones.xMinimo ?? null;
@@ -661,10 +663,16 @@ export function dibujarGrillaDeVideos(p, videos, opciones = {}) {
   p.textSize(tamanoTexto);
   // espacio para los textos a cada lado, con un margen antes de los videos
   const anchoTexto = Math.max(...videos.map(([, texto]) => p.textWidth(texto))) + 2 * tamanoTexto;
-  const ladoPorAlto = (yAbajo - yArriba - separacion * (filas - 1)) / filas;
+  // con textosAbajo, cada fila reserva una linea de texto debajo del video
+  const altoTextoAbajo = textosAbajo ? 2 * tamanoTexto : 0;
+  const ladoPorAlto = (yAbajo - yArriba - separacion * (filas - 1)) / filas - altoTextoAbajo;
   let lado;
   let xVideos;
-  if (xMinimo === null) {
+  if (textosAbajo) {
+    // sin textos a los lados: los videos usan todo el ancho, centrados
+    lado = Math.min((xDerecha - xIzquierda - separacion) / 2, ladoPorAlto);
+    xVideos = p.width / 2 - lado - separacion / 2;
+  } else if (xMinimo === null) {
     // lado de cada cuadrado: lo mas grande que cabe en el ancho y en el alto,
     // con la matriz de videos centrada en la diapo
     const anchoVideos = xDerecha - xIzquierda - 2 * anchoTexto;
@@ -676,18 +684,23 @@ export function dibujarGrillaDeVideos(p, videos, opciones = {}) {
     lado = Math.min((anchoDisponible - separacion) / 2, ladoPorAlto);
     xVideos = xMinimo + (anchoDisponible - 2 * lado - separacion) / 2;
   }
-  const yInicial = yArriba + (yAbajo - yArriba - filas * lado - (filas - 1) * separacion) / 2;
+  const altoFila = lado + altoTextoAbajo;
+  const yInicial = yArriba + (yAbajo - yArriba - filas * altoFila - (filas - 1) * separacion) / 2;
 
   p.noStroke();
   videos.forEach(([video, texto], i) => {
     const fila = Math.floor(i / 2);
     const columna = i % 2;
     const xCuadro = xVideos + columna * (lado + separacion);
-    const yCuadro = yInicial + fila * (lado + separacion);
+    const yCuadro = yInicial + fila * (altoFila + separacion);
     dibujarVideo(p, video, xCuadro, yCuadro, lado, lado);
     p.textSize(tamanoTexto);
     p.fill(...colores.acento);
-    if (columna === 0) {
+    if (textosAbajo) {
+      // texto centrado debajo de su video
+      p.textAlign(p.CENTER, p.CENTER);
+      p.text(texto, xCuadro + lado / 2, yCuadro + lado + altoTextoAbajo / 2);
+    } else if (columna === 0) {
       p.textAlign(p.LEFT, p.CENTER);
       p.text(texto, xIzquierda, yCuadro + lado / 2);
     } else {

@@ -10,6 +10,8 @@ import { colores, dibujarHojaDeCalculo } from '../estilo.js';
 // procesual (la mitad de ruidista que se puede medir): cantidad de revisiones fabricadas
 // chufe y chufebu: rev-a y rev-b; bote: v0.1 rev-a a rev-e y v1.0 rev-a;
 // atenu y suma: v0.1 rev-a fallida y v0.1 rev-b exitosa
+// vendidos: un sistema completo de las 5 placas, vendido a 1 cliente
+// (en verde: llegaron a alguien, evidencia de lo popular)
 const verde = colores.verde;
 const rosado = colores.rosado;
 const gris = colores.gris;
@@ -22,6 +24,7 @@ const filas = [
   [['abierto', verde], 'CL000014', 'CL000012', 'CL000013', 'CL000015', 'CL000016'],
   [['legible', verde], 'español', 'español', 'español', 'español', 'español'],
   [['procesual', verde], '2 rev', '2 rev', '6 rev', '2 rev', '2 rev'],
+  [['vendidos', gris], ['1', verde], ['1', verde], ['1', verde], ['1', verde], ['1', verde]],
 ];
 
 // diapo de evaluación
@@ -47,6 +50,7 @@ export default {
     precio y mercado en gris: son los datos; asequible es la fracción
     procesual: revisiones fabricadas; atenu y suma tuvieron una v0.1 rev-a fallida
     y una v0.1 rev-b exitosa: fallar es parte del proceso
+    vendidos: un sistema completo con las 5 placas, vendido a un cliente
     no es aprobar o reprobar: es la bitácora de qué barreras bajaron
   `,
 

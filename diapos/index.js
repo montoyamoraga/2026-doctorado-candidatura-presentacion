@@ -30,16 +30,15 @@ import placas from './24-placas.js';
 import evaluacion from './25-evaluacion.js';
 import vcvRack from './26-vcv-rack.js';
 import popusintesCodigo from './27-popubiblios.js';
-import docencia from './28-docencia.js';
-import popucompus from './29-popucompus.js';
-import popucompusPlacas from './30-popucompus-placas.js';
-import popufichas from './31-popufichas.js';
-import popufichasPlacas from './32-popufichas-placas.js';
-import indiceTentativo from './34-indice-tentativo.js';
-import resultadosEsperados from './33-resultados-esperados.js';
-import ataconso from './35-ataconso.js';
-import equipo from './36-equipo.js';
-import agradecimientos from './37-agradecimientos.js';
+import docencia from './31-docencia.js';
+import popucompus from './28-popucompus.js';
+import frambu from './29-frambu.js';
+import popufichas from './30-popufichas.js';
+import indiceTentativo from './33-indice-tentativo.js';
+import resultadosEsperados from './32-resultados-esperados.js';
+import ataconso from './34-ataconso.js';
+import equipo from './35-equipo.js';
+import agradecimientos from './36-agradecimientos.js';
 
 export const diapos = [
   espera,
@@ -70,11 +69,10 @@ export const diapos = [
   evaluacion,
   vcvRack,
   popusintesCodigo,
-  docencia,
   popucompus,
-  popucompusPlacas,
+  frambu,
   popufichas,
-  popufichasPlacas,
+  docencia,
   resultadosEsperados,
   indiceTentativo,
   ataconso,
@@ -95,7 +93,7 @@ export const actos = [
   ['hipótesis', ['definición', 'pregunta', 'enunciado']],
   ['investigación', ['lugar de enunciación', 'síntesis', 'sintesíntesis', 'popu']],
   ['metodología', ['criterios', 'práctica artística']],
-  ['trabajo avanzado', ['líneas', 'alimentación y caja', 'módulos', 'placas', 'vcv rack', 'popubiblios', 'docencia', 'popucompus', 'popufichas']],
+  ['trabajo avanzado', ['líneas', 'alimentación y caja', 'módulos', 'placas', 'vcv rack', 'popubiblios', 'popucompus', 'popufichas', 'docencia']],
   ['resultados', ['resultados esperados', 'índice tentativo', 'feria']],
   ['agradecimientos', ['equipo', 'gente']],
 ];
