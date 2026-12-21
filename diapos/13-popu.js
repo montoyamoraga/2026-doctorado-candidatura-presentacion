@@ -28,8 +28,8 @@ const lineas = lineasDeSecciones(secciones);
 // diapo de popu
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > popusintesíntesis > popu)
-  ruta: ['popusintesíntesis', 'popu'],
+  // (sketch.js las dibuja: popu)
+  ruta: ['popu'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

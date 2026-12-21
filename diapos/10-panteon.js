@@ -21,8 +21,8 @@ const galeria = crearGaleria([
 // diapo del panteon
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > popusintesíntesis > síntesis > panteón)
-  ruta: ['popusintesíntesis', 'síntesis', 'panteón'],
+  // (sketch.js las dibuja: síntesis > panteón)
+  ruta: ['síntesis', 'panteón'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

@@ -30,8 +30,8 @@ const galeria = crearGaleria([
 // diapo de tatsuya takahashi
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > popusintesíntesis > popu > tatsuya takahashi)
-  ruta: ['popusintesíntesis', 'popu', 'tatsuya takahashi'],
+  // (sketch.js las dibuja: popu > tatsuya takahashi)
+  ruta: ['popu', 'tatsuya takahashi'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

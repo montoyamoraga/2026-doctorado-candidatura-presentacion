@@ -32,8 +32,8 @@ const galeria = crearGaleria([
 // diapo de sintesíntesis
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > popusintesíntesis > sintesíntesis)
-  ruta: ['popusintesíntesis', 'sintesíntesis'],
+  // (sketch.js las dibuja: sintesíntesis)
+  ruta: ['sintesíntesis'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

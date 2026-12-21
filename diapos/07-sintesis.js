@@ -39,8 +39,8 @@ const largo = Math.max(...[...izquierda, ...derecha].map((segmentos) => segmento
 // diapo de síntesis
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > popusintesíntesis > síntesis)
-  ruta: ['popusintesíntesis', 'síntesis'],
+  // (sketch.js las dibuja: síntesis)
+  ruta: ['síntesis'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

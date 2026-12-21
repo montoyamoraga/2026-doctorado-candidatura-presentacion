@@ -1,30 +1,39 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, dibujarTextoEnBloques } from '../estilo.js';
 
-// secciones de la diapo de metodología
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
-// fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades, sección metodología
-const secciones = [
-  {
-    subtitulo: 'metodología',
-    parametros: [
-      ['enfoque', 'investigación desde la práctica artística'],
-      ['referentes', 'revisión bibliográfica, artística, comercial y técnica'],
-      ['electrónica', 'prototipado iterativo de módulos'],
-      ['computación', 'prototipado iterativo con control de versiones, en repositorios públicos'],
-      ['documentación', 'en paralelo al desarrollo'],
-      ['validación', ['docencia', 'uso artístico', 'publicación abierta']],
-    ],
-  },
+// diapo de metodología, en bloques como la diapo de criterios
+// fuente: formulario de proyecto de tesis, investigación propuesta:
+// "la investigación combina revisión bibliográfica, análisis de referentes artísticos e industriales,
+// prototipado iterativo de dispositivos electrónicos y software, documentación abierta y validación
+// mediante docencia, uso artístico y publicación de los resultados bajo licencias abiertas."
+// cada paso como verbo en infinitivo en rosado (diseño y fabricación, sintetizar sintetizadores),
+// con su descripcion corta en blanco al lado, unida con +
+const blanco = colores.blanco;
+const rosado = colores.rosado;
+
+// ancho de la primera columna, en caracteres (la fuente es monoespaciada)
+const anchoColumna = 12;
+const paso = (verbo, descripcion) => [
+  [verbo.padEnd(anchoColumna), rosado],
+  [descripcion, blanco],
 ];
 
-const lineas = lineasDeSecciones(secciones);
+const bloques = [
+  [
+    [['investigación desde la ', blanco], ['práctica artística', rosado]],
+  ],
+  [
+    paso('revisar', 'bibliografía + referentes'),
+    paso('prototipar', 'electrónica + computación'),
+    paso('documentar', 'en paralelo + en abierto'),
+    paso('validar', 'docencia + arte + publicación'),
+  ],
+];
 
 // diapo de metodología
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > metodología)
-  ruta: ['metodología'],
+  // (sketch.js las dibuja bajo el acto metodología: práctica artística)
+  ruta: ['práctica artística'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
@@ -35,12 +44,14 @@ export default {
     y la tesis como la construcción de un skatepark
     diseño, fabricación y documentación son inseparables
     cada prototipo se evalúa con los criterios de lo popular
+    prototipar computación: con control de versiones, en repositorios públicos
+    validar con arte: uso artístico, en conciertos y obras
   `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    dibujarTextoEnBloques(p, bloques);
   },
 };

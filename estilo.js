@@ -86,7 +86,7 @@ export const raizMigas = 'candidatura';
 // por ejemplo:  candidatura > fuentes de poder          02/05
 // ruta es la lista de temas de la diapo, ej: ['fuentes de poder']
 // numero es la diapo actual (desde 0) y total es el numero de la ultima diapo
-export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = []) {
+export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [], grupoDeDiapo = []) {
   const xIzquierda = 10 * p.width / 100;
   const xDerecha = 90 * p.width / 100;
   const ancho = xDerecha - xIzquierda;
@@ -137,32 +137,45 @@ export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [
   // 2. al medio: una barra con un segmento por diapo, desde la 01,
   //    agrupada por actos, con un espacio mas grande entre acto y acto:
   //    asi la barra es un diagrama de la estructura, y se ve cuanto dura cada acto
-  //    las ya vistas en gris, la actual en rosado, las que vienen en gris oscuro
+  //    las diapos seguidas del mismo grupo (ver grupoDeDiapo en diapos/index.js)
+  //    comparten un solo segmento, para que la barra no se llene de rectangulos
+  //    los ya vistos en gris, el actual en rosado, los que vienen en gris oscuro
   const yBarra = 7 * p.height / 100;
   const altoBarra = Math.max(2, 0.5 * p.height / 100);
   const separacion = Math.max(1, 0.15 * p.width / 100);
   const separacionActos = 6 * separacion;
+  const grupo = (i) => grupoDeDiapo[i] ?? i;
+  const segmentosBarra = [];
+  for (let i = 1; i <= total; i++) {
+    const ultimo = segmentosBarra[segmentosBarra.length - 1];
+    if (ultimo && grupo(i) === grupo(i - 1)) {
+      ultimo.hasta = i;
+    } else {
+      segmentosBarra.push({ desde: i, hasta: i, acto: actoDeDiapo[i] });
+    }
+  }
   let cambiosDeActo = 0;
-  for (let i = 2; i <= total; i++) {
-    if (actoDeDiapo[i] !== actoDeDiapo[i - 1]) {
+  for (let j = 1; j < segmentosBarra.length; j++) {
+    if (segmentosBarra[j].acto !== segmentosBarra[j - 1].acto) {
       cambiosDeActo++;
     }
   }
-  const anchoSegmento = (ancho - separacion * (total - 1 - cambiosDeActo) - separacionActos * cambiosDeActo) / total;
+  const cantidad = segmentosBarra.length;
+  const anchoSegmento = (ancho - separacion * (cantidad - 1 - cambiosDeActo) - separacionActos * cambiosDeActo) / cantidad;
   p.noStroke();
   let xSegmento = xIzquierda;
-  for (let i = 1; i <= total; i++) {
-    if (i > 1) {
-      xSegmento += actoDeDiapo[i] !== actoDeDiapo[i - 1] ? separacionActos : separacion;
+  segmentosBarra.forEach(({ desde, hasta, acto }, j) => {
+    if (j > 0) {
+      xSegmento += acto !== segmentosBarra[j - 1].acto ? separacionActos : separacion;
     }
-    const color = i < numero ? colores.gris : i === numero ? colores.rosado : colores.grisOscuro;
+    const color = hasta < numero ? colores.gris : desde <= numero ? colores.rosado : colores.grisOscuro;
     p.fill(...color);
     p.rect(xSegmento, yBarra, anchoSegmento, altoBarra);
     xSegmento += anchoSegmento;
-  }
+  });
 
   // 3. abajo: las migas de pan de esta diapo, sin la raiz (el acto ya se ve arriba),
-  //    colgando del acto actual con una linea rosada, como una rama de un diagrama
+  //    alineadas bajo el acto actual
   //    (si no caben desde ahi, se corren a la izquierda hasta caber)
   const yMigas = 10.5 * p.height / 100;
   const segmentos = segmentosDeRuta(ruta);
@@ -171,20 +184,6 @@ export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [
   p.textSize(tamanoMigas);
   const xMigas = Math.max(xIzquierda, Math.min(xActo, xDerecha - p.textWidth(textoMigas)));
   dibujarSegmentos(p, segmentos, xMigas, yMigas);
-
-  // la rama: baja desde el acto, pasa por la barra y llega a las migas de pan
-  p.stroke(...colores.rosado);
-  p.strokeWeight(1);
-  p.noFill();
-  const yDesde = yActos + tamanoActos * 0.35;
-  const yHasta = yMigas - tamanoMigas * 0.9;
-  if (Math.abs(xMigas - xActo) < 1) {
-    p.line(xActo, yDesde, xActo, yHasta);
-  } else {
-    // si las migas se corrieron, la rama se curva hasta ellas
-    p.bezier(xActo, yDesde, xActo, yHasta, xMigas, yDesde, xMigas, yHasta);
-  }
-  p.noStroke();
 }
 
 // segmentos de unas migas de pan: niveles anteriores en gris, el actual en rosado

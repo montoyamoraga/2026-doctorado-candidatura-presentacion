@@ -119,8 +119,8 @@ const lineas = [
 // diapo de agradecimientos
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > agradecimientos)
-  ruta: ['agradecimientos'],
+  // (sketch.js las dibuja bajo el acto agradecimientos: gente)
+  ruta: ['gente'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: ``,

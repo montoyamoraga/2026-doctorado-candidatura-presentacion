@@ -31,8 +31,8 @@ const galeria = crearGaleria([
 // diapo de manuel scorza
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > popusintesíntesis > popu > manuel scorza)
-  ruta: ['popusintesíntesis', 'popu', 'manuel scorza'],
+  // (sketch.js las dibuja: popu > manuel scorza)
+  ruta: ['popu', 'manuel scorza'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

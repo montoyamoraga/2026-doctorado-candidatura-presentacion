@@ -26,7 +26,7 @@ const bloques = [
 
 export default {
   // ruta para las migas de pan arriba de la diapo
-  ruta: ['popusintesíntesis', 'atom'],
+  ruta: ['síntesis', 'atom'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

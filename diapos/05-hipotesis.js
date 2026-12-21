@@ -39,8 +39,8 @@ const bloques = [
 // diapo de hipotesis
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: hipótesis > hipótesis)
-  ruta: ['hipótesis'],
+  // (sketch.js las dibuja bajo el acto hipótesis: enunciado)
+  ruta: ['enunciado'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `

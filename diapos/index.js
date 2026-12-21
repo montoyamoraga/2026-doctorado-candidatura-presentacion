@@ -36,12 +36,11 @@ import popucompus from './30-popucompus.js';
 import popucompusPlacas from './31-popucompus-placas.js';
 import popufichas from './32-popufichas.js';
 import popufichasPlacas from './33-popufichas-placas.js';
-import planDeTrabajo from './34-plan-de-trabajo.js';
-import indiceTentativo from './35-indice-tentativo.js';
-import resultadosEsperados from './36-resultados-esperados.js';
-import ataconso from './37-ataconso.js';
-import equipo from './38-equipo.js';
-import agradecimientos from './39-agradecimientos.js';
+import indiceTentativo from './34-indice-tentativo.js';
+import resultadosEsperados from './35-resultados-esperados.js';
+import ataconso from './36-ataconso.js';
+import equipo from './37-equipo.js';
+import agradecimientos from './38-agradecimientos.js';
 
 export const diapos = [
   espera,
@@ -78,7 +77,6 @@ export const diapos = [
   popucompusPlacas,
   popufichas,
   popufichasPlacas,
-  planDeTrabajo,
   indiceTentativo,
   resultadosEsperados,
   ataconso,
@@ -90,22 +88,28 @@ export const diapos = [
 // todo lo que se va a ver, lo que ya se vio y donde estamos
 // siguen las secciones del formulario de proyecto de tesis, en su orden
 // (hipótesis, investigación propuesta, metodología, trabajo avanzado,
-// plan de trabajo, índice tentativo), mas portada, resultados y agradecimientos
+// índice tentativo), mas portada, resultados y agradecimientos
 // cada acto tiene un nombre corto y las secciones de diapos que lo forman
 // (la seccion de una diapo es el primer elemento de su ruta)
 // la diapo de espera no esta en ningun acto: muestra solo sus migas de pan
 export const actos = [
   ['portada', ['comisión', 'coordenadas']],
-  ['hipótesis', ['definición', 'pregunta', 'hipótesis']],
-  ['investigación', ['lugar de enunciación', 'popusintesíntesis']],
-  ['metodología', ['criterios', 'metodología']],
+  ['hipótesis', ['definición', 'pregunta', 'enunciado']],
+  ['investigación', ['lugar de enunciación', 'síntesis', 'sintesíntesis', 'popu']],
+  ['metodología', ['criterios', 'práctica artística']],
   ['trabajo avanzado', ['líneas', 'alimentación y caja', 'módulos', 'placas', 'popubiblios', 'docencia', 'popucompus', 'popufichas']],
-  ['plan', ['plan de trabajo']],
   ['índice', ['índice tentativo']],
   ['resultados', ['resultados esperados', 'feria']],
-  ['agradecimientos', ['equipo', 'agradecimientos']],
+  ['agradecimientos', ['equipo', 'gente']],
 ];
 
 // acto de cada diapo, por su posicion (-1 si no esta en ningun acto)
 export const actoDeDiapo = diapos.map((diapo) =>
   actos.findIndex(([, secciones]) => diapo.ruta && secciones.includes(diapo.ruta[0])));
+
+// secciones cuyas diapos seguidas comparten un solo segmento en la barra de arriba
+// (las migas de pan de cada diapo se siguen viendo, por ejemplo síntesis > freire)
+export const seccionesAgrupadas = ['síntesis', 'sintesíntesis', 'popu', 'alimentación y caja', 'módulos', 'popucompus', 'popufichas'];
+// grupo de cada diapo: el nombre de su seccion si esta agrupada, si no su propio numero
+export const grupoDeDiapo = diapos.map((diapo, i) =>
+  (diapo.ruta && seccionesAgrupadas.includes(diapo.ruta[0]) ? diapo.ruta[0] : i));
