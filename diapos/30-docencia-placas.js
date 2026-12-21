@@ -23,18 +23,19 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    en los talleres, estudiantes dibujan sus propias placas en kicad,
-    el equipo docente las manda a fabricar,
-    y estudiantes reciben, sueldan y prueban lo que dibujaron
+    en los talleres, estudiantes dibujan sus placas en kicad,
+    las mandamos a fabricar, y ellos las sueldan y prueban.
+    2026: seis grupos diseñan módulos de un mismo sistema,
+    y el examen termina en concierto.
+    sin_te, de este taller, está en design week méxico 2026.
+    el aula es donde se pone a prueba la popusintesíntesis.
+
+    --- para preguntas
     2025: primera versión, luz y sonido; placas propias en carcasas a medida
     2026: segunda versión, lo sonoro y lo modular
-    seis grupos, cada uno diseña dos módulos de un mismo sistema,
-    y cada instrumento final usa placas de otros grupos
-    el examen termina en presentación y concierto
-    sin_te, sintetizador modular del taller 2026-1,
-    está en design week méxico 2026, inédito universitario,
-    uno de los cuatro proyectos de la escuela
-    el aula es donde se pone a prueba la popusintesíntesis
+    cada grupo diseña dos módulos, y cada instrumento final usa placas de otros grupos
+    sin_te: sintetizador modular del taller 2026-1, en inédito universitario,
+    uno de los cuatro proyectos de la escuela en design week méxico 2026
   `,
 
   // cargar las fotos al empezar la presentacion, no al llegar a la diapo

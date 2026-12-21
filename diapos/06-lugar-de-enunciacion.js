@@ -41,26 +41,29 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    este lugar de enunciación, tal como una PCB,
-    tiene muchas capas de conexiones, sustratos, aislantes,
+    este lugar de enunciación, como una PCB, tiene capas.
+
+    local: chile 2026, alto consumo y baja producción electrónica;
+    quienes han hecho sintetizadores, muchas veces emigraron.
+
+    global: el computador como taller, internet como fabricante.
+
+    autoral: los sintetizadores que uso me inspiran,
+    pero su costo me impide compartirlos con artistas y estudiantes.
+
+    el sueño: así como hay guitarras arrumbadas en las esquinas de las casas,
+    en chile, 2 de cada 3 casas tienen instrumentos,
+    que haya un sintetizador en cada hogar latinoamericano.
+
+    --- para preguntas
+    capas de una PCB: conexiones, sustratos, aislantes,
     cortocircuitos, islas, vías y tierras
-
-    capa local: chile 2026, alto consumo y baja producción electrónica y computacional
-    muy pocas personas han logrado producir sintetizadores,
+    capa local: muy pocas personas han logrado producir sintetizadores en chile,
     y muchas de ellas emigraron para desarrollar su práctica
-
-    capa global: el computador como taller, internet como fabricante
-    talleres unipersonales con fabricación distribuida en china y estados unidos
-
-    capa autoral: los sintetizadores que uso me inspiran,
-    pero su costo me impide compartirlos con más artistas y estudiantes
-    quiero sintetizadores para combinar y compartir
-
-    el sueño: que tal como existen las guitarras arrumbadas
-    en las esquinas de muchas casas, existan también sintetizadores
-    en chile, en 2 de cada 3 casas hay instrumentos, sobre todo guitarras y flautas
-    (fuente: observatorio de políticas culturales, cómo viven la música los niños chilenos)
-    el siguiente paso: un sintetizador en cada hogar latinoamericano
+    capa global: talleres unipersonales con fabricación distribuida en china y estados unidos
+    capa autoral: quiero sintetizadores para combinar y compartir
+    2 de cada 3 casas: sobre todo guitarras y flautas
+    fuente: observatorio de políticas culturales, cómo viven la música los niños chilenos
   `,
 
   // p es la instancia de p5

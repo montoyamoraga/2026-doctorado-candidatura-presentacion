@@ -36,20 +36,21 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    manuel scorza, escritor y editor peruano, 1928–1983
-    populibros peruanos, 1963–1965: 64 títulos, cerca de un millón de ejemplares
-    antes: festivales del libro, 1956–1960
-    como takahashi: lo popular como masivo y a bajo costo, pero en libros
-    "vamos a quitarle el frac al libro, vamos a ponerlo en mangas de camisa"
+    manuel scorza, escritor y editor peruano.
+    populibros, 1963 a 1965: 64 títulos, cerca de un millón de ejemplares,
+    vendidos en kioskos, fábricas, cuarteles y escuelas.
+    como takahashi: lo popular como masivo y a bajo costo, pero en libros.
 
-    (leer la cita, sigue:) "que, quizás, sin esas ediciones populares
+    aguirre critica también una visión jerárquica, hasta paternalista, de la cultura:
+    tomo lo masivo y asequible, no la jerarquía.
+
+    --- para preguntas
+    manuel scorza, 1928–1983
+    antes de populibros: festivales del libro, 1956–1960
+    "vamos a quitarle el frac al libro, vamos a ponerlo en mangas de camisa"
+    la cita sigue: "que, quizás, sin esas ediciones populares
     no hubieran jamás puesto sus manos en un libro
     de shakespeare, flaubert, sartre o vargas llosa"
-    se vendían en kioskos, fábricas, cuarteles y escuelas
-
-    aguirre también critica una visión jerárquica y hasta paternalista de la cultura
-    tomo lo masivo y asequible, no la jerarquía
-
     la foto: la colección completa, reunida por pedro arriola
   `,
 

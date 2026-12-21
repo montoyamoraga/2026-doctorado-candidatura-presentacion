@@ -43,28 +43,27 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    dos módulos para procesar señales, alimentados por chufe y chufebu
+    dos módulos para procesar señales, alimentados por chufe y chufebu.
 
-    atenu: dos atenuadores pasivos, sin alimentación
-    cada potenciómetro es un divisor de voltaje: ganancia entre 0 y 1
-    rev-a tenía los potenciómetros al revés, por un error de huella
-    lo corregí en rev-b y lo verifiqué con simulación spice
+    atenu: dos atenuadores pasivos, sin alimentación.
+    20.000 CLP, contra unos 45.000 en el mercado.
+
+    suma: mezcla 3 entradas en 1 salida.
+    30.000 CLP, contra unos 90.000 en el mercado.
+
+    método: simular antes de fabricar.
+
+    --- para preguntas
+    atenu: cada potenciómetro es un divisor de voltaje: ganancia entre 0 y 1
     potenciómetros B100k de 9 mm, jacks mono de 3.5 mm tipo thonkiconn
     placa 25 × 90 mm, solo THT, panel de 5 HP en openscad
+    precio de atenu: más trabajo, lleva panel y más soldadura
     kicad 10 con simulación spice, oshwa CL000015
-    precio: más trabajo, lleva panel y más soldadura
-    un atenuador similar en el mercado cuesta unos 45.000 CLP
     docs: piruetas.xyz/atenu
-
-    --- suma
-    suma: mezcla 3 entradas en 1 salida, con un TL072
-    rev-a no funcionó: errores en las huellas, no en el esquemático
-    la simulación spice reproduce la falla, y rev-b la corrige
-    método: simular antes de fabricar, y documentar los errores en público
+    suma: con un TL072
     alimentación por header eurorack de 10 pines, ±12 V, con protección
     placa 25 × 100 mm, 2 capas
     kicad 10 con simulación spice, oshwa CL000016
-    un mezclador similar en el mercado cuesta unos 90.000 CLP
     docs: piruetas.xyz/suma
   `,
 

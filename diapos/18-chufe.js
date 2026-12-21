@@ -41,19 +41,19 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    para la sintesíntesis, necesitamos primero el sustrato de la infraestructura necesaria.
+    para la sintesíntesis, primero necesitamos infraestructura: las fuentes de poder.
 
-    un aspecto crítico en el acceso es la infraestructura: las fuentes de poder.
+    un aparato común usa una fuente unipolar, de 3.000 pesos en mercadolibre.
+    pero el eurorack usa fuentes bipolares: 100.000 pesos o más, importadas.
 
-    en un aparato electrónico generalmente nos valemos de una fuente de poder unipolar de fácil acceso, de hecho durante esta tesis he adquirido muchas en mercadolibre a 3.000 pesos, no hay mayor problema con eso.
+    chufe: la fuente que diseñé, fabriqué y soldé,
+    dos versiones certificadas como hardware de fuente abierta.
+    35.000 CLP; en noviembre vendimos la primera de 5.
 
-    pero los sintetizadores eurorack que quiero popularizar, usan fuentes bipolares para audio profesional, y esas son carísimas. una fuente de este estilo vale en el mercado 100.000 pesos o más, o viene incluida en una carcasa de metal a precios de más de 200.000, y en comercios especializados o importados a pedido.
+    chufebu: el bus que reparte esa energía a 4 módulos, a 10.000 CLP.
+    mi primera certificación oshwa, la décima de chile.
 
-    como parte de esta defensa de candidatura, les presento chufe, la fuente de poder diseñada, fabricada y soldada de la cual ya he realizado dos versiones certificadas como hardware de fuente abierta.
-
-    esta fuente tiene un valor comercial de 35.000 CLP en mi tienda, y en noviembre vendimos la primera unidad de las 5 fabricadas.
-
-    ---
+    --- para preguntas
     chufe: la fuente de alimentación del sistema
     de un adaptador común de 12 V DC a +12 V, -12 V y +5 V
     convertidor DC-DC aislado para ±12 V, regulador L7805 para +5 V

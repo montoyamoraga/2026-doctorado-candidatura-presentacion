@@ -28,20 +28,23 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    bote: carcasa eurorack de 40 HP, imprimible en 3D sin soportes
+    bote: la carcasa, imprimible en 3D sin soportes.
+    aloja a chufe, chufebu y los módulos.
+    6 revisiones en dos meses: cada impresión es un prototipo.
+    7.000 CLP, contra unos 80.000 en el mercado:
+    la impresora automatiza el trabajo.
+    la animación de las revisiones es de bernardita, en su práctica en piruetas.
+
+    --- para preguntas
+    carcasa eurorack de 40 HP, aloja módulos 3U
     diseñada en openscad, con constantes compartidas en popusintes-cajas-paneles
     postes en el piso para atornillar chufe y chufebu,
     agujeros en las paredes para pasar los cables de poder
-    6 revisiones en dos meses: cada impresión es un prototipo
-    se vende a 7.000 CLP: más barata que chufebu (10.000 CLP),
-    porque la impresora automatiza el trabajo, y chufebu se suelda a mano
     tornillos M3 que se atornillan con los dedos, sin herramientas
-    oshwa CL000013, licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0
+    más barata que chufebu (10.000 CLP), porque chufebu se suelda a mano
     medidas 207.6 × 132.8 × 64.4 mm, 60 mm de profundidad útil
-    aloja chufe, chufebu y módulos 3U
     revisiones: v0.1 rev-a a rev-e y v1.0 rev-a, octubre y noviembre 2026
-    la animación de las revisiones es de bernardita, en su práctica en piruetas
-    una carcasa similar en el mercado cuesta unos 80.000 CLP
+    oshwa CL000013, licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0
     docs: piruetas.xyz/bote
   `,
 

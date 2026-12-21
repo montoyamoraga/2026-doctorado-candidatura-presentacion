@@ -26,21 +26,19 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    panteón de sintetizadores que admiro, todos de los años 70
-
     dos orígenes, en los 60, en estados unidos:
-    moog en la costa este, con teclado de piano
-    buchla en la costa oeste, sin teclado tradicional
+    moog con teclado de piano, buchla sin teclado tradicional.
+    el teclado hizo del sintetizador un instrumento para tecladistas,
+    amarrado a las 12 notas de la escala occidental.
+    un sintetizador no necesita teclado.
 
-    el teclado hizo del sintetizador un instrumento para tecladistas
-    y lo amarró a las 12 notas de la escala occidental
-
+    --- para preguntas
+    panteón de sintetizadores que admiro, todos de los años 70
+    moog en la costa este, buchla en la costa oeste
     minimoog: sin cables, portátil, el sintetizador sube al escenario
     arp 2600: pensado también para enseñar
     buchla easel: placas táctiles en vez de teclas
     korg ms-20: japonés, más asequible, reeditado en 2013 con tatsuya takahashi
-
-    un sintetizador no necesita teclado
   `,
 
   // cargar las imagenes al empezar la presentacion, no al llegar a la diapo

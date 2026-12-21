@@ -29,13 +29,15 @@ export default {
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
     además del hardware, publiqué popusintes como software:
-    una colección de módulos gratis y de fuente abierta para vcv rack,
-    un eurorack virtual que corre en cualquier computador
+    10 módulos gratis y de fuente abierta para vcv rack,
+    un eurorack virtual que corre en cualquier computador.
+    el arte de los paneles es de mateo arce.
+    casi 2.000 descargas cada uno.
+    quien no puede comprar el hardware, puede tocar popusintes gratis.
+
+    --- para preguntas
     10 módulos: relo, rerelo, secu, recta, ataconso, envo, compa, atenu, suma, pane
     algunos son gemelos de las placas: atenu, suma, ataconso
-    el arte gráfico de los paneles es de mateo arce
-    casi 2.000 descargas cada uno
-    quien no puede comprar el hardware puede tocar popusintes gratis:
     el computador como taller, de la capa global del lugar de enunciación
     licencia MIT, código en c++ en github, piruetasxyz/popusintes-rack
     library.vcvrack.com/piruetas-popusintes

@@ -29,16 +29,18 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    ataconso: de la mesa de la feria al escenario
+    ataconso: de la mesa de la feria al escenario.
     la banda a favor del loco compró ataconso en nuestra mesa
-    y tocó con ellos en su concierto, en la misma feria a pulso
-    la razón: marcelo bielsa
+    y tocó con ellos en su concierto, en la misma feria.
+    la razón: marcelo bielsa.
+    en rosado, los cables de ataconso, junto al parlante.
+
+    --- para preguntas
     ataconso: generador de tonos escalonados, al estilo de la atari punk console
     dos NE555: uno astable que dispara a uno monoestable
     rev-b fabricada entre agosto y septiembre de 2026, y funcionó
     rev-c en desarrollo, en formato eurorack
-    la foto: historia de instagram de @misappvv, el concierto en la feria;
-    en rosado, los cables conectados al sintetizador, junto al parlante chico
+    la foto: historia de instagram de @misappvv, el concierto en la feria
     docs: piruetas.xyz/ataconso
   `,
 

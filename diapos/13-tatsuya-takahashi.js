@@ -35,14 +35,16 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    diseñador de sintetizadores
-    ingeniero jefe de sintetizadores análogos en korg, 2010 a 2017
-    serie volca: de Volk, "la gente", como volkswagen, el auto del pueblo
-    celebró que los volca fueran el primer sintetizador de infancias aprendiendo música
+    tatsuya takahashi, ingeniero jefe de sintetizadores análogos en korg, 2010 a 2017.
+
+    tomo de él lo asequible y masivo, y me distancio de lo corporativo:
+    un instrumento asequible que sigue siendo caja negra
+    no es suficientemente popular.
+
+    --- para preguntas
     lo popular no termina en la compra:
     esquemáticos del monotron publicados, serigrafías que invitan a soldar
-    tomo lo asequible y masivo, me distancio de lo corporativo:
-    un instrumento asequible que sigue siendo caja negra no es suficientemente popular
+    celebró que los volca fueran el primer sintetizador de infancias aprendiendo música (sin verificar)
     cita completa: "The name volca comes from the German word Volk: the people or crowd.
     Like Volkswagen the people’s car, the volcas are the people’s synth.
     I have fond memories of meeting Mike Banks and being told how the volcas

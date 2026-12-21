@@ -31,22 +31,28 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
+    popubiblios: bibliotecas de código para microcontroladores,
+    para arduino y raspberry pi pico.
+    con ejemplos y documentación en español,
+    para estudiantes y artistas sin formación técnica especializada.
+
+    boton, perilla y microfono.
+    el gráfico es de popudocus, en desarrollo:
+    un botón real rebota y la lectura salta;
+    boton entrega un cambio limpio.
+
+    --- para preguntas
     popusintes modela en código los módulos electrónicos de la tesis
-    criterios de diseño: en español, con lenguaje no militar,
-    dos canales de salida, evitar simetrías y sincronizaciones, y hay luces
-    bibliotecas para microcontroladores, con ejemplos y documentación en español,
-    para estudiantes y artistas sin formación técnica especializada
-    microfono: calibrar el umbral de silencio, porque el silencio es una decisión
-    microfono está en el registro de bibliotecas de arduino ide
-    todo publicado en la organización piruetasxyz en github
     popusintes en c++, módulos: relojes, secuenciadores, osciladores,
     envolventes, comparadores, mezcladores
-    bibliotecas para arduino y raspberry pi pico
+    criterios de diseño: en español, con lenguaje no militar,
+    dos canales de salida, evitar simetrías y sincronizaciones, y hay luces
+    microfono: calibrar el umbral de silencio, porque el silencio es una decisión
+    microfono está en el registro de bibliotecas de arduino ide
     boton con antirrebote, perilla con filtro antirruido para potenciómetros y encoders
-    el gráfico es un proyecto de popudocus en desarrollo:
-    cómo ilustrar las capacidades de una biblioteca de software
-    el gráfico corre el código de verdad de boton sobre un botón simulado con rebotes
-    el gráfico: un botón real rebota, la lectura salta; getValor() entrega un cambio limpio
+    el gráfico corre el código de verdad de boton sobre un botón simulado con rebotes,
+    y getValor() entrega un cambio limpio
+    todo publicado en la organización piruetasxyz en github
   `,
 
   // cargar la imagen al empezar la presentacion, no al llegar a la diapo

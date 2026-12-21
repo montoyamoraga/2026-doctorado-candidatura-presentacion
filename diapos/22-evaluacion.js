@@ -35,23 +35,27 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    los criterios de lo popular aplicados a las 5 placas de popusintes
-    asequible: fracción del precio de mercado, de un tercio a un onceavo
-    cada fila es un criterio, cada columna una placa
-    las 5 están certificadas por oshwa, con licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0
-    documentación en piruetas.xyz
-    precios de venta: chufe 35.000 CLP, chufebu 10.000 CLP, atenu 20.000 CLP, suma 30.000 CLP
+    los criterios de lo popular, aplicados a las 5 placas de popusintes.
+    cada fila es un criterio, cada columna una placa.
+
+    asequible: entre un tercio y un onceavo del precio de mercado.
+    abierto: las 5 certificadas por oshwa.
+    legible: todas documentadas en español.
+    procesual: cada placa pasó por al menos 2 revisiones fabricadas.
+    vendidos: un sistema completo, a un cliente.
+
+    no es aprobar o reprobar: es la bitácora de qué barreras bajaron.
+
+    --- para preguntas
+    licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0; documentación en piruetas.xyz
+    precios de venta: chufe 35.000 CLP, chufebu 10.000 CLP, bote 7.000 CLP, atenu 20.000 CLP, suma 30.000 CLP
     el precio cubre impuestos y trabajo humano de armado;
     módulos equivalentes de otros fabricantes cuestan 3 a 4 veces más
     el precio de chufebu incluye el trabajo de soldarla a mano
     atenu cuesta más por el trabajo: lleva panel y más soldadura
     con los archivos abiertos, cualquiera la arma al costo de las piezas
-    experimentación: atenu y suma procesan audio y control
-    precio y mercado en gris: son los datos; asequible es la fracción
-    procesual: revisiones fabricadas; atenu y suma tuvieron una v0.1 rev-a fallida
+    procesual: atenu y suma tuvieron una v0.1 rev-a fallida
     y una v0.1 rev-b exitosa: fallar es parte del proceso
-    vendidos: un sistema completo con las 5 placas, vendido a un cliente
-    no es aprobar o reprobar: es la bitácora de qué barreras bajaron
   `,
 
   // p es la instancia de p5
