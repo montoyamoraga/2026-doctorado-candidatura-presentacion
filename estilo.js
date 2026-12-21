@@ -833,3 +833,84 @@ export function dibujarTituloDeLinea(p, sufijo, ancho = 35 * p.width / 100) {
   p.noStroke();
   dibujarSegmentos(p, [['popu', colores.verde], [sufijo, colores.rosado]], x, y);
 }
+
+// dibuja una tabla como una hoja de calculo (estilo google sheets):
+// letras de columna arriba (A, B, C...), numeros de fila a la izquierda,
+// y lineas de grilla en gris oscuro
+// filas es una lista de filas; cada celda es un texto (en blanco) o [texto, color]
+// la primera fila y la primera columna son los encabezados
+export function dibujarHojaDeCalculo(p, filas, yArriba = 20 * p.height / 100) {
+  const xIzquierda = 10 * p.width / 100;
+  const xDerecha = 90 * p.width / 100;
+  const columnas = filas[0].length;
+  const celda = (c) => (Array.isArray(c) ? c : [c, colores.blanco]);
+
+  // ancho de cada columna en caracteres, segun su texto mas largo, mas un margen
+  const largos = [];
+  for (let j = 0; j < columnas; j++) {
+    largos.push(Math.max(...filas.map((fila) => celda(fila[j])[0].length)) + 2);
+  }
+  const largoNumeros = 3;
+  const largoTotal = largoNumeros + largos.reduce((a, b) => a + b, 0);
+
+  // tamano de texto para que la tabla quepa en el ancho
+  p.textFont(fuentes.terminal);
+  const tamano = calcularTamano(p, ['m'.repeat(largoTotal)], xDerecha - xIzquierda, tamanos.textoCuerpo);
+  p.textSize(tamano);
+  const anchoCaracter = p.textWidth('mm') - p.textWidth('m');
+  const altoFila = tamano * 2;
+  const anchoNumeros = largoNumeros * anchoCaracter;
+  const anchos = largos.map((largo) => largo * anchoCaracter);
+  const anchoTabla = anchoNumeros + anchos.reduce((a, b) => a + b, 0);
+  const x0 = xIzquierda;
+
+  // fila de letras de columna
+  const tamanoEncabezado = tamano * 0.6;
+  const altoLetras = tamano * 1.2;
+  p.noStroke();
+  p.textAlign(p.CENTER, p.CENTER);
+  p.textSize(tamanoEncabezado);
+  p.fill(...colores.gris);
+  let x = x0 + anchoNumeros;
+  anchos.forEach((ancho, j) => {
+    p.text(String.fromCharCode(65 + j), x + ancho / 2, yArriba + altoLetras / 2);
+    x += ancho;
+  });
+
+  // filas: numero de fila y celdas
+  const yTabla = yArriba + altoLetras;
+  filas.forEach((fila, i) => {
+    const y = yTabla + i * altoFila;
+    p.textSize(tamanoEncabezado);
+    p.textAlign(p.CENTER, p.CENTER);
+    p.fill(...colores.gris);
+    p.text(String(i + 1), x0 + anchoNumeros / 2, y + altoFila / 2);
+    p.textSize(tamano);
+    p.textAlign(p.LEFT, p.CENTER);
+    let xCelda = x0 + anchoNumeros;
+    fila.forEach((c, j) => {
+      const [texto, color] = celda(c);
+      p.fill(...color);
+      p.text(texto, xCelda + anchoCaracter, y + altoFila / 2);
+      xCelda += anchos[j];
+    });
+  });
+
+  // lineas de grilla
+  p.stroke(...colores.grisOscuro);
+  p.strokeWeight(1);
+  const yFin = yTabla + filas.length * altoFila;
+  for (let i = 0; i <= filas.length; i++) {
+    p.line(x0, yTabla + i * altoFila, x0 + anchoTabla, yTabla + i * altoFila);
+  }
+  p.line(x0, yArriba, x0 + anchoTabla, yArriba);
+  let xLinea = x0;
+  p.line(xLinea, yArriba, xLinea, yFin);
+  xLinea += anchoNumeros;
+  p.line(xLinea, yArriba, xLinea, yFin);
+  for (const ancho of anchos) {
+    xLinea += ancho;
+    p.line(xLinea, yArriba, xLinea, yFin);
+  }
+  p.noStroke();
+}

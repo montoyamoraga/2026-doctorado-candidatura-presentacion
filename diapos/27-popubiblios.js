@@ -1,17 +1,10 @@
 import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
 
-// secciones de la diapo de popubiblios (y popusintes-rack, la version virtual de popusintes)
+// secciones de la diapo de popubiblios (popusintes-rack tiene su propia diapo: vcv rack)
 // cada seccion tiene un subtitulo (se muestra como comentario de python)
 // y una lista de parametros [parametro, valor]
 // fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades, sección prototipado computacional
 const secciones = [
-  {
-    subtitulo: 'popusintes-rack',
-    parametros: [
-      ['formato', 'eurorack virtual para vcv rack'],
-      ['licencia', 'MIT'],
-    ],
-  },
   {
     subtitulo: 'popubiblios',
     parametros: [

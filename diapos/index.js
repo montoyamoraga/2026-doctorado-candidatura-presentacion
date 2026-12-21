@@ -27,8 +27,8 @@ import bote from './21-bote.js';
 import atenu from './22-atenu.js';
 import suma from './23-suma.js';
 import placas from './24-placas.js';
-import costos from './25-costos.js';
-import evaluacion from './26-evaluacion.js';
+import evaluacion from './25-evaluacion.js';
+import vcvRack from './26-vcv-rack.js';
 import popusintesCodigo from './27-popubiblios.js';
 import docencia from './28-docencia.js';
 import popucompus from './29-popucompus.js';
@@ -67,8 +67,8 @@ export const diapos = [
   atenu,
   suma,
   placas,
-  costos,
   evaluacion,
+  vcvRack,
   popusintesCodigo,
   docencia,
   popucompus,
@@ -95,7 +95,7 @@ export const actos = [
   ['hipótesis', ['definición', 'pregunta', 'enunciado']],
   ['investigación', ['lugar de enunciación', 'síntesis', 'sintesíntesis', 'popu']],
   ['metodología', ['criterios', 'práctica artística']],
-  ['trabajo avanzado', ['líneas', 'alimentación y caja', 'módulos', 'placas', 'popubiblios', 'docencia', 'popucompus', 'popufichas']],
+  ['trabajo avanzado', ['líneas', 'alimentación y caja', 'módulos', 'placas', 'vcv rack', 'popubiblios', 'docencia', 'popucompus', 'popufichas']],
   ['resultados', ['resultados esperados', 'índice tentativo', 'feria']],
   ['agradecimientos', ['equipo', 'gente']],
 ];

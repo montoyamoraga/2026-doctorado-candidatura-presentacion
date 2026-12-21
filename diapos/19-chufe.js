@@ -47,6 +47,23 @@ export default {
     kicad 10, licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0
     oshwa rev-a CL000011, rev-b CL000014
     docs: piruetas.xyz/chufe
+
+    --- costos (de la antigua diapo de costos, para preguntas)
+    distinguir costo y precio de venta
+    costo de chufe: unos 16 USD por placa en chile, con arancel e IVA
+    precio de venta: 35.000 CLP, incluye impuestos y trabajo de armado
+    una fuente eurorack comercial equivalente, befaco lunchbus: unos 80 USD,
+    más envío e impuestos, y un mes de espera desde thonk en inglaterra,
+    sin distribuidor en chile: puesta en chile, 3 a 4 veces mi precio
+    dos caminos populares:
+    armarla: los archivos son abiertos, cuesta solo las piezas
+    comprarla: el precio cubre impuestos y trabajo, y sigue siendo 3 a 4 veces menor
+    kit de inicio: bote + chufe + chufebu a 50.000 CLP,
+    por separado serían 52.000 CLP (7.000 + 35.000 + 10.000)
+    carcasa, fuente y bus completos, por menos de lo que cuesta la lunchbus sola
+    el diseño abierto mantiene honesto el precio: nadie está obligado a pagarlo
+    y es un prototipo: pidiendo más cantidad, el costo baja aún más
+    la fuente externa de 12 V DC cuesta unos 5000 CLP en mercadolibre
   `,
 
   // empezar a cargar el video y la foto
