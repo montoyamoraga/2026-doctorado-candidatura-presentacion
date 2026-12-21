@@ -643,6 +643,53 @@ export function dibujarGrillaDeVideos(p, videos, yArriba = 12 * p.height / 100) 
   });
 }
 
+// dibuja un texto partido en bloques de lineas, con un espacio entre bloques,
+// para que los espacios en blanco y los saltos de linea hagan los destacados
+// bloques es una lista de bloques, y cada bloque una lista de lineas
+// cada linea es un texto (en blanco), [texto, color],
+// o una lista de segmentos [[texto, color], [texto, color], ...] para varios colores
+// el tamano es el mas grande que cabe a lo ancho y a lo alto, bajo las migas de pan
+export function dibujarTextoEnBloques(p, bloques) {
+  const interlineado = 1.3;
+  const espacioEntreBloques = 0.8;
+  const x = 10 * p.width / 100;
+  const anchoMaximo = 80 * p.width / 100;
+  const yArriba = 14 * p.height / 100;
+  const altoMaximo = 81 * p.height / 100;
+
+  // cada linea como lista de segmentos [texto, color]
+  const lineas = bloques.map((bloque) => bloque.map((linea) => {
+    if (!Array.isArray(linea)) {
+      return [[linea, colores.blanco]];
+    }
+    return Array.isArray(linea[0]) ? linea : [linea];
+  }));
+
+  // alto total, en unidades del tamano de texto
+  const totalLineas = lineas.reduce((suma, bloque) => suma + bloque.length, 0);
+  const unidades = totalLineas * interlineado + (lineas.length - 1) * espacioEntreBloques;
+
+  p.textFont(fuentes.terminal);
+  const textos = lineas.flat().map((segmentos) => segmentos.map(([texto]) => texto).join(''));
+  let tamano = calcularTamano(p, textos, anchoMaximo, tamanos.textoTitulo);
+  tamano = Math.min(tamano, altoMaximo / unidades);
+  p.textSize(tamano);
+  p.textAlign(p.LEFT, p.BASELINE);
+  p.noStroke();
+
+  // centrar el bloque verticalmente
+  let y = yArriba + (altoMaximo - unidades * tamano) / 2 + tamano;
+  lineas.forEach((bloque, i) => {
+    if (i > 0) {
+      y += espacioEntreBloques * tamano;
+    }
+    for (const segmentos of bloque) {
+      dibujarSegmentos(p, segmentos, x, y);
+      y += interlineado * tamano;
+    }
+  });
+}
+
 // dibuja las imagenes de la galeria en una grilla,
 // cada una con su etiqueta abajo como comentario de python
 // todas las imagenes quedan del mismo alto, el mas grande que cabe,
