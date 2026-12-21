@@ -1,54 +1,72 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, dibujarTextoEnBloques } from '../estilo.js';
 
-// secciones de la diapo de lugar de enunciación
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
-// fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades, sección lugar de enunciación
-const secciones = [
-  {
-    subtitulo: 'lugar de enunciación',
-    parametros: [
-      ['lugar', 'chile'],
-      ['año', '2026'],
-      ['taller', 'el computador'],
-      ['fabricante', 'internet'],
-    ],
-  },
-  {
-    // el subindice _ec dice electronico y computacional
-    subtitulo: 'ec: electrónico y computacional',
-    parametros: [
-      ['consumo_ec', 'alto'],
-      ['producción_ec', 'bajo'],
-    ],
-  },
+// lugar de enunciación como las capas de una PCB,
+// con la metafora del formulario: "este lugar de enunciación, tal como una PCB,
+// tiene muchas capas de conexiones, sustratos, aislantes, cortocircuitos, islas, vías y tierras"
+// fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades,
+// sección investigación propuesta, lugar de enunciación
+// cada capa es un bloque, con su nombre en gris como comentario, como las capas en kicad
+// ec en subindice: electrónico y computacional, como en las diapos de pregunta y de hipótesis
+// producción_ec baja en verde: es lo que lo popular quiere cambiar
+// (cada bloque es una lista de lineas; entre bloques va un espacio en blanco)
+const blanco = colores.blanco;
+const verde = colores.verde;
+const gris = colores.gris;
+const rosado = colores.rosado;
+const bloques = [
+  [
+    ['# capa local', gris],
+    'chile, 2026',
+    [['consumo', blanco], ['ec', blanco, 'subindice'], [' alto', blanco]],
+    [['producción', verde], ['ec', verde, 'subindice'], [' baja', verde]],
+  ],
+  [
+    ['# capa global', gris],
+    // como asignaciones de codigo: nombre en rosado, valor en blanco
+    [['computador', rosado], [' = ', rosado], ['taller', blanco]],
+    [['internet', rosado], [' = ', rosado], ['fabricante', blanco]],
+  ],
+  [
+    ['# capa autoral', gris],
+    'sintetizadores',
+    'para combinar y compartir',
+  ],
 ];
-
-const lineas = lineasDeSecciones(secciones);
 
 // diapo de lugar de enunciación
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > lugar de enunciación)
+  // (sketch.js las dibuja: investigación > lugar de enunciación)
   ruta: ['lugar de enunciación'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    chile 2026: alto consumo y baja producción electrónica y computacional
+    este lugar de enunciación, tal como una PCB,
+    tiene muchas capas de conexiones, sustratos, aislantes,
+    cortocircuitos, islas, vías y tierras
+
+    capa local: chile 2026, alto consumo y baja producción electrónica y computacional
     muy pocas personas han logrado producir sintetizadores,
     y muchas de ellas emigraron para desarrollar su práctica
-    el computador como taller, internet como fabricante:
+
+    capa global: el computador como taller, internet como fabricante
     talleres unipersonales con fabricación distribuida en china y estados unidos
-    capa autoral: los sintetizadores profesionales que uso me inspiran,
+
+    capa autoral: los sintetizadores que uso me inspiran,
     pero su costo me impide compartirlos con más artistas y estudiantes
-    este lugar de enunciación es como una PCB:
-    muchas capas, sustratos, aislantes, cortocircuitos, islas, vías y tierras
+    quiero sintetizadores para combinar y compartir
+
+    el sueño: que tal como existen las guitarras arrumbadas
+    en las esquinas de muchas casas, existan también sintetizadores
+    en chile, en 2 de cada 3 casas hay instrumentos, sobre todo guitarras y flautas
+    (fuente: observatorio de políticas culturales, cómo viven la música los niños chilenos)
+    el siguiente paso: un sintetizador en cada hogar latinoamericano
   `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    dibujarTextoEnBloques(p, bloques);
   },
 };

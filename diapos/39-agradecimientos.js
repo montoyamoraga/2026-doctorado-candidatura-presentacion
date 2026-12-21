@@ -56,6 +56,7 @@ const gente = [
   'rocío',
   'rodrigo',
   'rox',
+  'roy',
   'santiago',
   'sean',
   'sebastián',

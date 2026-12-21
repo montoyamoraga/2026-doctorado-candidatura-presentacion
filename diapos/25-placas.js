@@ -5,7 +5,7 @@ import { colores, crearVideo, cargarVideo, dibujarGrillaDeVideos } from '../esti
 // (crearVideo comparte el elemento de video con esas diapos)
 const placas = [
   [crearVideo('./videos/chufe.mp4'), 'alimentar'],
-  [crearVideo('./videos/chufebu.mp4'), 'repartir'],
+  [crearVideo('./videos/chufebu.mp4'), 'propagar'],
   [crearVideo('./videos/atenu.mp4'), 'atenuar'],
   [crearVideo('./videos/suma.mp4'), 'mezclar'],
 ];
@@ -19,7 +19,7 @@ export default {
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
     las 4 placas juntas: un sistema completo
-    chufe alimenta, chufebu reparte, atenu y suma procesan
+    chufe alimenta, chufebu propaga, atenu y suma procesan
     todas en rev-b, fabricadas y probadas en noviembre
   `,
 
