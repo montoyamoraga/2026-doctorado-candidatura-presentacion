@@ -1,7 +1,7 @@
 // sketch principal en modo instancia de p5
 // cada diapo vive en su propio archivo dentro de diapos/
 
-import { diapos } from './diapos/index.js';
+import { diapos, actos, actoDeDiapo } from './diapos/index.js';
 import { dibujarMigas } from './estilo.js';
 import { avisarDiapo, escucharDiapo } from './sincronizar.js';
 
@@ -78,7 +78,7 @@ const sketch = (p) => {
     // migas de pan arriba, solo si la diapo define su ruta
     // numeradas desde 00 (la diapo de espera), asi el contenido empieza en 01
     if (diapos[actual].ruta) {
-      dibujarMigas(p, diapos[actual].ruta, actual, diapos.length - 1);
+      dibujarMigas(p, diapos[actual].ruta, actual, diapos.length - 1, actos, actoDeDiapo);
     }
   };
 

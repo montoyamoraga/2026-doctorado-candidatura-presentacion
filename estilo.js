@@ -86,16 +86,109 @@ export const raizMigas = 'candidatura';
 // por ejemplo:  candidatura > fuentes de poder          02/05
 // ruta es la lista de temas de la diapo, ej: ['fuentes de poder']
 // numero es la diapo actual (desde 0) y total es el numero de la ultima diapo
-export function dibujarMigas(p, ruta, numero, total) {
-  const y = 7 * p.height / 100;
+export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = []) {
   const xIzquierda = 10 * p.width / 100;
   const xDerecha = 90 * p.width / 100;
+  const ancho = xDerecha - xIzquierda;
 
   // numero de diapo con dos digitos: 02/05
   const contador = String(numero).padStart(2, '0') + '/' + String(total).padStart(2, '0');
 
-  // segmentos: niveles anteriores en gris, el tema actual en rosado
-  const niveles = [raizMigas, ...ruta];
+  // acto de esta diapo
+  const actoActual = actoDeDiapo[numero] ?? -1;
+
+  // sin acto (como la diapo de espera): solo las migas de pan, como antes
+  if (actoActual === -1) {
+    const y = 7 * p.height / 100;
+    const segmentos = segmentosDeRuta([raizMigas, ...ruta]);
+    const textoMigas = segmentos.map(([texto]) => texto).join('');
+    p.textSize(calcularTamano(p, [textoMigas + '   ' + contador], ancho, tamanos.textoMigas));
+    dibujarSegmentos(p, segmentos, xIzquierda, y);
+    p.textAlign(p.RIGHT, p.BASELINE);
+    p.fill(...colores.gris);
+    p.text(contador, xDerecha, y);
+    return;
+  }
+
+  // 1. arriba: todos los actos en una linea, y el contador a la derecha
+  //    los ya vistos en gris oscuro, el actual en rosado, los que vienen en gris
+  const yActos = 5 * p.height / 100;
+  const segmentosActos = [];
+  actos.forEach(([nombre], i) => {
+    if (i > 0) {
+      segmentosActos.push([' · ', colores.grisOscuro]);
+    }
+    const color = i < actoActual ? colores.grisOscuro : i === actoActual ? colores.rosado : colores.gris;
+    segmentosActos.push([nombre, color]);
+  });
+  const textoActos = segmentosActos.map(([texto]) => texto).join('');
+  p.textFont(fuentes.terminal);
+  const tamanoActos = calcularTamano(p, [textoActos + '   ' + contador], ancho, tamanos.textoMigas);
+  p.textSize(tamanoActos);
+  dibujarSegmentos(p, segmentosActos, xIzquierda, yActos);
+  // donde empieza el nombre del acto actual, para colgar de ahi sus migas de pan
+  const textoAntes = segmentosActos.slice(0, 2 * actoActual).map(([texto]) => texto).join('');
+  // (se mide con una letra al final, porque textWidth no cuenta los espacios finales)
+  const xActo = xIzquierda + p.textWidth(textoAntes + 'm') - p.textWidth('m');
+  p.textAlign(p.RIGHT, p.BASELINE);
+  p.fill(...colores.gris);
+  p.text(contador, xDerecha, yActos);
+
+  // 2. al medio: una barra con un segmento por diapo, desde la 01,
+  //    agrupada por actos, con un espacio mas grande entre acto y acto:
+  //    asi la barra es un diagrama de la estructura, y se ve cuanto dura cada acto
+  //    las ya vistas en gris, la actual en rosado, las que vienen en gris oscuro
+  const yBarra = 7 * p.height / 100;
+  const altoBarra = Math.max(2, 0.5 * p.height / 100);
+  const separacion = Math.max(1, 0.15 * p.width / 100);
+  const separacionActos = 6 * separacion;
+  let cambiosDeActo = 0;
+  for (let i = 2; i <= total; i++) {
+    if (actoDeDiapo[i] !== actoDeDiapo[i - 1]) {
+      cambiosDeActo++;
+    }
+  }
+  const anchoSegmento = (ancho - separacion * (total - 1 - cambiosDeActo) - separacionActos * cambiosDeActo) / total;
+  p.noStroke();
+  let xSegmento = xIzquierda;
+  for (let i = 1; i <= total; i++) {
+    if (i > 1) {
+      xSegmento += actoDeDiapo[i] !== actoDeDiapo[i - 1] ? separacionActos : separacion;
+    }
+    const color = i < numero ? colores.gris : i === numero ? colores.rosado : colores.grisOscuro;
+    p.fill(...color);
+    p.rect(xSegmento, yBarra, anchoSegmento, altoBarra);
+    xSegmento += anchoSegmento;
+  }
+
+  // 3. abajo: las migas de pan de esta diapo, sin la raiz (el acto ya se ve arriba),
+  //    colgando del acto actual con una linea rosada, como una rama de un diagrama
+  //    (si no caben desde ahi, se corren a la izquierda hasta caber)
+  const yMigas = 10.5 * p.height / 100;
+  const segmentos = segmentosDeRuta(ruta);
+  const textoMigas = segmentos.map(([texto]) => texto).join('');
+  const tamanoMigas = calcularTamano(p, [textoMigas], ancho, tamanos.textoMigas);
+  p.textSize(tamanoMigas);
+  const xMigas = Math.max(xIzquierda, Math.min(xActo, xDerecha - p.textWidth(textoMigas)));
+  dibujarSegmentos(p, segmentos, xMigas, yMigas);
+
+  // la rama: baja desde el acto, pasa por la barra y llega a las migas de pan
+  p.stroke(...colores.rosado);
+  p.strokeWeight(1);
+  p.noFill();
+  const yDesde = yActos + tamanoActos * 0.35;
+  const yHasta = yMigas - tamanoMigas * 0.9;
+  if (Math.abs(xMigas - xActo) < 1) {
+    p.line(xActo, yDesde, xActo, yHasta);
+  } else {
+    // si las migas se corrieron, la rama se curva hasta ellas
+    p.bezier(xActo, yDesde, xActo, yHasta, xMigas, yDesde, xMigas, yHasta);
+  }
+  p.noStroke();
+}
+
+// segmentos de unas migas de pan: niveles anteriores en gris, el actual en rosado
+function segmentosDeRuta(niveles) {
   const segmentos = [];
   niveles.forEach((nivel, i) => {
     if (i > 0) {
@@ -104,17 +197,7 @@ export function dibujarMigas(p, ruta, numero, total) {
     const esActual = i === niveles.length - 1;
     segmentos.push([nivel, esActual ? colores.rosado : colores.gris]);
   });
-
-  // tamano que deja espacio para el contador a la derecha
-  const textoMigas = segmentos.map(([texto]) => texto).join('');
-  const anchoMigas = 80 * p.width / 100;
-  p.textSize(calcularTamano(p, [textoMigas + '   ' + contador], anchoMigas, tamanos.textoMigas));
-
-  dibujarSegmentos(p, segmentos, xIzquierda, y);
-
-  p.textAlign(p.RIGHT, p.BASELINE);
-  p.fill(...colores.gris);
-  p.text(contador, xDerecha, y);
+  return segmentos;
 }
 
 // dibuja una linea hecha de segmentos de distintos colores
