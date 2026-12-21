@@ -23,25 +23,24 @@ import lineas from './17-lineas.js';
 import chufe from './18-chufe.js';
 import bote from './19-bote.js';
 import atenu from './20-atenu.js';
-import suma from './21-suma.js';
-import placas from './22-placas.js';
-import evaluacion from './23-evaluacion.js';
-import vcvRack from './24-vcv-rack.js';
-import popusintesCodigo from './25-popubiblios.js';
-import docencia from './30-docencia.js';
-import docenciaPlacas from './31-docencia-placas.js';
-import popucompus from './26-popucompus.js';
-import frambu from './27-frambu.js';
-import cuatrera from './29-cuatrera.js';
-import resistera from './28-resistera.js';
-import indiceTentativo from './33-indice-tentativo.js';
-import audiencias from './34-audiencias.js';
-import resultadosEsperados from './32-resultados-esperados.js';
-import ataconso from './35-ataconso.js';
-import pendientes from './36-pendientes.js';
-import equipo from './37-equipo.js';
-import agradecimientos from './38-agradecimientos.js';
-import cierre from './39-cierre.js';
+import placas from './21-placas.js';
+import evaluacion from './22-evaluacion.js';
+import vcvRack from './23-vcv-rack.js';
+import popusintesCodigo from './24-popubiblios.js';
+import docencia from './29-docencia.js';
+import docenciaPlacas from './30-docencia-placas.js';
+import popucompus from './25-popucompus.js';
+import frambu from './26-frambu.js';
+import cuatrera from './28-cuatrera.js';
+import resistera from './27-resistera.js';
+import indiceTentativo from './32-indice-tentativo.js';
+import audiencias from './33-audiencias.js';
+import resultadosEsperados from './31-resultados-esperados.js';
+import ataconso from './34-ataconso.js';
+import pendientes from './35-pendientes.js';
+import equipo from './36-equipo.js';
+import agradecimientos from './37-agradecimientos.js';
+import cierre from './38-cierre.js';
 
 export const diapos = [
   espera,
@@ -65,7 +64,6 @@ export const diapos = [
   chufe,
   bote,
   atenu,
-  suma,
   placas,
   evaluacion,
   vcvRack,

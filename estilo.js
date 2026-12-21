@@ -620,7 +620,6 @@ export function cargarVideo(p, video) {
 // centrado en la caja (mismo lugar que dibujarFoto)
 // mientras no tiene un cuadro listo, no dibuja nada
 export function dibujarVideo(p, video, x, y, ancho, alto) {
-  { const l=Math.min(ancho,alto); p.fill(80); p.rect(x+(ancho-l)/2,y+(alto-l)/2,l,l); return; }
   cargarVideo(p, video);
   const elemento = video.elemento;
   if (elemento.readyState < 2) {
