@@ -29,14 +29,14 @@ export default {
   draw(p, t) {
     p.background(...colores.negro);
 
-    // texto grande en rosado a la izquierda, centrado en la altura
+    // texto grande en el color de acento a la izquierda, centrado en la altura
     const x = 10 * p.width / 100;
     const tamano = calcularTamano(p, lineas, 35 * p.width / 100, tamanoMaximo(p));
     p.textFont(fuentes.terminal);
     p.textSize(tamano);
     p.textAlign(p.LEFT, p.BASELINE);
     p.noStroke();
-    p.fill(...colores.rosado);
+    p.fill(...colores.acento);
     const interlineado = tamano * 1.2;
     const yInicial = 50 * p.height / 100 - interlineado / 2 + tamano / 3;
     lineas.forEach((linea, i) => {

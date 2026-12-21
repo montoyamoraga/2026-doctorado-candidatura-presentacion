@@ -32,7 +32,7 @@ function lineaCapitulo(capitulo) {
 // ]
 const encabezado = [
   [['# índice tentativo, ' + capitulos.length + ' capítulos', colores.gris]],
-  [['capítulos', colores.rosado], [' = ', colores.rosado], ['[', colores.blanco]],
+  [['capítulos', colores.acento], [' = ', colores.acento], ['[', colores.blanco]],
 ];
 const columnaIzquierda = capitulos.slice(0, mitad).map(lineaCapitulo);
 const columnaDerecha = capitulos.slice(mitad).map(lineaCapitulo);

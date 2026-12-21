@@ -8,9 +8,16 @@ export const colores = {
   blanco: [255],
   negro: [0],
   rojo: [255, 0, 0],
+  // verde: solo para lo popular (popu)
   verde: [0, 255, 0],
   azul : [0, 0, 255],
+  // rosado: solo para la sintesíntesis (sintetizar sintetizadores, diseño y fabricación)
   rosado: [255, 105, 180],
+  // azul claro: acento para todo lo demas (migas de pan, barra, nombres de parametros, etiquetas)
+  // asi el rosado y el verde quedan solo para la sintesíntesis y lo popular
+  // es el tono mas lejano de los dos en la rueda de color (verde ~120°, rosado ~330°, azul ~215°),
+  // para que se distingan incluso en un proyector deslavado; claro para que se lea sobre negro
+  acento: [100, 170, 255],
   // gris para comentarios, como en un editor de codigo
   gris: [128],
   // gris oscuro para lo que queda apagado junto a un resaltado
@@ -56,14 +63,14 @@ export function calcularTamano(p, lineas, anchoMaximo, tamanoMaximo) {
 
 // dibuja una linea estilo python
 // parametro = "valor"
-// con el parametro en rosado y el valor en blanco
+// con el parametro en el color de acento y el valor en blanco
 export function dibujarParametro(p, parametro, valor, x, y) {
   p.textFont(fuentes.terminal);
   p.textAlign(p.LEFT, p.BASELINE);
 
   const etiqueta = parametro + ' = ';
 
-  p.fill(...colores.rosado);
+  p.fill(...colores.acento);
   p.text(etiqueta, x, y);
 
   // en p5 2.x textWidth ignora los espacios al final,
@@ -111,14 +118,14 @@ export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [
   }
 
   // 1. arriba: todos los actos en una linea, y el contador a la derecha
-  //    los ya vistos en gris oscuro, el actual en rosado, los que vienen en gris
+  //    los ya vistos en gris oscuro, el actual en el color de acento, los que vienen en gris
   const yActos = 5 * p.height / 100;
   const segmentosActos = [];
   actos.forEach(([nombre], i) => {
     if (i > 0) {
       segmentosActos.push([' · ', colores.grisOscuro]);
     }
-    const color = i < actoActual ? colores.grisOscuro : i === actoActual ? colores.rosado : colores.gris;
+    const color = i < actoActual ? colores.grisOscuro : i === actoActual ? colores.acento : colores.gris;
     segmentosActos.push([nombre, color]);
   });
   const textoActos = segmentosActos.map(([texto]) => texto).join('');
@@ -139,7 +146,7 @@ export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [
   //    asi la barra es un diagrama de la estructura, y se ve cuanto dura cada acto
   //    las diapos seguidas del mismo grupo (ver grupoDeDiapo en diapos/index.js)
   //    comparten un solo segmento, para que la barra no se llene de rectangulos
-  //    los ya vistos en gris, el actual en rosado, los que vienen en gris oscuro
+  //    los ya vistos en gris, el actual en el color de acento, los que vienen en gris oscuro
   const yBarra = 7 * p.height / 100;
   const altoBarra = Math.max(2, 0.5 * p.height / 100);
   const separacion = Math.max(1, 0.15 * p.width / 100);
@@ -168,7 +175,7 @@ export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [
     if (j > 0) {
       xSegmento += acto !== segmentosBarra[j - 1].acto ? separacionActos : separacion;
     }
-    const color = hasta < numero ? colores.gris : desde <= numero ? colores.rosado : colores.grisOscuro;
+    const color = hasta < numero ? colores.gris : desde <= numero ? colores.acento : colores.grisOscuro;
     p.fill(...color);
     p.rect(xSegmento, yBarra, anchoSegmento, altoBarra);
     xSegmento += anchoSegmento;
@@ -186,7 +193,7 @@ export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [
   dibujarSegmentos(p, segmentos, xMigas, yMigas);
 }
 
-// segmentos de unas migas de pan: niveles anteriores en gris, el actual en rosado
+// segmentos de unas migas de pan: niveles anteriores en gris, el actual en el color de acento
 function segmentosDeRuta(niveles) {
   const segmentos = [];
   niveles.forEach((nivel, i) => {
@@ -194,7 +201,7 @@ function segmentosDeRuta(niveles) {
       segmentos.push([' > ', colores.gris]);
     }
     const esActual = i === niveles.length - 1;
-    segmentos.push([nivel, esActual ? colores.rosado : colores.gris]);
+    segmentos.push([nivel, esActual ? colores.acento : colores.gris]);
   });
   return segmentos;
 }
@@ -254,7 +261,7 @@ export function lineasDeSecciones(secciones) {
     lineas.push([['# ' + seccion.subtitulo, colores.gris]]);
     for (const [parametro, valor, forma] of seccion.parametros) {
       if (forma === 'vertical' && Array.isArray(valor)) {
-        lineas.push([[parametro, colores.rosado], [' = ', colores.rosado], ['[', colores.blanco]]);
+        lineas.push([[parametro, colores.acento], [' = ', colores.acento], ['[', colores.blanco]]);
         for (const v of valor) {
           lineas.push([['    "' + v + '",', colores.blanco]]);
         }
@@ -262,8 +269,8 @@ export function lineasDeSecciones(secciones) {
         continue;
       }
       lineas.push([
-        [parametro, colores.rosado],
-        [' = ', colores.rosado],
+        [parametro, colores.acento],
+        [' = ', colores.acento],
         [textoDeValor(valor), colores.blanco],
       ]);
     }
@@ -288,13 +295,14 @@ function textoDeValor(valor) {
 // por ejemplo: [['popu', false], ['sintesíntesis', true]]
 // y es la altura de la linea base
 // ancho opcional, por ejemplo para dejar espacio a una foto al lado
-export function dibujarResaltado(p, partes, y, ancho = 80 * p.width / 100) {
+// color opcional del resaltado: rosado para la sintesíntesis, verde para lo popular
+export function dibujarResaltado(p, partes, y, ancho = 80 * p.width / 100, color = colores.rosado) {
   const x = 10 * p.width / 100;
   const texto = partes.map(([t]) => t).join('');
   const tamano = calcularTamano(p, [texto], ancho, tamanos.textoResaltado);
   p.textSize(tamano);
 
-  const segmentos = partes.map(([t, resaltado]) => [t, resaltado ? colores.rosado : colores.grisOscuro]);
+  const segmentos = partes.map(([t, resaltado]) => [t, resaltado ? color : colores.grisOscuro]);
   dibujarSegmentos(p, segmentos, x, y);
 
   // subrayado rosado bajo cada parte resaltada
@@ -303,7 +311,7 @@ export function dibujarResaltado(p, partes, y, ancho = 80 * p.width / 100) {
   const grosor = Math.max(2, tamano / 12);
   const ySubrayado = y + tamano / 4;
   p.noStroke();
-  p.fill(...colores.rosado);
+  p.fill(...color);
   let columna = 0;
   for (const [t, resaltado] of partes) {
     if (resaltado) {
@@ -486,7 +494,7 @@ export function dibujarApilado(p, parametros, x, y, ancho, alto, alinearArriba =
     if (i > 0) {
       lineas.push([['', colores.blanco]]);
     }
-    lineas.push([[parametro, colores.rosado], [' =', colores.rosado]]);
+    lineas.push([[parametro, colores.acento], [' =', colores.acento]]);
     for (const v of Array.isArray(valor) ? valor : [valor]) {
       lineas.push([['"' + v + '"', colores.blanco]]);
     }
@@ -619,7 +627,7 @@ export function dibujarVideoYFoto(p, video, galeria, x, y, ancho, alto) {
 }
 
 // dibuja videos cuadrados en una matriz de 2 columnas, al centro de la diapo
-// cada video lleva un texto en rosado, a su misma altura:
+// cada video lleva un texto en el color de acento, a su misma altura:
 // los de la columna izquierda en el borde izquierdo,
 // los de la columna derecha en el borde derecho
 // videos es una lista de [video, texto]
@@ -650,7 +658,7 @@ export function dibujarGrillaDeVideos(p, videos, yArriba = 12 * p.height / 100) 
     const yCuadro = yInicial + fila * (lado + separacion);
     dibujarVideo(p, video, xCuadro, yCuadro, lado, lado);
     p.textSize(tamanoTexto);
-    p.fill(...colores.rosado);
+    p.fill(...colores.acento);
     if (columna === 0) {
       p.textAlign(p.LEFT, p.CENTER);
       p.text(texto, xIzquierda, yCuadro + lado / 2);

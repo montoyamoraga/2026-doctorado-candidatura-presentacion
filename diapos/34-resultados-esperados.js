@@ -25,7 +25,7 @@ const textos = resultados.map(([resultado], i) =>
   '    "' + resultado + '"' + (i < resultados.length - 1 ? ',' : ''));
 const columnaComentarios = Math.max(...textos.map((texto) => texto.length)) + 2;
 const lineas = [
-  [['resultados', colores.rosado], [' = ', colores.rosado], ['[', colores.blanco]],
+  [['resultados', colores.acento], [' = ', colores.acento], ['[', colores.blanco]],
   ...resultados.map(([, comentario], i) => [
     [textos[i].padEnd(columnaComentarios), colores.blanco],
     ['# ' + comentario, colores.gris],

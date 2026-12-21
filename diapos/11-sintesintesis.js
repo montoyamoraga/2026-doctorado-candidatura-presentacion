@@ -8,17 +8,17 @@ const partes = [
 ];
 
 // parametros de la diapo, escritos como codigo, como en la diapo de síntesis:
-// nombre en rosado, valor entre comillas en blanco, sin subtitulo #
-const rosado = colores.rosado;
+// nombre en el color de acento, valor entre comillas en blanco, sin subtitulo #
+const acento = colores.acento;
 const blanco = colores.blanco;
 const lineas = [
-  [['descripción =', rosado]],
+  [['descripción =', acento]],
   [['"síntesis de sintetizadores"', blanco]],
   [['', blanco]],
-  [['neologismo =', rosado]],
+  [['neologismo =', acento]],
   [['"synthesynthesis"', blanco]],
   [['', blanco]],
-  [['referente =', rosado]],
+  [['referente =', acento]],
   [['"peter blasser, 2005"', blanco]],
 ];
 

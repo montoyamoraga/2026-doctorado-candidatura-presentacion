@@ -1,25 +1,36 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, dibujarTextoEnBloques } from '../estilo.js';
 
-// secciones de la diapo de lineas
-// las seis lineas de popusintesíntesis, como en el sitio:
+// diapo de lineas: las seis lineas de popusintesíntesis, como en el sitio:
 // https://piruetas.xyz/popusintesintesis/
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
-const secciones = [
-  {
-    subtitulo: 'popusintesíntesis, seis líneas de fuente abierta',
-    parametros: [
-      ['popusintes', 'sintetizadores eurorack'],
-      ['popucompus', 'placas de computación y microcontroladores'],
-      ['popubiblios', 'bibliotecas de código para microcontroladores'],
-      ['popufichas', 'placas para aprender electrónica'],
-      ['popuparlas', 'amplificadores para parlantes'],
-      ['popudocus', 'herramientas para documentar lo anterior'],
-    ],
-  },
+// muestra que las seis lineas salen de la misma practica:
+// el prefijo popu en verde se repite en columna (lo popular es la raiz comun),
+// y cambia solo lo que se fabrica (el sufijo, en el color de acento)
+const blanco = colores.blanco;
+const verde = colores.verde;
+const rosado = colores.rosado;
+const acento = colores.acento;
+
+// ancho de la columna del nombre, en caracteres (la fuente es monoespaciada)
+const anchoColumna = 13;
+const linea = (sufijo, descripcion) => [
+  ['popu', verde],
+  [sufijo.padEnd(anchoColumna - 4), acento],
+  [descripcion, blanco],
 ];
 
-const lineas = lineasDeSecciones(secciones);
+const bloques = [
+  [
+    [['la ', blanco], ['popu', verde], ['sintesíntesis', rosado], [', en la práctica:', blanco]],
+  ],
+  [
+    linea('sintes', 'sintetizadores eurorack'),
+    linea('compus', 'placas de computación'),
+    linea('biblios', 'bibliotecas de código'),
+    linea('fichas', 'placas para aprender'),
+    linea('parlas', 'amplificadores'),
+    linea('docus', 'documentación'),
+  ],
+];
 
 // diapo de lineas
 export default {
@@ -29,7 +40,10 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    popusintesíntesis son seis líneas paralelas de hardware y software de fuente abierta de piruetas
+    estas seis líneas son lo que resulta de practicar la popusintesíntesis
+    mismo prefijo, popu: la misma forma popular de diseñar y fabricar
+    cambia solo lo que se fabrica
+    seis líneas paralelas de hardware y software de fuente abierta de piruetas
     popusintes, sintetizadores eurorack
     popucompus, placas de computación y microcontroladores
     popubiblios, bibliotecas de código para microcontroladores
@@ -43,6 +57,6 @@ export default {
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    dibujarTextoEnBloques(p, bloques);
   },
 };

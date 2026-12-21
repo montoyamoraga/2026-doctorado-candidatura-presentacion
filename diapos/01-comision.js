@@ -27,9 +27,9 @@ const enBlanco = [['', colores.blanco]];
 const lineas = [
   [['# comisión', colores.gris]],
   enBlanco,
-  [['guiatura', colores.rosado], [' = ', colores.rosado], ['"' + guiatura + '"', colores.blanco]],
+  [['guiatura', colores.acento], [' = ', colores.acento], ['"' + guiatura + '"', colores.blanco]],
   enBlanco,
-  [['evaluadores', colores.rosado], [' = ', colores.rosado], ['[', colores.blanco]],
+  [['evaluadores', colores.acento], [' = ', colores.acento], ['[', colores.blanco]],
   ...evaluadores.map((persona) => [['    "' + persona + '",', colores.blanco]]),
   [[']', colores.blanco]],
 ];

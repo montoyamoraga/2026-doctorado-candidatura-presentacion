@@ -1,7 +1,7 @@
 import { colores, lineasDeSecciones, dibujarBloque, dibujarResaltado } from '../estilo.js';
 
 // partes de la palabra popusintesíntesis,
-// resaltando popu
+// resaltando popu, en verde como lo popular
 const partes = [
   ['popu', true],
   ['sintesíntesis', false],
@@ -52,7 +52,7 @@ export default {
     p.background(...colores.negro);
 
     // palabra grande arriba
-    dibujarResaltado(p, partes, 40 * p.height / 100);
+    dibujarResaltado(p, partes, 40 * p.height / 100, 80 * p.width / 100, colores.verde);
 
     // referentes debajo
     dibujarBloque(p, lineas, 50 * p.height / 100);

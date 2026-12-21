@@ -8,30 +8,30 @@ const partes = [
 ];
 
 // parametros de la diapo, escritos como codigo:
-// nombre en rosado, valores entre comillas en blanco,
+// nombre en el color de acento, valores entre comillas en blanco,
 // descripción y derivas como listas [], etimología como suma de dos raices
 // en dos columnas, debajo de la palabra grande
-const rosado = colores.rosado;
+const acento = colores.acento;
 const blanco = colores.blanco;
 const izquierda = [
-  [['descripción = [', rosado]],
+  [['descripción = [', acento]],
   [['  "poner juntas distintas partes",', blanco]],
   [['  "para componer un todo"', blanco]],
-  [[']', rosado]],
+  [[']', acento]],
   [['', blanco]],
-  [['etimología =', rosado]],
+  [['etimología =', acento]],
   [['"σύν: con, en conjunto"', blanco]],
-  [['+', rosado]],
+  [['+', acento]],
   [['"θέσις: posición, poner"', blanco]],
 ];
 const derecha = [
-  [['derivas = [', rosado]],
+  [['derivas = [', acento]],
   [['  "resumen",', blanco]],
   [['  "artificial",', blanco]],
   [['  "suma",', blanco]],
   [['  "integración",', blanco]],
   [['  "proceso químico"', blanco]],
-  [[']', rosado]],
+  [[']', acento]],
 ];
 // largo de la linea mas larga de las dos columnas, para que tengan el mismo tamano de texto
 const largo = Math.max(...[...izquierda, ...derecha].map((segmentos) => segmentos.map(([texto]) => texto).join('').length));

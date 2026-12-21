@@ -70,8 +70,8 @@ const gente = [
 ];
 
 // colores de la sintaxis:
-// nombres y palabras clave en rosado, valores en blanco
-const rosado = colores.rosado;
+// nombres y palabras clave en el color de acento, valores en blanco
+const acento = colores.acento;
 const blanco = colores.blanco;
 
 // maximo de caracteres por linea de la lista,
@@ -108,12 +108,12 @@ function agruparNombres(nombres) {
 // for persona in gente:
 //     agradecer(persona)
 const lineas = [
-  [['gente', rosado], [' = [', blanco]],
+  [['gente', acento], [' = [', blanco]],
   ...agruparNombres(gente).map((linea) => [[linea, blanco]]),
   [[']', blanco]],
   [['', blanco]],
-  [['for', rosado], [' persona ', blanco], ['in', rosado], [' gente:', blanco]],
-  [['    ', blanco], ['agradecer', rosado], ['(persona)', blanco]],
+  [['for', acento], [' persona ', blanco], ['in', acento], [' gente:', blanco]],
+  [['    ', blanco], ['agradecer', acento], ['(persona)', blanco]],
 ];
 
 // diapo de agradecimientos

@@ -90,7 +90,7 @@ export default {
     dibujarSegmentos(p, [['# ' + subtitulo, colores.gris]], x, y);
     y += (interlineado + espacioEntrePersonas) * tamano;
     for (const [persona, valor] of parametros) {
-      dibujarSegmentos(p, [[persona, colores.rosado], [' =', colores.rosado]], x, y);
+      dibujarSegmentos(p, [[persona, colores.acento], [' =', colores.acento]], x, y);
       y += interlineado * tamano;
       dibujarSegmentos(p, [[textoDeValor(valor), colores.blanco]], x, y);
       y += (interlineado + espacioEntrePersonas) * tamano;
