@@ -1,23 +1,34 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, dibujarTextoEnBloques } from '../estilo.js';
 
-// secciones de la diapo de criterios de lo popular
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
-// fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades, marco teórico y criterios de evaluación
-const secciones = [
-  {
-    subtitulo: 'criterios de lo popular',
-    parametros: [
-      ['costo', 'materiales baratos, asequibles y sin escasez'],
-      ['apertura', 'esquemáticos, códigos y documentación con licencias permisivas'],
-      ['idioma', 'documentación en español'],
-      ['reparabilidad', 'otras personas pueden repararlo, clonarlo y modificarlo'],
-      ['experimentación', 'invita al ruido y a la experimentación'],
-    ],
-  },
+// diapo de criterios de lo popular, en bloques como la diapo de definicion
+// fuente: formulario de proyecto de tesis, investigación propuesta, criterios operativos de lo popular:
+// "un sintetizador es popular cuando cumple con los siguientes criterios: su costo de materiales es bajo,
+// sus componentes son asequibles y sin escasez; sus esquemáticos, códigos y documentación se publican
+// con licencias permisivas; su documentación está disponible en español; puede ser reparado, clonado
+// y modificado por otras personas; y su diseño invita al ruido y a la experimentación,
+// no a la imposición de reglas ni de consumo pasivo."
+// cada criterio en verde (lo popular), con su descripcion corta en blanco al lado
+const blanco = colores.blanco;
+const verde = colores.verde;
+
+// ancho de la primera columna, en caracteres (la fuente es monoespaciada)
+const anchoColumna = 11;
+const criterio = (nombre, descripcion) => [
+  [nombre.padEnd(anchoColumna), verde],
+  [descripcion, blanco],
 ];
 
-const lineas = lineasDeSecciones(secciones);
+const bloques = [
+  [
+    [['un sintetizador es ', blanco], ['popular', verde], [' si es:', blanco]],
+  ],
+  [
+    criterio('asequible', 'baratos + disponibles'),
+    criterio('abierto', 'licenciado + reparable'),
+    criterio('legible', 'documentado + en español'),
+    criterio('ruidista', 'procesual + no-hegemónico'),
+  ],
+];
 
 // diapo de criterios de lo popular
 export default {
@@ -39,6 +50,6 @@ export default {
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    dibujarTextoEnBloques(p, bloques);
   },
 };
