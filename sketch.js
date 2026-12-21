@@ -78,7 +78,9 @@ const sketch = (p) => {
     // migas de pan arriba, solo si la diapo define su ruta
     // numeradas desde 00 (la diapo de espera), asi el contenido empieza en 01
     if (diapos[actual].ruta) {
-      dibujarMigas(p, diapos[actual].ruta, actual, diapos.length - 1, actos, actoDeDiapo, grupoDeDiapo);
+      // el total no cuenta las diapos fuera de la numeracion oficial (como la de cierre)
+      const total = diapos.length - 1 - diapos.filter((diapo) => diapo.sinNumero).length;
+      dibujarMigas(p, diapos[actual].ruta, actual, total, actos, actoDeDiapo, grupoDeDiapo);
     }
   };
 

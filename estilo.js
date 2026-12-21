@@ -117,38 +117,25 @@ export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [
     return;
   }
 
-  // 1. arriba: todos los actos en una linea, y el contador a la derecha
-  //    los ya vistos en gris oscuro, el actual en el color de acento, los que vienen en gris
-  const yActos = 5 * p.height / 100;
-  const segmentosActos = [];
-  actos.forEach(([nombre], i) => {
-    if (i > 0) {
-      segmentosActos.push([' · ', colores.grisOscuro]);
-    }
-    const color = i < actoActual ? colores.grisOscuro : i === actoActual ? colores.acento : colores.gris;
-    segmentosActos.push([nombre, color]);
-  });
-  const textoActos = segmentosActos.map(([texto]) => texto).join('');
+  // tamano del texto de los actos: el que cabe si estuvieran todos en una linea
   p.textFont(fuentes.terminal);
+  const textoActos = actos.map(([nombre]) => nombre).join(' · ');
   const tamanoActos = calcularTamano(p, [textoActos + '   ' + contador], ancho, tamanos.textoMigas);
-  p.textSize(tamanoActos);
-  dibujarSegmentos(p, segmentosActos, xIzquierda, yActos);
-  // donde empieza el nombre del acto actual, para colgar de ahi sus migas de pan
-  const textoAntes = segmentosActos.slice(0, 2 * actoActual).map(([texto]) => texto).join('');
-  // (se mide con una letra al final, porque textWidth no cuenta los espacios finales)
-  const xActo = xIzquierda + p.textWidth(textoAntes + 'm') - p.textWidth('m');
-  p.textAlign(p.RIGHT, p.BASELINE);
-  p.fill(...colores.gris);
-  p.text(contador, xDerecha, yActos);
 
-  // 2. al medio: una barra con un segmento por diapo, desde la 01,
+  // alturas: actos pares arriba de la barra, actos impares abajo,
+  // y las migas de pan de esta diapo en una tercera linea, con el contador a la derecha
+  const yArriba = 3.8 * p.height / 100;
+  const yBarra = 5.2 * p.height / 100;
+  const altoBarra = Math.max(2, 0.5 * p.height / 100);
+  const yAbajo = yBarra + altoBarra + 2.4 * p.height / 100;
+  const yMigas = 11.5 * p.height / 100;
+
+  // 1. la barra: un segmento por diapo, desde la 01,
   //    agrupada por actos, con un espacio mas grande entre acto y acto:
   //    asi la barra es un diagrama de la estructura, y se ve cuanto dura cada acto
   //    las diapos seguidas del mismo grupo (ver grupoDeDiapo en diapos/index.js)
   //    comparten un solo segmento, para que la barra no se llene de rectangulos
   //    los ya vistos en gris, el actual en el color de acento, los que vienen en gris oscuro
-  const yBarra = 7 * p.height / 100;
-  const altoBarra = Math.max(2, 0.5 * p.height / 100);
   const separacion = Math.max(1, 0.15 * p.width / 100);
   const separacionActos = 6 * separacion;
   const grupo = (i) => grupoDeDiapo[i] ?? i;
@@ -169,6 +156,8 @@ export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [
   }
   const cantidad = segmentosBarra.length;
   const anchoSegmento = (ancho - separacion * (cantidad - 1 - cambiosDeActo) - separacionActos * cambiosDeActo) / cantidad;
+  // donde empieza y termina cada acto en la barra, para poner su nombre encima o debajo
+  const extremos = {};
   p.noStroke();
   let xSegmento = xIzquierda;
   segmentosBarra.forEach(({ desde, hasta, acto }, j) => {
@@ -178,19 +167,55 @@ export function dibujarMigas(p, ruta, numero, total, actos = [], actoDeDiapo = [
     const color = hasta < numero ? colores.gris : desde <= numero ? colores.acento : colores.grisOscuro;
     p.fill(...color);
     p.rect(xSegmento, yBarra, anchoSegmento, altoBarra);
+    if (!extremos[acto]) {
+      extremos[acto] = { desde: xSegmento };
+    }
+    extremos[acto].hasta = xSegmento + anchoSegmento;
     xSegmento += anchoSegmento;
   });
 
+  // 2. el nombre de cada acto, centrado sobre su parte de la barra,
+  //    intercalados: los pares arriba y los impares abajo, para que no se toquen
+  //    (si se sale de la barra, se corre hacia adentro)
+  //    los ya vistos en gris oscuro, el actual en el color de acento, los que vienen en gris
+  p.textSize(tamanoActos);
+  p.textAlign(p.LEFT, p.BASELINE);
+  let xActo = xIzquierda;
+  actos.forEach(([nombre], i) => {
+    const extremo = extremos[i];
+    if (!extremo) {
+      return;
+    }
+    const anchoNombre = p.textWidth(nombre);
+    const centro = (extremo.desde + extremo.hasta) / 2;
+    const x = Math.max(xIzquierda, Math.min(centro - anchoNombre / 2, xDerecha - anchoNombre));
+    const color = i < actoActual ? colores.grisOscuro : i === actoActual ? colores.acento : colores.gris;
+    p.fill(...color);
+    p.text(nombre, x, i % 2 === 0 ? yArriba : yAbajo);
+    if (i === actoActual) {
+      // las migas de pan de esta diapo cuelgan desde el inicio de su acto en la barra
+      xActo = extremo.desde;
+    }
+  });
+
   // 3. abajo: las migas de pan de esta diapo, sin la raiz (el acto ya se ve arriba),
-  //    alineadas bajo el acto actual
-  //    (si no caben desde ahi, se corren a la izquierda hasta caber)
-  const yMigas = 10.5 * p.height / 100;
+  //    alineadas con el inicio del acto actual en la barra
+  //    (si no caben desde ahi, se corren a la izquierda hasta caber),
+  //    y el contador a la derecha
   const segmentos = segmentosDeRuta(ruta);
   const textoMigas = segmentos.map(([texto]) => texto).join('');
-  const tamanoMigas = calcularTamano(p, [textoMigas], ancho, tamanos.textoMigas);
+  // del mismo tamano que los actos, y sin tocar el contador
+  // (el ancho se mide con una letra al final, porque textWidth no cuenta los espacios finales)
+  p.textSize(tamanoActos);
+  const anchoContador = p.textWidth(contador + '   m') - p.textWidth('m');
+  const tamanoMigas = Math.min(tamanoActos, calcularTamano(p, [textoMigas], ancho - anchoContador, tamanos.textoMigas));
   p.textSize(tamanoMigas);
-  const xMigas = Math.max(xIzquierda, Math.min(xActo, xDerecha - p.textWidth(textoMigas)));
+  const xMigas = Math.max(xIzquierda, Math.min(xActo, xDerecha - anchoContador - p.textWidth(textoMigas)));
   dibujarSegmentos(p, segmentos, xMigas, yMigas);
+  p.textSize(tamanoActos);
+  p.textAlign(p.RIGHT, p.BASELINE);
+  p.fill(...colores.gris);
+  p.text(contador, xDerecha, yMigas);
 }
 
 // segmentos de unas migas de pan: niveles anteriores en gris, el actual en el color de acento
@@ -499,19 +524,30 @@ export function dibujarApilado(p, parametros, x, y, ancho, alto, alinearArriba =
     // por ejemplo el precio en verde cuando cumple el criterio de asequible,
     // o {segmentos: [[texto, color], ...]} para destacar solo una parte,
     // como en "35.000 vs 100.000+ CLP"
-    for (const v of Array.isArray(valor) ? valor : [valor]) {
+    // una lista se escribe con notacion de arreglo, un elemento por linea:
+    // ["a",
+    //  "b"]
+    const esLista = Array.isArray(valor);
+    const valores = esLista ? valor : [valor];
+    valores.forEach((v, j) => {
+      let partes;
       if (typeof v === 'object' && v.segmentos) {
-        const partes = v.segmentos.map(([texto, color]) => [texto, color]);
+        partes = v.segmentos.map(([texto, color]) => [texto, color]);
         partes[0] = ['"' + partes[0][0], partes[0][1]];
         const ultima = partes.length - 1;
         partes[ultima] = [partes[ultima][0] + '"', partes[ultima][1]];
-        lineas.push(partes);
-        continue;
+      } else {
+        const texto = typeof v === 'object' ? v.texto : v;
+        const color = typeof v === 'object' ? v.color : colores.blanco;
+        partes = [['"' + texto + '"', color]];
       }
-      const texto = typeof v === 'object' ? v.texto : v;
-      const color = typeof v === 'object' ? v.color : colores.blanco;
-      lineas.push([['"' + texto + '"', color]]);
-    }
+      if (esLista) {
+        // corchete al inicio (o un espacio para alinear), y coma o corchete al final
+        partes.unshift([j === 0 ? '[' : ' ', colores.blanco]);
+        partes.push([j === valores.length - 1 ? ']' : ',', colores.blanco]);
+      }
+      lineas.push(partes);
+    });
   });
 
   dibujarLineasApiladas(p, lineas, x, y, ancho, alto, alinearArriba);
@@ -584,6 +620,7 @@ export function cargarVideo(p, video) {
 // centrado en la caja (mismo lugar que dibujarFoto)
 // mientras no tiene un cuadro listo, no dibuja nada
 export function dibujarVideo(p, video, x, y, ancho, alto) {
+  { const l=Math.min(ancho,alto); p.fill(80); p.rect(x+(ancho-l)/2,y+(alto-l)/2,l,l); return; }
   cargarVideo(p, video);
   const elemento = video.elemento;
   if (elemento.readyState < 2) {
@@ -597,6 +634,24 @@ export function dibujarVideo(p, video, x, y, ancho, alto) {
   // dibujar el elemento de video directo en el lienzo
   // (en p5 2.x, p.image con un video no siempre muestra el cuadro actual)
   p.drawingContext.drawImage(elemento, x + (ancho - lado) / 2, y + (alto - lado) / 2, lado, lado);
+}
+
+// dibuja un video sin recortar (por ejemplo vertical, 9:16),
+// lo mas grande que cabe en la caja, centrado
+// mientras no tiene un cuadro listo, no dibuja nada
+export function dibujarVideoSinRecortar(p, video, x, y, ancho, alto) {
+  cargarVideo(p, video);
+  const elemento = video.elemento;
+  if (elemento.readyState < 2) {
+    return;
+  }
+  if (elemento.paused) {
+    elemento.play().catch(() => {});
+  }
+  const escala = Math.min(ancho / elemento.videoWidth, alto / elemento.videoHeight);
+  const anchoVideo = elemento.videoWidth * escala;
+  const altoVideo = elemento.videoHeight * escala;
+  p.drawingContext.drawImage(elemento, x + (ancho - anchoVideo) / 2, y + (alto - altoVideo) / 2, anchoVideo, altoVideo);
 }
 
 // dibuja lado a lado, dentro de una caja:
@@ -629,15 +684,15 @@ export function dibujarVideoYFoto(p, video, galeria, x, y, ancho, alto) {
   p.imageMode(p.CORNER);
   p.image(imagen, xFoto + (lado - anchoFoto) / 2, yCuadros + (lado - altoFoto) / 2, anchoFoto, altoFoto);
 
-  // etiquetas como comentario de python, igual que en las galerias
+  // etiquetas en gris, sin el # de comentario
   p.textFont(fuentes.terminal);
   p.textSize(tamanoEtiqueta);
   p.textAlign(p.CENTER, p.TOP);
   p.noStroke();
   p.fill(...colores.gris);
   const yEtiqueta = yCuadros + lado + tamanoEtiqueta / 2;
-  p.text('# modelo 3d', xVideo + lado / 2, yEtiqueta);
-  p.text('# ' + galeria.imagenes[0].etiqueta, xFoto + lado / 2, yEtiqueta);
+  p.text('modelo 3d', xVideo + lado / 2, yEtiqueta);
+  p.text(galeria.imagenes[0].etiqueta, xFoto + lado / 2, yEtiqueta);
 }
 
 // dibuja videos cuadrados en una matriz de 2 columnas, al centro de la diapo
@@ -850,18 +905,26 @@ export function dibujarTituloDeLinea(p, sufijo, ancho = 35 * p.width / 100) {
 // dibuja una tabla como una hoja de calculo (estilo google sheets):
 // letras de columna arriba (A, B, C...), numeros de fila a la izquierda,
 // y lineas de grilla en gris oscuro
-// filas es una lista de filas; cada celda es un texto (en blanco) o [texto, color]
+// filas es una lista de filas; cada celda es un texto (en blanco), [texto, color],
+// o una lista de segmentos [[texto, color], [texto, color], ...] para varios colores
 // la primera fila y la primera columna son los encabezados
 export function dibujarHojaDeCalculo(p, filas, yArriba = 20 * p.height / 100) {
   const xIzquierda = 10 * p.width / 100;
   const xDerecha = 90 * p.width / 100;
   const columnas = filas[0].length;
-  const celda = (c) => (Array.isArray(c) ? c : [c, colores.blanco]);
+  // cada celda se normaliza a una lista de segmentos [[texto, color], ...]
+  const segmentosDe = (c) => {
+    if (!Array.isArray(c)) {
+      return [[c, colores.blanco]];
+    }
+    return Array.isArray(c[0]) ? c : [c];
+  };
+  const textoDe = (c) => segmentosDe(c).map(([texto]) => texto).join('');
 
   // ancho de cada columna en caracteres, segun su texto mas largo, mas un margen
   const largos = [];
   for (let j = 0; j < columnas; j++) {
-    largos.push(Math.max(...filas.map((fila) => celda(fila[j])[0].length)) + 2);
+    largos.push(Math.max(...filas.map((fila) => textoDe(fila[j]).length)) + 2);
   }
   const largoNumeros = 3;
   const largoTotal = largoNumeros + largos.reduce((a, b) => a + b, 0);
@@ -902,9 +965,13 @@ export function dibujarHojaDeCalculo(p, filas, yArriba = 20 * p.height / 100) {
     p.textAlign(p.LEFT, p.CENTER);
     let xCelda = x0 + anchoNumeros;
     fila.forEach((c, j) => {
-      const [texto, color] = celda(c);
-      p.fill(...color);
-      p.text(texto, xCelda + anchoCaracter, y + altoFila / 2);
+      // cada segmento a continuacion del anterior, con su color
+      let xTexto = xCelda + anchoCaracter;
+      for (const [texto, color] of segmentosDe(c)) {
+        p.fill(...color);
+        p.text(texto, xTexto, y + altoFila / 2);
+        xTexto += texto.length * anchoCaracter;
+      }
       xCelda += anchos[j];
     });
   });

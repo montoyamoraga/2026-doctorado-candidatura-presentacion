@@ -9,7 +9,7 @@ const resultados = [
   ['marco conceptual', 'glosario, popusintesíntesis'],
   ['módulos electrónicos', 'popusintes y otras 3 líneas'],
   ['bibliotecas computacionales', 'popubiblios'],
-  ['manuales', 'popudocus'],
+  ['manuales', 'popudocus, docs en español'],
   ['estrategias metodológicas', 'criterios, docencia'],
 ];
 
@@ -34,7 +34,8 @@ const lineas = [
 ];
 
 // alto de cada linea, relativo al tamano de texto
-const interlineado = 1.6;
+// (amplio, para dejar mas espacio negativo)
+const interlineado = 2.8;
 
 // diapo de resultados esperados
 export default {
@@ -60,9 +61,10 @@ export default {
   draw(p, t) {
     p.background(...colores.negro);
 
-    // margen de 10% a cada lado, bajo las migas de pan
+    // margen de 10% a la izquierda, y el bloque mas angosto que la diapo
+    // para dejar mas espacio negativo alrededor
     const x = 10 * p.width / 100;
-    const anchoMaximo = 80 * p.width / 100;
+    const anchoMaximo = 66 * p.width / 100;
     const yArriba = 15 * p.height / 100;
     const altoMaximo = 75 * p.height / 100;
 

@@ -46,7 +46,6 @@ export default {
     publica sus circuitos: una respuesta a la industria de cajas negras
 
     la imagen: old mr. grassi, un circuito de papel de ciat-lonbarde
-    publicado para imprimir, armar y soldar en casa
   `,
 
   // cargar la foto al empezar la presentacion, no al llegar a la diapo

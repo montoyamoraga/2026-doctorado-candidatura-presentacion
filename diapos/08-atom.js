@@ -1,6 +1,6 @@
 import { colores, dibujarTextoEnBloques } from '../estilo.js';
 
-// diapo de cita de atom, justo despues de la de freire
+// diapo de cita de atom, justo despues de la de síntesis
 // fuente: atom, síntesis: reflexiones sobre la creatividad,
 // caja negra editora, 2026, p. 95
 // la cita va partida en lineas y bloques, como la pregunta,
@@ -32,7 +32,7 @@ export default {
   notas: `
     de la síntesis cultural a la síntesis sonora
 
-    atom, uwe schmidt, músico alemán que vive en santiago desde 1997
+    atom, uwe schmidt, músico alemán que vive en santiago
     síntesis: reflexiones sobre la creatividad, caja negra, 2026
 
     (leer la cita)

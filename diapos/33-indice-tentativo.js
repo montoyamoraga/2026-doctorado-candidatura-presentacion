@@ -17,25 +17,26 @@ const capitulos = [
 const mitad = Math.ceil(capitulos.length / 2);
 
 // convierte un capitulo en una linea de la lista: '    "síntesis sonora",'
-function lineaCapitulo(capitulo) {
-  return [['    "' + capitulo + '",', colores.blanco]];
+// (el ultimo capitulo va sin coma)
+function lineaCapitulo(capitulo, i, lista) {
+  const coma = lista === columnaFinal && i === lista.length - 1 ? '' : ',';
+  return [['    "' + capitulo + '"' + coma, colores.blanco]];
 }
+const columnaFinal = capitulos.slice(mitad);
 
 // lineas de codigo estilo python que se muestran en la diapo,
 // un capitulo por linea, en 2 columnas:
 //
-// # índice tentativo, 30 capítulos
 // capítulos = [
 //     "síntesis sonora",          "interfaces",
 //     "sintesíntesis sonora",     "soldaduras",
 //     ...                         ...
 // ]
 const encabezado = [
-  [['# índice tentativo, ' + capitulos.length + ' capítulos', colores.gris]],
   [['capítulos', colores.acento], [' = ', colores.acento], ['[', colores.blanco]],
 ];
 const columnaIzquierda = capitulos.slice(0, mitad).map(lineaCapitulo);
-const columnaDerecha = capitulos.slice(mitad).map(lineaCapitulo);
+const columnaDerecha = columnaFinal.map((capitulo, i) => lineaCapitulo(capitulo, i, columnaFinal));
 const cierre = [
   [[']', colores.blanco]],
 ];
@@ -48,7 +49,7 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    30 capítulos, de lo conceptual a lo material:
+    índice tentativo: 30 capítulos, de lo conceptual a lo material:
     primero síntesis, sintesíntesis y popusintesíntesis
     luego módulos, metáforas y taxonomías
     luego un capítulo por módulo de sintetizador: relojes, osciladores, filtros...
