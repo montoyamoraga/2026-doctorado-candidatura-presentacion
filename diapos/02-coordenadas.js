@@ -14,21 +14,25 @@ const parametros = [
 // comentario arriba de los parametros
 const comentario = '# coordenadas';
 
-// diapo de titulo
+// diapo de coordenadas
 export default {
   // ruta para las migas de pan arriba de la diapo
-  // (sketch.js las dibuja: candidatura > título)
-  ruta: ['título'],
+  // (sketch.js las dibuja: candidatura > coordenadas)
+  ruta: ['coordenadas'],
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    popusintesíntesis: la síntesis popular de sintetizadores
-    investigación artística: conceptualización, práctica y materialización
-    pregunta: cómo sintetizar sintetizadores de forma pública, abierta,
-    reparable, legible, asequible y artesanal
-    para popularizar la producción de ruidos y conocimientos técnicos
-    lugar de enunciación: chile 2026, alto consumo y baja producción
-    electrónica y computacional
+    soy aarón montoya moraga
+    coordenadas, de lo general a lo particular:
+    hoy, 21 de diciembre de 2026
+    en el idea, instituto de estudios avanzados de la universidad de santiago de chile
+    en el doctorado en artes y humanidades
+    rindo mi examen de candidatura
+    con mi tesis popusintesíntesis
+    una tesis mixta, de dos partes:
+    un documento textual, con la filosofía, las metodologías y las estrategias,
+    y su materialización en electrónica y computación:
+    hardware y software para la síntesis
   `,
 
   // p es la instancia de p5

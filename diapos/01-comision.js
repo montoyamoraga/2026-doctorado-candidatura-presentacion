@@ -41,7 +41,21 @@ export default {
   ruta: ['comisión'],
 
   // notas para presentar (se ven en notas.html, en el celular)
-  notas: ``,
+  notas: `
+    gracias al público y a la comisión que nos acompaña en esta candidatura de un proyecto transdisciplinar, y quiero destacar la transdisciplinariedad de la comisión.
+
+    cynthia shuffer:
+    profesora guía de esta tesis, artista, curadora, investigadora en idea usach
+
+    felipe cussen:
+    poeta, artista sonoro, dj, director fundador del doctorado en artes y humanidades de idea usach que hoy nos convoca
+
+    josé santos herceg:
+    filósofo, autor del libro la tiranía del paper, artista marcial de idea usach
+
+    carolina espinoza:
+    física, compositora, guitarrista, directora del laboratorio de luthería postdigital en universidad de chile
+  `,
 
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo

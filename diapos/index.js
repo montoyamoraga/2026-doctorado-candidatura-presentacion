@@ -3,8 +3,8 @@
 // solo hay que cambiar este archivo
 
 import espera from './00-espera.js';
-import titulo from './01-titulo.js';
-import comision from './02-comision.js';
+import comision from './01-comision.js';
+import coordenadas from './02-coordenadas.js';
 import pregunta from './03-pregunta.js';
 import lugarDeEnunciacion from './04-lugar-de-enunciacion.js';
 import sintesis from './05-sintesis.js';
@@ -42,8 +42,8 @@ import agradecimientos from './36-agradecimientos.js';
 
 export const diapos = [
   espera,
-  titulo,
   comision,
+  coordenadas,
   pregunta,
   lugarDeEnunciacion,
   sintesis,

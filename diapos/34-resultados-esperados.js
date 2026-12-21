@@ -7,7 +7,7 @@ import { colores, tamanos, fuentes, calcularTamano, dibujarSegmentos } from '../
 // (agregar aqui mas resultados: [resultado, comentario])
 const resultados = [
   ['marco conceptual', 'glosario, popusintesíntesis'],
-  ['módulos electrónicos', 'popusintes, popucompus, popufichas, popuparlas'],
+  ['módulos electrónicos', 'popusintes y otras 3 líneas'],
   ['bibliotecas computacionales', 'popubiblios'],
   ['manuales', 'popudocus'],
   ['estrategias metodológicas', 'criterios, docencia'],
@@ -18,7 +18,7 @@ const resultados = [
 //
 // resultados = [
 //     "marco conceptual",             # glosario, popusintesíntesis
-//     "módulos electrónicos",         # popusintes, popucompus, popufichas, popuparlas
+//     "módulos electrónicos",         # popusintes y otras 3 líneas
 //     ...
 // ]
 const textos = resultados.map(([resultado], i) =>
