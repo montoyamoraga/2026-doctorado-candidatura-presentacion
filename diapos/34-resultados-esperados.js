@@ -1,26 +1,40 @@
-import { colores, dibujarBloque } from '../estilo.js';
+import { colores, tamanos, fuentes, calcularTamano, dibujarSegmentos } from '../estilo.js';
 
-// resultados esperados, uno por linea
-// fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades, sección presentación del proyecto
-// (agregar aqui mas resultados)
+// resultados esperados, uno por linea, con un comentario de python
+// que dice donde ya se ven en la presentacion
+// fuente: formulario de proyecto de tesis, candidatura-doctorado-artes-y-humanidades,
+// seccion investigacion propuesta, parrafo de resultados esperados
+// (agregar aqui mas resultados: [resultado, comentario])
 const resultados = [
-  'marco conceptual',
-  'módulos electrónicos',
-  'bibliotecas computacionales',
-  'manuales',
+  ['marco conceptual', 'glosario, popusintesíntesis'],
+  ['módulos electrónicos', 'popusintes, popucompus, popufichas, popuparlas'],
+  ['bibliotecas computacionales', 'popubiblios'],
+  ['manuales', 'popudocus'],
+  ['estrategias metodológicas', 'criterios, docencia'],
 ];
 
-// lineas de codigo estilo python que se muestran en la diapo:
+// lineas de codigo estilo python que se muestran en la diapo,
+// con los comentarios alineados en una columna:
 //
 // resultados = [
-//     "marco conceptual",
+//     "marco conceptual",             # glosario, popusintesíntesis
+//     "módulos electrónicos",         # popusintes, popucompus, popufichas, popuparlas
 //     ...
 // ]
+const textos = resultados.map(([resultado], i) =>
+  '    "' + resultado + '"' + (i < resultados.length - 1 ? ',' : ''));
+const columnaComentarios = Math.max(...textos.map((texto) => texto.length)) + 2;
 const lineas = [
   [['resultados', colores.rosado], [' = ', colores.rosado], ['[', colores.blanco]],
-  ...resultados.map((resultado) => [['    "' + resultado + '",', colores.blanco]]),
+  ...resultados.map(([, comentario], i) => [
+    [textos[i].padEnd(columnaComentarios), colores.blanco],
+    ['# ' + comentario, colores.gris],
+  ]),
   [[']', colores.blanco]],
 ];
+
+// alto de cada linea, relativo al tamano de texto
+const interlineado = 1.6;
 
 // diapo de resultados esperados
 export default {
@@ -32,8 +46,10 @@ export default {
   notas: `
     un nuevo marco conceptual para comprender y fomentar
     la síntesis popular de sintetizadores
-    módulos, bibliotecas y manuales
+    el marco conceptual toma forma de glosario, como dice el objetivo general
+    módulos, bibliotecas, manuales y estrategias metodológicas
     que faciliten la creación de nuevos sintetizadores
+    cada resultado ya tiene avances, los comentarios dicen dónde se vieron
     para qué: disminuir barreras de acceso al conocimiento técnico,
     fortalecer prácticas locales de fabricación,
     y ampliar la investigación artística en torno al sonido y el ruido
@@ -43,6 +59,25 @@ export default {
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+
+    // margen de 10% a cada lado, bajo las migas de pan
+    const x = 10 * p.width / 100;
+    const anchoMaximo = 80 * p.width / 100;
+    const yArriba = 15 * p.height / 100;
+    const altoMaximo = 75 * p.height / 100;
+
+    // tamano que cabe a lo ancho, sin partir las lineas, y a lo alto
+    p.textFont(fuentes.terminal);
+    const completas = lineas.map((segmentos) => segmentos.map(([texto]) => texto).join(''));
+    let tamano = calcularTamano(p, completas, anchoMaximo, tamanos.textoCuerpo);
+    tamano = Math.min(tamano, altoMaximo / (lineas.length * interlineado));
+    p.textSize(tamano);
+
+    // centrar el bloque verticalmente
+    const altoBloque = lineas.length * tamano * interlineado;
+    const yInicial = yArriba + (altoMaximo - altoBloque) / 2 + tamano;
+    lineas.forEach((segmentos, i) => {
+      dibujarSegmentos(p, segmentos, x, yInicial + i * tamano * interlineado);
+    });
   },
 };
