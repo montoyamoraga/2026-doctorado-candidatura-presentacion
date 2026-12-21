@@ -36,8 +36,8 @@ import popucompus from './30-popucompus.js';
 import popucompusPlacas from './31-popucompus-placas.js';
 import popufichas from './32-popufichas.js';
 import popufichasPlacas from './33-popufichas-placas.js';
-import indiceTentativo from './34-indice-tentativo.js';
-import resultadosEsperados from './35-resultados-esperados.js';
+import indiceTentativo from './35-indice-tentativo.js';
+import resultadosEsperados from './34-resultados-esperados.js';
 import ataconso from './36-ataconso.js';
 import equipo from './37-equipo.js';
 import agradecimientos from './38-agradecimientos.js';
@@ -77,8 +77,8 @@ export const diapos = [
   popucompusPlacas,
   popufichas,
   popufichasPlacas,
-  indiceTentativo,
   resultadosEsperados,
+  indiceTentativo,
   ataconso,
   equipo,
   agradecimientos,
@@ -87,8 +87,8 @@ export const diapos = [
 // actos de la presentacion, para mostrar arriba de cada diapo:
 // todo lo que se va a ver, lo que ya se vio y donde estamos
 // siguen las secciones del formulario de proyecto de tesis, en su orden
-// (hipótesis, investigación propuesta, metodología, trabajo avanzado,
-// índice tentativo), mas portada, resultados y agradecimientos
+// (hipótesis, investigación propuesta, metodología, trabajo avanzado),
+// mas portada, resultados (con el índice tentativo de la tesis) y agradecimientos
 // cada acto tiene un nombre corto y las secciones de diapos que lo forman
 // (la seccion de una diapo es el primer elemento de su ruta)
 // la diapo de espera no esta en ningun acto: muestra solo sus migas de pan
@@ -98,8 +98,7 @@ export const actos = [
   ['investigación', ['lugar de enunciación', 'síntesis', 'sintesíntesis', 'popu']],
   ['metodología', ['criterios', 'práctica artística']],
   ['trabajo avanzado', ['líneas', 'alimentación y caja', 'módulos', 'placas', 'popubiblios', 'docencia', 'popucompus', 'popufichas']],
-  ['índice', ['índice tentativo']],
-  ['resultados', ['resultados esperados', 'feria']],
+  ['resultados', ['resultados esperados', 'índice tentativo', 'feria']],
   ['agradecimientos', ['equipo', 'gente']],
 ];
 
