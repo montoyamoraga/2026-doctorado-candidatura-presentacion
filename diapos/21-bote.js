@@ -1,4 +1,4 @@
-import { colores, dibujarApilado, crearVideo, cargarVideo, crearGaleria, cargarGaleria, dibujarVideoYFoto } from '../estilo.js';
+import { colores, dibujarApilado, crearVideo, cargarVideo, crearGaleria, cargarGaleria, dibujarVideoYFoto, dibujarTituloDeLinea } from '../estilo.js';
 
 // video de bote cambiando de revision, de rev-a a rev-e (25 s, 5 s cada una)
 // animacion 3d de bernardita, del final de su portafolio:
@@ -12,13 +12,12 @@ const video = crearVideo('./videos/bote.mp4');
 // (guardada en imagenes/ para que la presentacion funcione sin internet)
 const foto = crearGaleria([['./imagenes/bote/bote.jpg', 'fabricada']]);
 
-// parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
+// parametros de la diapo (precio y oshwa en verde: cumplen los criterios de asequible y abierto), apilados: nombre en una linea, valor en la siguiente
 // (ver dibujarApilado en estilo.js)
 const parametros = [
-  ['descripción', 'carcasa impresa en 3D, 40 HP'],
-  ['precio de venta', '7.000 CLP'],
-  ['docs', 'piruetas.xyz/bote'],
-  ['oshwa uid', 'CL000013'],
+  ['función', 'carcasa impresa en 3D'],
+  ['precio vs mercado', { segmentos: [['7.000', colores.verde], [' vs 80.000 CLP', colores.blanco]] }],
+  ['oshwa', { texto: 'CL000013', color: colores.verde }],
 ];
 
 // diapo de bote
@@ -42,6 +41,8 @@ export default {
     aloja chufe, chufebu y módulos 3U
     revisiones: v0.1 rev-a a rev-e y v1.0 rev-a, octubre y noviembre 2026
     la animación de las revisiones es de bernardita, en su práctica en piruetas
+    una carcasa similar en el mercado cuesta unos 80.000 CLP
+    docs: piruetas.xyz/bote
   `,
 
   // empezar a cargar el video y la foto
@@ -54,6 +55,8 @@ export default {
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
+    // titulo de la linea arriba a la izquierda
+    dibujarTituloDeLinea(p, 'sintes');
     // texto a la izquierda, apilado, mismo tamano que atenu y suma
     dibujarApilado(p, parametros, 10 * p.width / 100, 12 * p.height / 100, 35 * p.width / 100, 82 * p.height / 100);
     // a la derecha: video del modelo 3d y foto de la caja fabricada, lado a lado

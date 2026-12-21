@@ -1,4 +1,4 @@
-import { colores, dibujarApilado, crearVideo, cargarVideo, crearGaleria, cargarGaleria, dibujarVideoYFoto } from '../estilo.js';
+import { colores, dibujarApilado, crearVideo, cargarVideo, crearGaleria, cargarGaleria, dibujarVideoYFoto, dibujarTituloDeLinea } from '../estilo.js';
 
 // video de chufe girando, hecho con kicad-visor:
 // https://piruetas.xyz/kicad-visor-demo/chufe-v-0-rev-b/video/y-right-cuadrado-rosado.mp4
@@ -8,15 +8,13 @@ const video = crearVideo('./videos/chufe.mp4');
 // foto de la placa fabricada
 const foto = crearGaleria([['./imagenes/chufe/chufe.jpg', 'fabricada']]);
 
-// parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
+// parametros de la diapo (precio y oshwa en verde: cumplen los criterios de asequible y abierto), apilados: nombre en una linea, valor en la siguiente
 // (ver dibujarApilado en estilo.js)
 // oshwa uid: el de la revision actual, rev-b
 const parametros = [
-  ['descripción', 'fuente de alimentación eurorack'],
-  ['salidas', ['+12 V', '-12 V', '+5 V']],
-  ['precio de venta', '35.000 CLP'],
-  ['docs', 'piruetas.xyz/chufe'],
-  ['oshwa uid', 'CL000014'],
+  ['función', 'alimentación bipolar'],
+  ['precio vs mercado', { segmentos: [['35.000', colores.verde], [' vs 100.000+ CLP', colores.blanco]] }],
+  ['oshwa', { texto: 'CL000014', color: colores.verde }],
 ];
 
 // diapo de chufe
@@ -48,6 +46,7 @@ export default {
     placa 50 × 65 mm, 2 capas, 2 headers eurorack de 16 pines
     kicad 10, licencias CERN-OHL-P-2.0 y CC-BY-SA-4.0
     oshwa rev-a CL000011, rev-b CL000014
+    docs: piruetas.xyz/chufe
   `,
 
   // empezar a cargar el video y la foto
@@ -60,6 +59,8 @@ export default {
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
+    // titulo de la linea arriba a la izquierda
+    dibujarTituloDeLinea(p, 'sintes');
     // texto a la izquierda, apilado, mismo tamano que bote, atenu y suma
     dibujarApilado(p, parametros, 10 * p.width / 100, 12 * p.height / 100, 35 * p.width / 100, 82 * p.height / 100);
     // a la derecha: video del modelo 3d y foto de la placa fabricada, lado a lado

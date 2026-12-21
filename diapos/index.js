@@ -24,23 +24,22 @@ import lineas from './18-lineas.js';
 import chufe from './19-chufe.js';
 import chufebu from './20-chufebu.js';
 import bote from './21-bote.js';
-import modulos from './22-modulos.js';
-import atenu from './23-atenu.js';
-import suma from './24-suma.js';
-import placas from './25-placas.js';
-import costos from './26-costos.js';
-import evaluacion from './27-evaluacion.js';
-import popusintesCodigo from './28-popubiblios.js';
-import docencia from './29-docencia.js';
-import popucompus from './30-popucompus.js';
-import popucompusPlacas from './31-popucompus-placas.js';
-import popufichas from './32-popufichas.js';
-import popufichasPlacas from './33-popufichas-placas.js';
-import indiceTentativo from './35-indice-tentativo.js';
-import resultadosEsperados from './34-resultados-esperados.js';
-import ataconso from './36-ataconso.js';
-import equipo from './37-equipo.js';
-import agradecimientos from './38-agradecimientos.js';
+import atenu from './22-atenu.js';
+import suma from './23-suma.js';
+import placas from './24-placas.js';
+import costos from './25-costos.js';
+import evaluacion from './26-evaluacion.js';
+import popusintesCodigo from './27-popubiblios.js';
+import docencia from './28-docencia.js';
+import popucompus from './29-popucompus.js';
+import popucompusPlacas from './30-popucompus-placas.js';
+import popufichas from './31-popufichas.js';
+import popufichasPlacas from './32-popufichas-placas.js';
+import indiceTentativo from './34-indice-tentativo.js';
+import resultadosEsperados from './33-resultados-esperados.js';
+import ataconso from './35-ataconso.js';
+import equipo from './36-equipo.js';
+import agradecimientos from './37-agradecimientos.js';
 
 export const diapos = [
   espera,
@@ -65,7 +64,6 @@ export const diapos = [
   chufe,
   chufebu,
   bote,
-  modulos,
   atenu,
   suma,
   placas,

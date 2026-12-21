@@ -1,4 +1,4 @@
-import { colores, crearVideo, cargarVideo, dibujarGrillaDeVideos } from '../estilo.js';
+import { colores, crearVideo, cargarVideo, dibujarGrillaDeVideos, dibujarTituloDeLinea } from '../estilo.js';
 
 // las 4 placas de popusintes juntas, como un sistema:
 // los mismos videos girando de sus diapos, hechos con kicad-visor, rev-b
@@ -34,6 +34,9 @@ export default {
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarGrillaDeVideos(p, placas);
+    // titulo de la linea arriba a la izquierda
+    dibujarTituloDeLinea(p, 'sintes');
+    // verbos mas chicos y la grilla a la derecha del titulo, para que los videos se luzcan
+    dibujarGrillaDeVideos(p, placas, { tamanoTexto: 24, xMinimo: 36 * p.width / 100 });
   },
 };

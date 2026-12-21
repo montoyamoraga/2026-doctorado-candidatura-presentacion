@@ -1,4 +1,4 @@
-import { colores, dibujarApilado, crearVideo, cargarVideo, crearGaleria, cargarGaleria, dibujarVideoYFoto } from '../estilo.js';
+import { colores, dibujarApilado, crearVideo, cargarVideo, crearGaleria, cargarGaleria, dibujarVideoYFoto, dibujarTituloDeLinea } from '../estilo.js';
 
 // video de suma girando, hecho con kicad-visor:
 // https://piruetas.xyz/kicad-visor-demo/suma-v-0-rev-b/video/y-right-cuadrado-rosado.mp4
@@ -9,13 +9,12 @@ const video = crearVideo('./videos/suma.mp4');
 // https://piruetasxyz.myshopify.com/products/suma
 const foto = crearGaleria([['./imagenes/suma/suma.jpg', 'fabricada']]);
 
-// parametros de la diapo, apilados: nombre en una linea, valor en la siguiente
+// parametros de la diapo (precio y oshwa en verde: cumplen los criterios de asequible y abierto), apilados: nombre en una linea, valor en la siguiente
 // (ver dibujarApilado en estilo.js)
 const parametros = [
-  ['descripción', 'mezclador de 3 canales a 1'],
-  ['precio de venta', '30.000 CLP'],
-  ['docs', 'piruetas.xyz/suma'],
-  ['oshwa uid', 'CL000016'],
+  ['función', 'mezcla de 3 canales a 1'],
+  ['precio vs mercado', { segmentos: [['30.000', colores.verde], [' vs 90.000 CLP', colores.blanco]] }],
+  ['oshwa', { texto: 'CL000016', color: colores.verde }],
 ];
 
 // diapo de suma
@@ -33,6 +32,8 @@ export default {
     alimentación por header eurorack de 10 pines, ±12 V, con protección
     placa 25 × 100 mm, 2 capas
     kicad 10 con simulación spice, oshwa CL000016
+    un mezclador similar en el mercado cuesta unos 90.000 CLP
+    docs: piruetas.xyz/suma
   `,
 
   // empezar a cargar el video y la foto
@@ -45,6 +46,8 @@ export default {
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
+    // titulo de la linea arriba a la izquierda
+    dibujarTituloDeLinea(p, 'sintes');
     // texto a la izquierda, apilado y lo mas grande que cabe
     dibujarApilado(p, parametros, 10 * p.width / 100, 12 * p.height / 100, 35 * p.width / 100, 82 * p.height / 100);
     // a la derecha: video del modelo 3d y foto de la placa fabricada, lado a lado

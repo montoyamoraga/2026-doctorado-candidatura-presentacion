@@ -495,8 +495,22 @@ export function dibujarApilado(p, parametros, x, y, ancho, alto, alinearArriba =
       lineas.push([['', colores.blanco]]);
     }
     lineas.push([[parametro, colores.acento], [' =', colores.acento]]);
+    // cada valor es un texto (en blanco), {texto, color} para destacarlo,
+    // por ejemplo el precio en verde cuando cumple el criterio de asequible,
+    // o {segmentos: [[texto, color], ...]} para destacar solo una parte,
+    // como en "35.000 vs 100.000+ CLP"
     for (const v of Array.isArray(valor) ? valor : [valor]) {
-      lineas.push([['"' + v + '"', colores.blanco]]);
+      if (typeof v === 'object' && v.segmentos) {
+        const partes = v.segmentos.map(([texto, color]) => [texto, color]);
+        partes[0] = ['"' + partes[0][0], partes[0][1]];
+        const ultima = partes.length - 1;
+        partes[ultima] = [partes[ultima][0] + '"', partes[ultima][1]];
+        lineas.push(partes);
+        continue;
+      }
+      const texto = typeof v === 'object' ? v.texto : v;
+      const color = typeof v === 'object' ? v.color : colores.blanco;
+      lineas.push([['"' + texto + '"', color]]);
     }
   });
 
@@ -631,23 +645,37 @@ export function dibujarVideoYFoto(p, video, galeria, x, y, ancho, alto) {
 // los de la columna izquierda en el borde izquierdo,
 // los de la columna derecha en el borde derecho
 // videos es una lista de [video, texto]
-export function dibujarGrillaDeVideos(p, videos, yArriba = 12 * p.height / 100) {
+export function dibujarGrillaDeVideos(p, videos, opciones = {}) {
+  // opciones: yArriba (arriba de la grilla), tamanoTexto (de los textos),
+  // xMinimo (borde izquierdo minimo de la grilla, para dejar espacio a un titulo a la izquierda)
+  const yArriba = opciones.yArriba ?? 12 * p.height / 100;
+  const tamanoTexto = opciones.tamanoTexto ?? tamanos.textoCuerpo;
+  const xMinimo = opciones.xMinimo ?? null;
   const yAbajo = 95 * p.height / 100;
   const xIzquierda = 10 * p.width / 100;
   const xDerecha = 90 * p.width / 100;
   const filas = Math.ceil(videos.length / 2);
 
-  const tamanoTexto = tamanos.textoCuerpo;
   const separacion = 3 * p.height / 100;
   p.textFont(fuentes.terminal);
   p.textSize(tamanoTexto);
   // espacio para los textos a cada lado, con un margen antes de los videos
   const anchoTexto = Math.max(...videos.map(([, texto]) => p.textWidth(texto))) + 2 * tamanoTexto;
-  // lado de cada cuadrado: lo mas grande que cabe en el ancho y en el alto
-  const anchoVideos = xDerecha - xIzquierda - 2 * anchoTexto;
-  const lado = Math.min((anchoVideos - separacion) / 2, (yAbajo - yArriba - separacion * (filas - 1)) / filas);
-  // la matriz de videos, centrada en la diapo
-  const xVideos = p.width / 2 - lado - separacion / 2;
+  const ladoPorAlto = (yAbajo - yArriba - separacion * (filas - 1)) / filas;
+  let lado;
+  let xVideos;
+  if (xMinimo === null) {
+    // lado de cada cuadrado: lo mas grande que cabe en el ancho y en el alto,
+    // con la matriz de videos centrada en la diapo
+    const anchoVideos = xDerecha - xIzquierda - 2 * anchoTexto;
+    lado = Math.min((anchoVideos - separacion) / 2, ladoPorAlto);
+    xVideos = p.width / 2 - lado - separacion / 2;
+  } else {
+    // la matriz empieza desde xMinimo y deja espacio para los textos de la derecha
+    const anchoDisponible = xDerecha - anchoTexto - xMinimo;
+    lado = Math.min((anchoDisponible - separacion) / 2, ladoPorAlto);
+    xVideos = xMinimo + (anchoDisponible - 2 * lado - separacion) / 2;
+  }
   const yInicial = yArriba + (yAbajo - yArriba - filas * lado - (filas - 1) * separacion) / 2;
 
   p.noStroke();
@@ -789,4 +817,19 @@ export function dibujarGaleria(p, galeria, yArriba = 15 * p.height / 100) {
     p.fill(...colores.gris);
     p.text('# ' + elemento.etiqueta, xCentro, yImagen + altoImagen + tamanoEtiqueta / 2);
   });
+}
+
+// titulo de una linea de popusintesíntesis, arriba a la izquierda,
+// como en la diapo de lineas: popu en verde (la raiz comun) y el sufijo en rosado,
+// porque todas las lineas se hacen para la sintesíntesis
+// por ejemplo dibujarTituloDeLinea(p, 'sintes') dibuja popusintes
+// ancho opcional, para que quepa al lado de una grilla de videos
+export function dibujarTituloDeLinea(p, sufijo, ancho = 35 * p.width / 100) {
+  const x = 10 * p.width / 100;
+  const y = 20 * p.height / 100;
+  p.textFont(fuentes.terminal);
+  p.textSize(calcularTamano(p, ['popu' + sufijo], ancho, tamanos.textoTitulo));
+  p.textAlign(p.LEFT, p.BASELINE);
+  p.noStroke();
+  dibujarSegmentos(p, [['popu', colores.verde], [sufijo, colores.rosado]], x, y);
 }

@@ -4,17 +4,17 @@ import { colores, dibujarTextoEnBloques } from '../estilo.js';
 // https://piruetas.xyz/popusintesintesis/
 // muestra que las seis lineas salen de la misma practica:
 // el prefijo popu en verde se repite en columna (lo popular es la raiz comun),
-// y cambia solo lo que se fabrica (el sufijo, en el color de acento)
+// y cambia solo lo que se fabrica (el sufijo, en rosado: todo se hace para la sintesíntesis)
 const blanco = colores.blanco;
 const verde = colores.verde;
 const rosado = colores.rosado;
-const acento = colores.acento;
 
 // ancho de la columna del nombre, en caracteres (la fuente es monoespaciada)
 const anchoColumna = 13;
+// todos los sufijos en rosado, porque todas las lineas se hacen para la sintesíntesis
 const linea = (sufijo, descripcion) => [
   ['popu', verde],
-  [sufijo.padEnd(anchoColumna - 4), acento],
+  [sufijo.padEnd(anchoColumna - 4), rosado],
   [descripcion, blanco],
 ];
 
