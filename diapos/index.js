@@ -27,22 +27,21 @@ import bote from './21-bote.js';
 import modulos from './22-modulos.js';
 import atenu from './23-atenu.js';
 import suma from './24-suma.js';
-import reloYParla from './25-relo-y-parla.js';
-import placas from './26-placas.js';
-import costos from './27-costos.js';
-import evaluacion from './28-evaluacion.js';
-import popusintesCodigo from './29-popubiblios.js';
-import docencia from './30-docencia.js';
-import popucompus from './31-popucompus.js';
-import popucompusPlacas from './32-popucompus-placas.js';
-import popufichas from './33-popufichas.js';
-import popufichasPlacas from './34-popufichas-placas.js';
-import planDeTrabajo from './35-plan-de-trabajo.js';
-import indiceTentativo from './36-indice-tentativo.js';
-import resultadosEsperados from './37-resultados-esperados.js';
-import ataconso from './38-ataconso.js';
-import equipo from './39-equipo.js';
-import agradecimientos from './40-agradecimientos.js';
+import placas from './25-placas.js';
+import costos from './26-costos.js';
+import evaluacion from './27-evaluacion.js';
+import popusintesCodigo from './28-popubiblios.js';
+import docencia from './29-docencia.js';
+import popucompus from './30-popucompus.js';
+import popucompusPlacas from './31-popucompus-placas.js';
+import popufichas from './32-popufichas.js';
+import popufichasPlacas from './33-popufichas-placas.js';
+import planDeTrabajo from './34-plan-de-trabajo.js';
+import indiceTentativo from './35-indice-tentativo.js';
+import resultadosEsperados from './36-resultados-esperados.js';
+import ataconso from './37-ataconso.js';
+import equipo from './38-equipo.js';
+import agradecimientos from './39-agradecimientos.js';
 
 export const diapos = [
   espera,
@@ -70,7 +69,6 @@ export const diapos = [
   modulos,
   atenu,
   suma,
-  reloYParla,
   placas,
   costos,
   evaluacion,
@@ -101,7 +99,7 @@ export const actos = [
   ['hipótesis', ['definición', 'pregunta', 'hipótesis']],
   ['investigación', ['lugar de enunciación', 'popusintesíntesis']],
   ['metodología', ['criterios', 'metodología']],
-  ['trabajo avanzado', ['líneas', 'alimentación y caja', 'módulos', 'relo y parla', 'placas', 'popubiblios', 'docencia', 'popucompus', 'popufichas']],
+  ['trabajo avanzado', ['líneas', 'alimentación y caja', 'módulos', 'placas', 'popubiblios', 'docencia', 'popucompus', 'popufichas']],
   ['plan', ['plan de trabajo']],
   ['índice', ['índice tentativo']],
   ['resultados', ['resultados esperados', 'feria']],
