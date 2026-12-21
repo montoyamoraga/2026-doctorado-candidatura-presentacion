@@ -1,28 +1,31 @@
-import { colores, lineasDeSecciones, dibujarBloque } from '../estilo.js';
+import { colores, crearGaleria, cargarGaleria, dibujarFoto, dibujarTextoEnBloques } from '../estilo.js';
 
-// secciones de la diapo de tatsuya takahashi
-// cada seccion tiene un subtitulo (se muestra como comentario de python)
-// y una lista de parametros [parametro, valor]
-// (agregar aqui mas secciones y parametros)
-const secciones = [
-  {
-    subtitulo: 'tatsuya takahashi',
-    parametros: [
-      ['descripción', 'creador de la serie volca en korg'],
-      ['relación', 'tomo lo asequible y masivo, no lo corporativo ni la caja negra'],
-    ],
-  },
-  {
-    subtitulo: 'cita',
-    parametros: [
-      ['texto', 'the volcas are “the people’s synth”.'],
-      ['fuente', 'kirn 2017'],
-      ['bibliografía', 'piruetas.xyz/popusintesintesis/#bibliografia'],
-    ],
-  },
+// diapo de cita de tatsuya takahashi, como la diapo de peter blasser:
+// la cita a la izquierda, partida en lineas, la fuente abajo en gris,
+// y una foto a la derecha
+// "the people's synth" va en verde, como lo popular (popu)
+// fuente: kirn 2017, cdm (create digital music), 20 de febrero de 2017
+// (la cita va en ingles, como en el original; la cita completa va en las notas)
+const gris = colores.gris;
+const verde = colores.verde;
+
+const bloques = [
+  [
+    '"Like Volkswagen',
+    'the people\u2019s car,',
+    'the volcas are',
+    ['the people\u2019s synth."', verde],
+  ],
+  [
+    ['# tatsuya takahashi, 2017', gris],
+  ],
 ];
 
-const lineas = lineasDeSecciones(secciones);
+// foto que acompaña la cita
+// (falta agregarla en imagenes/takahashi/; mientras no exista, la diapo muestra solo la cita)
+const galeria = crearGaleria([
+  ['./imagenes/takahashi/takahashi.jpg', 'tatsuya takahashi'],
+]);
 
 // diapo de tatsuya takahashi
 export default {
@@ -48,10 +51,17 @@ export default {
     fuente: peter kirn, cdm (create digital music), 2017-02-20
   `,
 
+  // cargar la foto al empezar la presentacion, no al llegar a la diapo
+  cargar(p) {
+    cargarGaleria(p, galeria);
+  },
+
   // p es la instancia de p5
   // t es el tiempo en segundos desde que empezo la diapo
   draw(p, t) {
     p.background(...colores.negro);
-    dibujarBloque(p, lineas);
+    // cita a la izquierda, foto a la derecha, como en la diapo de peter blasser
+    dibujarTextoEnBloques(p, bloques, { x: 10 * p.width / 100, ancho: 35 * p.width / 100 });
+    dibujarFoto(p, galeria, 47 * p.width / 100, 12 * p.height / 100, 49 * p.width / 100, 82 * p.height / 100);
   },
 };

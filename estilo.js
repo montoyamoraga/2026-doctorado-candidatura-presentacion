@@ -288,10 +288,11 @@ function textoDeValor(valor) {
 // partes es una lista de [texto, resaltado]
 // por ejemplo: [['popu', false], ['sintesíntesis', true]]
 // y es la altura de la linea base
-export function dibujarResaltado(p, partes, y) {
+// ancho opcional, por ejemplo para dejar espacio a una foto al lado
+export function dibujarResaltado(p, partes, y, ancho = 80 * p.width / 100) {
   const x = 10 * p.width / 100;
   const texto = partes.map(([t]) => t).join('');
-  const tamano = calcularTamano(p, [texto], 80 * p.width / 100, tamanos.textoResaltado);
+  const tamano = calcularTamano(p, [texto], ancho, tamanos.textoResaltado);
   p.textSize(tamano);
 
   const segmentos = partes.map(([t, resaltado]) => [t, resaltado ? colores.rosado : colores.grisOscuro]);
@@ -667,13 +668,14 @@ export function dibujarGrillaDeVideos(p, videos, yArriba = 12 * p.height / 100) 
 // cada linea es un texto (en blanco), [texto, color],
 // o una lista de segmentos [[texto, color], [texto, color], ...] para varios colores
 // el tamano es el mas grande que cabe a lo ancho y a lo alto, bajo las migas de pan
-export function dibujarTextoEnBloques(p, bloques) {
+// caja opcional {x, y, ancho, alto}, por ejemplo para dejar espacio a una foto al lado
+export function dibujarTextoEnBloques(p, bloques, caja = {}) {
   const interlineado = 1.3;
   const espacioEntreBloques = 0.8;
-  const x = 10 * p.width / 100;
-  const anchoMaximo = 80 * p.width / 100;
-  const yArriba = 14 * p.height / 100;
-  const altoMaximo = 81 * p.height / 100;
+  const x = caja.x ?? 10 * p.width / 100;
+  const anchoMaximo = caja.ancho ?? 80 * p.width / 100;
+  const yArriba = caja.y ?? 14 * p.height / 100;
+  const altoMaximo = caja.alto ?? 81 * p.height / 100;
 
   // cada linea como lista de segmentos [texto, color]
   const lineas = bloques.map((bloque) => bloque.map((linea) => {

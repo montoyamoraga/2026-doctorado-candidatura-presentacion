@@ -30,13 +30,16 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    atom, síntesis: reflexiones sobre la creatividad
-    caja negra editora, 2026, p. 95
+    de la síntesis cultural a la síntesis sonora
 
-    "cuando uso instrumentos, sintetizadores y computadoras,
-    estoy creando una relación con las máquinas.
-    las uso, las entiendo, las hago parte de mi fisiología y psicología
-    para pensar junto con su arquitectura, desde el interior."
+    atom, uwe schmidt, músico alemán que vive en santiago desde 1997
+    síntesis: reflexiones sobre la creatividad, caja negra, 2026
+
+    (leer la cita)
+
+    atom piensa con las máquinas desde el interior, usándolas
+    la popusintesíntesis da un paso más: construirlas
+    sintetizar sintetizadores es abrir la caja negra
   `,
 
   // p es la instancia de p5

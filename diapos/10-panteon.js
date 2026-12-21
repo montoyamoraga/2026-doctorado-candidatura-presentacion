@@ -26,13 +26,21 @@ export default {
 
   // notas para presentar (se ven en notas.html, en el celular)
   notas: `
-    panteón de sintetizadores que admiro
-    minimoog: producido 1970–81, y de nuevo 2016–2017 y desde 2022
-    arp 2600: producido 1971–81, y de nuevo en 2020
-    buchla music easel: 1973
-    korg ms-20: producido 1978–1983, mini desde 2013, kit 2015, fs 2021
-    fotos de wikimedia commons:
-    minimoog dominio público, arp 2600 CC BY-SA 2.0, easel y ms-20 CC BY-SA 3.0
+    panteón de sintetizadores que admiro, todos de los años 70
+
+    dos orígenes, en los 60, en estados unidos:
+    moog en la costa este, con teclado de piano
+    buchla en la costa oeste, sin teclado tradicional
+
+    el teclado hizo del sintetizador un instrumento para tecladistas
+    y lo amarró a las 12 notas de la escala occidental
+
+    minimoog: sin cables, portátil, el sintetizador sube al escenario
+    arp 2600: pensado también para enseñar
+    buchla easel: placas táctiles en vez de teclas
+    korg ms-20: japonés, más asequible, reeditado en 2013 con tatsuya takahashi
+
+    un sintetizador no necesita teclado
   `,
 
   // cargar las imagenes al empezar la presentacion, no al llegar a la diapo

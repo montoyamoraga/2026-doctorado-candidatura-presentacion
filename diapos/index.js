@@ -18,32 +18,31 @@ import peterBlasser from './12-peter-blasser.js';
 import popu from './13-popu.js';
 import tatsuyaTakahashi from './14-tatsuya-takahashi.js';
 import manuelScorza from './15-manuel-scorza.js';
-import populibros from './16-populibros.js';
-import criterios from './17-criterios.js';
-import metodologia from './18-metodologia.js';
-import lineas from './19-lineas.js';
-import chufe from './20-chufe.js';
-import chufebu from './21-chufebu.js';
-import bote from './22-bote.js';
-import modulos from './23-modulos.js';
-import atenu from './24-atenu.js';
-import suma from './25-suma.js';
-import reloYParla from './26-relo-y-parla.js';
-import placas from './27-placas.js';
-import costos from './28-costos.js';
-import evaluacion from './29-evaluacion.js';
-import popusintesCodigo from './30-popubiblios.js';
-import docencia from './31-docencia.js';
-import popucompus from './32-popucompus.js';
-import popucompusPlacas from './33-popucompus-placas.js';
-import popufichas from './34-popufichas.js';
-import popufichasPlacas from './35-popufichas-placas.js';
-import planDeTrabajo from './36-plan-de-trabajo.js';
-import indiceTentativo from './37-indice-tentativo.js';
-import resultadosEsperados from './38-resultados-esperados.js';
-import ataconso from './39-ataconso.js';
-import equipo from './40-equipo.js';
-import agradecimientos from './41-agradecimientos.js';
+import criterios from './16-criterios.js';
+import metodologia from './17-metodologia.js';
+import lineas from './18-lineas.js';
+import chufe from './19-chufe.js';
+import chufebu from './20-chufebu.js';
+import bote from './21-bote.js';
+import modulos from './22-modulos.js';
+import atenu from './23-atenu.js';
+import suma from './24-suma.js';
+import reloYParla from './25-relo-y-parla.js';
+import placas from './26-placas.js';
+import costos from './27-costos.js';
+import evaluacion from './28-evaluacion.js';
+import popusintesCodigo from './29-popubiblios.js';
+import docencia from './30-docencia.js';
+import popucompus from './31-popucompus.js';
+import popucompusPlacas from './32-popucompus-placas.js';
+import popufichas from './33-popufichas.js';
+import popufichasPlacas from './34-popufichas-placas.js';
+import planDeTrabajo from './35-plan-de-trabajo.js';
+import indiceTentativo from './36-indice-tentativo.js';
+import resultadosEsperados from './37-resultados-esperados.js';
+import ataconso from './38-ataconso.js';
+import equipo from './39-equipo.js';
+import agradecimientos from './40-agradecimientos.js';
 
 export const diapos = [
   espera,
@@ -62,7 +61,6 @@ export const diapos = [
   popu,
   tatsuyaTakahashi,
   manuelScorza,
-  populibros,
   criterios,
   metodologia,
   lineas,
